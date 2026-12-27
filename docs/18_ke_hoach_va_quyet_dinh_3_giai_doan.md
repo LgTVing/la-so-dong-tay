@@ -73,7 +73,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `done` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
-| **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `draft` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
+| **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `ready` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
@@ -447,7 +447,7 @@ Không có lỗi chặn. Tôi đã đối chiếu 6 bước, `bien`, bảng tàn
 ---
 
 ### T1-3 `feat/bazi-kiem-can-dieu-hau`
-- **Trạng thái:** `draft`
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-4` | **Commit gốc:** *(commit sau `T1-4`)*
 
 #### 1. Mục tiêu
@@ -460,25 +460,43 @@ Kiểm tra trực tiếp xem các Thiên Can Điều Hầu mà *Cùng Thông B�
 #### 3. Quy tắc tính
 - `analyzeBazi` xuất thêm field `binds` thô (không parse từ `notes`, tuân thủ `INV-8`).
 - Xây dựng `a.dieuHau = list.map(can => ({ can, lo, hop, hopDm, khac, tang, muc }))`:
-  - **Lộ (`lo`):** chỉ xét trụ `year`, `month`, `hour` — **loại trụ ngày** (ví dụ Nhâm sinh tháng Tỵ cần Nhâm thì chính Nhật Chủ không tính là "lộ" Điều Hầu).
-  - **Hợp (`hop`, `hopDm`):** đọc từ `a.binds`. Nếu can Điều Hầu hợp với chính Nhật Chủ (Đinh–Nhâm, Giáp–Kỷ, Mậu–Quý...) thì gắn `hopDm: true` → lời diễn giải là *"gắn với bạn"*, **không** ghi là *"bị hợp mất"*.
-  - **Khắc (`khac`):** chỉ xét thiên can **trụ liền kề** khắc can Điều Hầu và **không tính Nhật Chủ**.
-  - **Tàng (`tang`):** tìm trong `hidden_stems` của các trụ đã biết (`ban_khi` nếu index 0, `trung_du` nếu index ≥ 1).
-  - **5 bậc trạng thái (`muc`):** `lo_sach` → `lo_vuong` (bị hợp khác DM hoặc bị kề khắc) → `tang_ban` → `tang_phu` → `vang`.
+  - **Lộ (`lo`):** mảng tên trụ lộ (`year`, `month`, `hour`) — **loại trụ ngày**. Nếu can Điều Hầu trùng `CAN[a.dm]` và `muc === 'vang'` thì dùng câu riêng (*"ngoài chính bạn (Nhật Chủ) ra thì chưa thấy thêm"*).
+  - **Hợp (`hop`, `hopDm`):** đọc từ `a.binds`. Nếu can Điều Hầu hợp với chính Nhật Chủ (Đinh–Nhâm, Giáp–Kỷ, Mậu–Quý...) thì gắn `hopDm: true` → lời diễn giải là *"gắn với bạn"*, **không** ghi là *"bị hợp mất"*. Nếu hợp với can khác (kể cả `done: true` hợp hóa) thì gắn `hop: true` và xếp `lo_vuong` (ghi rõ *"hợp hóa sang <hành>"* trong `why` khi `done: true`).
+  - **Khắc (`khac`):** chỉ xét thiên can **trụ liền kề** khắc can Điều Hầu, **không tính Nhật Chủ**, và **không gắn `khac` cho cặp đang ở trong `a.binds` (ngũ hợp)** để tránh đếm đôi.
+  - **Nhiều trụ lộ:** nếu can lộ ở 2 trụ trở lên mà có ít nhất 1 trụ sạch (không `hop` khác DM, không `khac`) thì lấy mức tốt nhất là `lo_sach`.
+  - **Tàng (`tang`):** mảng `{ tru, cap }` tìm trong `hidden_stems` của các trụ đã biết (`cap: 'ban_khi'` nếu index 0, `'trung_du'` nếu index ≥ 1).
+  - **5 bậc trạng thái (`muc`):** `lo_sach` → `lo_vuong` (mọi trụ lộ đều bị `hop` khác DM hoặc bị kề `khac`) → `tang_ban` → `tang_phu` → `vang`.
 - Thiếu giờ sinh (`names.length === 3`): ghi rõ *"trong ba trụ đã biết"*.
-- Hiển thị **1 câu ngắn** ở `bt_goc` cho tối đa 2 can đầu danh sách Điều Hầu; chi tiết các can còn lại và trụ chứa đưa vào `why`.
+- **Dưới 18 tuổi & `use.special`:** vẫn tính `a.dieuHau` trong `analyzeBazi`, nhưng **không hiển thị** câu Điều Hầu ở `bt_goc` khi `kid` hoặc `a.use.special`.
+- Hiển thị **1 câu ngắn** chỉ ở **`bt_goc`** (không sửa `resolveUse`) cho tối đa 2 can đầu danh sách Điều Hầu; chi tiết các can còn lại và trụ chứa đưa vào `why`.
 
 #### 4. Hợp đồng dữ liệu
 `a.dieuHau`: mảng object cấu trúc chuẩn; không thay đổi schema `a.use`.
 
 #### 5. Chống chồng chéo
-Bổ sung câu chẩn đoán ngay trong `bt_goc` (hoặc `why` của góc Điều Hầu), không lặp lại câu liệt kê can Điều Hầu đã nói ở `bt_goc`.
+Chỉ đặt câu chẩn đoán trong **`bt_goc`** (không sửa `resolveUse`), không lặp lại câu liệt kê can Điều Hầu đã nói ở `bt_goc`.
 
 #### 6. Ca biên
 Nhật Chủ trùng can Điều Hầu (Nhâm tháng Tỵ) | Can Điều Hầu hợp Nhật Chủ | Can Điều Hầu bị can liền kề khắc | Thiếu giờ sinh (3 trụ) | `<18 tuổi` | Cách đặc biệt (`use.special`).
 
 #### 7. Ca mẫu tính tay
-*(Opus 5.6 med điền ≥ 3 ca trước khi chuyển `ready`.)*
+Gọi `buildReport({ date, time, gender: 'male' })`, không nhập tọa độ; ca 5 bỏ `time`. Tứ trụ (năm / tháng / ngày / giờ), danh sách can và can tàng đã kiểm bằng node; `muc` suy từ mục 3. Cột tàng ghi `trụ:cấp`. Trường không nhắc tới thì `hop`, `hopDm`, `khac` đều không có.
+
+| Ca | Đầu vào → tứ trụ | Can | Lộ | Hợp / khắc | Tàng | `muc` |
+|---|---|---|---|---|---|---|
+| 1. Trùng Nhật Chủ | 1994-06-05 18:00 → Giáp Tuất / Kỷ Tỵ / **Nhâm** Tuất / Kỷ Dậu | Nhâm | không (chỉ có ở trụ ngày, bị loại) | – | không | `vang` |
+| | | Tân | không | – | year:trung_du, day:trung_du, hour:ban_khi | `tang_ban` |
+| | | Canh | không | – | month:trung_du | `tang_phu` |
+| 2. Hợp can khác và hợp Nhật Chủ | 1981-08-18 22:00 → Tân Dậu / Bính Thân / **Mậu** Thìn / Quý Hợi | Bính | month | `hop` với Tân trụ năm | không | `lo_vuong` |
+| | | Quý | hour | `hopDm: true` (Mậu–Quý) | day:trung_du | `lo_sach`, lời "gắn với bạn" |
+| | | Giáp | không | – | hour:trung_du | `tang_phu` |
+| 3. Bị kề khắc | 1973-07-12 16:00 → Quý Sửu / Kỷ Mùi / **Kỷ** Dậu / Nhâm Thân | Quý | year | `khac` bởi Kỷ trụ tháng | year:trung_du | `lo_vuong` |
+| | | Bính | không | – | không | `vang` |
+| 4. Nhật Chủ kề và khắc nhưng không tính | 1984-09-11 22:00 → Giáp Tý / Quý Dậu / **Mậu** Thân / Quý Hợi | Bính | không | – | không | `vang` |
+| | | Quý | month, hour | `hopDm: true`; Mậu khắc Quý nhưng là Nhật Chủ nên không có `khac` | year:ban_khi | `lo_sach`, lời "gắn với bạn" |
+| 5. Thiếu giờ | 1960-12-18 → Canh Tý / Mậu Tý / **Canh** Thìn | Đinh, Giáp, Bính | không | – | không | cả ba `vang`, lời có "trong ba trụ đã biết" |
+
+Năm ca phủ đủ 5 bậc. Câu ở `bt_goc` chỉ nói 2 can đầu (ca 1: Nhâm, Tân; ca 2: Bính, Quý; ca 5: Đinh, Giáp); can thứ ba và trụ chứa nằm ở `why`.
 
 #### 8. Nghiệm thu
 - [ ] `npm test` pass (thêm test cho 5 bậc trạng thái + ca loại trụ ngày + ca hợp Nhật Chủ + thiếu giờ).
