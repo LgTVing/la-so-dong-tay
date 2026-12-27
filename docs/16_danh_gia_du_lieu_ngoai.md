@@ -1,6 +1,6 @@
 # 16. Đánh giá bộ dữ liệu trong `data/external`
 
-Đã xem 20 nguồn, 10.394 file, 165 MB. Kết quả: 6 nguồn đã đưa vào app hoặc dùng để kiểm tính, 5 nguồn đáng để dành, 9 nguồn trùng hoặc không nên dùng.
+Đã xem 20 nguồn, 10.394 file, 165 MB. Kết quả: 6 nguồn đã đưa vào app hoặc dùng để kiểm tính, 4 nguồn đáng để dành, 10 nguồn trùng hoặc không nên dùng.
 
 App **không đọc trực tiếp** `data/external`. Phần chọn dùng đã được viết lại vào `data/16`, `data/17` và `knowledge/luan/`, nên xóa thư mục này app vẫn chạy.
 
@@ -35,7 +35,6 @@ Ba ca lệch: một ca nằm sát ranh giới canh giờ, lệch 1 phút; một 
 |---|---|
 | `youngzs-xuanxue` (3.128 file) | Kho cổ thư lớn nhất. Đã dùng Bốc Phệ Chính Tông cho Lục Hào và các sách Kỳ Môn để kiểm bàn. Trong kho không có file giấy phép. Có Bốc Phệ Chính Tông, Tăng San Bốc Dịch, Dịch Ẩn, Kỳ Môn, Lục Nhâm. **Có lẫn sách hiện đại** như Thiên Lý Mệnh Cảo và nhiều sách y học, nên phải chọn từng cuốn |
 | `kanripo-sanming-tonghui` | Tam Mệnh Thông Hội bản học thuật, tốt để trích nguyên văn |
-| `for-bazi` (MIT) | Cổ thư Bát Tự đã chia theo chủ đề. Tiện cho chatbot trích dẫn |
 | `renhuai-ziwei-doushu`, riêng `lib/ziwei/patterns*.ts` (MIT) | Luật cách cục viết chặt, dùng để kiểm chéo |
 | `github/bazi-open-data` (CC BY 4.0) | Bảng tra nhỏ, dùng để kiểm chéo |
 
@@ -43,8 +42,9 @@ Ba ca lệch: một ca nằm sát ranh giới canh giờ, lệch 1 phút; một 
 
 | Nguồn | Lý do |
 |---|---|
-| `hf/yeji-jami-consultation` | Ghi là hội thoại tư vấn, thật ra là bài đăng trên diễn đàn Hàn Quốc, có lời xúc phạm và chuyện riêng tư. **Nên xóa** |
-| `renhuai-ziwei-doushu`, phần Nghê Hải Hạ | Ghi chép bài giảng có bản quyền, lời đoán nặng và gây sợ. Chiếm phần lớn 92 MB |
+| `hf/yeji-jami-consultation` | Ghi là hội thoại tư vấn, thật ra là bài đăng trên diễn đàn Hàn Quốc, có lời xúc phạm và chuyện riêng tư. **Đã chốt xóa** |
+| `renhuai-ziwei-doushu`, phần Nghê Hải Hạ | Ghi chép bài giảng có bản quyền, lời đoán nặng và gây sợ. Chiếm phần lớn 92 MB. **Đã chốt xóa** |
+| `for-bazi` (MIT) | Chỉ có 23–27 mục tóm tắt hiện đại. Trường `原文` là lời diễn lại, không có Thành/Bại/Cứu Ứng và không có 60 Nhật Trụ. **Không trích như cổ văn** |
 | `renhuai…/lib/classics` | Ghi là nguyên văn Cốt Tủy Phú và Toàn Thư. Tôi không tìm thấy câu nào khớp với bản Wikisource, nên đừng trích như cổ văn |
 | `hf/bazi-reasoning-100`, `hf/fortune-telling` | Do AI viết ra, nhiều câu khẳng định như "khắc vợ" |
 | `github/starnum-research` | Trộn Đông với Tây, ngược với hướng tách hai trường phái |
@@ -58,7 +58,7 @@ Xếp theo lợi ích so với công sức. **Đã làm: mục 1, 2 và 5**, xem
 1. **Nhị Thập Bát Tú cho Xem theo ngày và Chọn ngày.** Nhỏ nhất. Dữ liệu nằm sẵn trong `data/09` nhưng app chưa dùng. Tôi đã so công thức với `lunar-javascript` từ 2000 đến 2029: khớp 10.958/10.958 ngày.
 2. **Lục Hào có luận giải.** Lớn nhất về giá trị. App đã lập bảng Lục Hào, nhưng người xem phải tự chọn Dụng Thần. Có thể thêm: chọn chuyện muốn hỏi, app chỉ ra hào nào là Dụng Thần, hào nào đỡ, hào nào cản. Nguồn: Bốc Phệ Chính Tông, Tăng San Bốc Dịch.
 3. **Trích nguyên văn cổ thư trong chatbot.** Nạp Trích Thiên Tủy, Toàn Thư, Tam Mệnh Thông Hội vào kho tra cứu, kèm bản dịch ý. Cần dịch và lọc câu nặng lời trước.
-4. **Gợi ý giờ sinh** cho người không nhớ giờ: hỏi vài mốc đã qua rồi so mười hai canh giờ. Chỉ nên đưa vài khả năng, không chốt một giờ.
+4. **So sánh các giờ sinh** cho người không nhớ giờ: đặt các canh giờ cạnh nhau để người xem tự đối chiếu, không chốt một giờ. *(Đổi hướng từ "gợi ý giờ sinh bằng mốc sự kiện", xem ticket T2-2.)*
 5. **Kỳ Môn chọn giờ và hướng.** Để sau cùng. Nhiều phái tính khác nhau, và chưa có bộ kiểm độc lập trong dữ liệu này.
 
 **Không nên làm:** dùng 555 câu hỏi của BaziQA để "luyện" app đoán đời người. Bộ đó có người thật, và chưa có gì cho thấy app đoán được sự kiện.
