@@ -71,7 +71,7 @@ Thứ tự thực hiện chuẩn:
 | **T0** | `chore/chot-baseline-va-snapshot` | Nền | `false` | — | `done` | Test & commit mốc 14 file (`0d488a1`), tạo ảnh chụp số `INV-7` (500 lá × 2 phái), test đồng bộ DB, đo lệch `vn` vs `thongdung`. |
 | **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `done` | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
 | **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `done` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
-| **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
+| **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `ready` *(sau `T0`)* | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `draft` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
@@ -296,7 +296,7 @@ APPROVE
 ---
 
 ### T1-2 `chore/don-du-lieu-ngoai-va-docs16`
-- **Trạng thái:** `ready` *(đã chốt **Q2**, chạy sau `T0`)*
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T0`)*
 
 #### 1. Mục tiêu
@@ -327,10 +327,29 @@ Chạy `node tools/doi-chieu-ngoai.js` trước và sau dọn dẹp: kết quả
 - [ ] `npm test` xanh, `INV-7` khớp 100%.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Đã sửa xong phần tài liệu của T1-2. **Chưa xóa dữ liệu** theo yêu cầu của bạn.
+
+- **Đã sửa:** `docs/16_danh_gia_du_lieu_ngoai.md` (chuyển `for-bazi` sang mục 3, sửa mục 4.4), `data/external/manifest.json` và `data/external/README.md`.
+- **Số đo `doi-chieu-ngoai.js`:** trước và sau khi sửa giống nhau: BaziQA 116/116 (cả 4 phần), tiết khí 24/24, giờ mặt trời thật 19/22.
+- **Chưa chạy:** `npm test` và INV-7, chờ bộ điều phối. Tôi không sửa code.
+- **Bên điều phối cần xóa (trong `data/external/`), rồi chạy lại `doi-chieu-ngoai.js`:**
+  - `datasets/huggingface/tellang__yeji-jami-consultation/`
+  - `classics/renhuai-ziwei-doushu/research/`
+  - `classics/renhuai-ziwei-doushu/docs/tianji-ziwei/`
+  - `classics/renhuai-ziwei-doushu/lib/nihai/`
+- **Lưu ý:** manifest đã ghi theo trạng thái **sau khi xóa**: 19 nguồn, 4987 file, 77.07 MB; riêng `renhuai` còn 176 file, 5.89 MB.
+- **Ngoài ticket:** ở đầu `docs/16`, tôi đổi số đếm nguồn "để dành / không nên dùng" từ 5/9 thành 4/10.
+- **Chưa kiểm:** `datasets/huggingface/_summary.json` có thể còn nhắc bộ `jami`. File này ngoài phạm vi nên tôi không mở.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+- Mục 3: đạt. `for-bazi` đã sang mục "Không nên dùng" với đủ các ý ticket yêu cầu, số đếm 6/4/10 khớp tổng 20, mục 4.4 đã đổi hướng theo T2-2.
+- Xóa dữ liệu: đạt. `tellang__yeji-jami-consultation`, `research/`, `docs/tianji-ziwei/`, `lib/nihai/` không còn; `patterns*.ts` và các nguồn cấm xóa vẫn còn. Phần này không hiện trong diff vì `data/external/` nằm trong `.gitignore`.
+- Mục 7 và 8: tôi chạy lại `tools/doi-chieu-ngoai.js` sau dọn dẹp, được 116/116 BaziQA, 19/22 giờ mặt trời thật, 24/24 tiết khí 2027 (dòng 2026 bị cắt khỏi phần in ra). Không có bản in trước khi xóa để so, chỉ khớp với số trong ticket.
+- Mục 6: đạt. Tìm trong `src/` không thấy chỗ nào đọc `data/external`; công cụ đối chiếu tự thoát êm khi thiếu thư mục.
+- INV: không vi phạm, diff chỉ sửa tài liệu và không thêm test.
+- Góp ý, không chặn: `data/external/README.md:18` vẫn ghi `for-bazi` "trích cấu trúc cổ thư", ngược với `docs/16`. Nên sửa thành "tóm tắt hiện đại, không trích như cổ văn".
+- Góp ý, không chặn: `docs/16_danh_gia_du_lieu_ngoai.md:45-46` ghi "Đã chốt xóa" trong khi đã xóa xong. Nên đổi thành "Đã xóa".
 
 ---
 
