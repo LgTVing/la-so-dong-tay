@@ -78,7 +78,7 @@ Phần này do app tự suy luận từ các phép tính ở trên, không tríc
 | Dòng chảy Bát Tự | Ấn, Tỷ Kiếp, Thực Thương, Tài, Quan Sát nuôi nhau thành vòng. App tìm chỗ nghẽn, chỗ hụt, chỗ thông |
 | Lĩnh vực | Sức bên trong (Bát Tự) gặp hoàn cảnh (Tử Vi), mỗi lĩnh vực chín kịch bản và ba bộ việc nên thử |
 | Đối chiếu nhiều cung | Mỗi lĩnh vực xét 3 đến 4 cung liên quan, nêu phía nâng đỡ, phía cần để ý và độ chắc. Cách đếm do app tự đặt |
-| Cách cục | 49 tổ hợp sao, luật ở `src/core/tuvi.js`, danh sách ở `data/16`. Độ hiếm đo bằng `node tools/hieu-chinh-cach-cuc.js` |
+| Cách cục | 49 tổ hợp sao, luật ở `src/core/tuvi.js`, danh sách ở `data/16`. Độ hiếm đo bằng `node tools/hieu-chinh-cach-cuc.js`, riêng cho hai phái, trên kết quả khớp thô (`matchRawPatterns`) trước khi ẩn cách trùng ý (`COVER`) |
 | Vận và năm | Lời đổi theo tuổi và theo việc vận đi lên hay chùng xuống so với vận trước. Mỗi năm có các tháng nhẹ và các tháng nên chậm |
 
 - Trong một bài, câu dùng chung không lặp lại. Hai người khác nhau trùng khoảng 40% số câu trong phần mười hai cung.

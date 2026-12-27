@@ -69,7 +69,7 @@ Thứ tự thực hiện chuẩn:
 | Mã | Nhánh | Giai đoạn | `recalibrate` | Phụ thuộc | Trạng thái | Tóm tắt |
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | **T0** | `chore/chot-baseline-va-snapshot` | Nền | `false` | — | `done` | Test & commit mốc 14 file (`0d488a1`), tạo ảnh chụp số `INV-7` (500 lá × 2 phái), test đồng bộ DB, đo lệch `vn` vs `thongdung`. |
-| **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
+| **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `done` | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
 | **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `draft` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `ready` *(sau `T0`)* | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
@@ -139,7 +139,7 @@ Thiếu giờ | thiếu giới tính | có tọa độ (`lat/lng`) | hai phái `
 ---
 
 ### T1-1a `fix/tuvi-cach-cuc-va-tan-suat`
-- **Trạng thái:** `ready` *(chạy ngay sau `T0`)*
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T0`)*
 
 #### 1. Mục tiêu
@@ -207,10 +207,24 @@ Gọi `calcTuVi({ lunar, h, gender: 'male' }, { school })`, `leap: false`. Chi: 
 - [ ] Cập nhật `docs/14_luan_giai.md` (1 dòng về `cover` và đo 2 phái) và tạo lại `docs/15_bo_luan_mau.md`.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Đã xong T1-1a, chưa commit. Toàn bộ `npm test` tôi để bên điều phối chạy.
+
+- **File đã đổi:** `src/core/tuvi.js`, `src/luan/tuvi.js`, `src/rag/graph.js`, `tools/hieu-chinh-cach-cuc.js`, `tests/luan.test.js`, `data/07`, `data/16`, `db/knowledge.db`, `docs/14`, `docs/15`.
+- **Tần suất:** 49/49 cách > 0 ở cả hai phái; thấp nhất `vn` 0,3, `thongdung` 0,5 (trên 100 lá số).
+- **Test:** `luan` và `snapshot` 25/25 pass (INV-7 khớp), `rag-sync` 2/2 pass.
+- **eval:rag:** số tổng trước và sau như nhau (hạng 1 87%, top 5 100%, MRR 0,93, đủ ý 96%).
+- **Ca mẫu:** vị trí sao đã kiểm trước khi sửa code, khớp ticket.
+- **Thêm ngoài chữ ticket:** `trigger` của `hinh_tu_giap_an` ghi thêm "trong tam phương tứ chính của Mệnh"; `ma_dau_doi_kiem` ghi chú "app không xét vế này"; có một test cho `trigger` trong `data/07`.
+- **Cần bên điều phối xóa:** file tạm `_t11a_check.mjs` ở gốc repo, do tôi tạo để kiểm vị trí sao. Một lệnh gộp có bước xóa nó bị từ chối quyền, nên tôi giữ lại.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Không có lỗi chặn. Tôi đã chạy lại Ca 1, 2, 2b, 3a, 3b ở cả hai phái: `focus` và `rate` ra đúng. `FOCUS`, `COVER`, `hinh_tu_giap_an`, `matchRawPatterns` và `voided` tại Mệnh của `nhat_nguyet_giap_menh` đều đúng mục 3. Các ý dưới đây không chặn:
+- `src/core/tuvi.js:168`: mục `tv_cach` không lọc tuổi. `web/app.js:110` và `src/server.js:31` lấy thẳng `sections`, nên theo code thì lá số dưới 18 tuổi vẫn có cách cục ở đây (tôi chưa mở UI để xem). Lỗi có từ trước diff, và `calcTuVi` không nhận ngày hiện tại. Nên mở ticket riêng, lọc ở `src/core/report.js` hoặc nơi hiển thị.
+- `tests/luan.test.js:149`: test dưới 18 tuổi chỉ kiểm kết quả của `interpret()`, nên không bắt được lỗi trên. Khi sửa thì thêm kiểm `tv_cach` trong `buildReport`.
+- `tests/luan.test.js`: chưa có ca nào cho `focus` của `nhat_nguyet_chieu_bich`. Nên thêm một lá số có Nhật, Nguyệt ở Điền Trạch, kiểm `focus.id === 'dien_trach'`.
+- `tests/luan.test.js`: chưa kiểm `rate` lấy đúng phái và thứ tự hiếm trước. Có thể dùng Âm 2/1/1998 giờ Mão: `nhat_nguyet_phan_boi` là 7,9 ở `vn` (đứng sau `duong_luong_xuong_loc`), 3,9 ở `thongdung` (đứng trước).
+- `tests/luan.test.js`: test `data/07` chỉ kiểm các vế đã bỏ. Nên thêm kiểm `cu_nhat_dong_cung`, `co_cu_dong_lam` có "tam phương tứ chính" và `ma_dau_doi_kiem` còn đủ cạnh `gom_sao` tới Tham, Sát, Phá.
 
 ---
 

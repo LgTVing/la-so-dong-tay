@@ -70,8 +70,8 @@ export function starNote(a, k) {
 export const isHeavy = (x) => x.tone === 'nang_ganh' || ['hinh_tu_giap_an', 'ma_dau_doi_kiem'].includes(x.id);
 /** Lời cho một cách cục: nghĩa đời thường, mặt cần để ý, độ hiếm. */
 export function cachPara(a, x, end = true) {
-  const [name, life, mind] = CACH[x.id], bad = isHeavy(x), sat = x.notes[0].startsWith('Có'), v = a.c.byB[a.c.menh];
-  return { title: name, ...say(`${life}. ${mind}. ${!end ? '' : bad ? 'Sách xưa nói cách này bằng lời khá nặng. Tôi chỉ giữ phần giúp bạn hiểu mình.' : sat ? `Trong lá số của bạn, ${join(x.notes[0].replace('Có sát tinh hội về: ', '').split(', '))} cũng nhìn vào Mệnh, nên nét này cần thời gian và va chạm mới rõ.` : 'Không có sát tinh nào nhìn vào Mệnh, nên nét này khá thuần.'}${end && !bad && (v.tuan || v.triet) ? ' Mệnh có Tuần hoặc Triệt, nên thường thấy rõ hơn ở nửa sau của đời.' : ''}`, [`Điều kiện: ${x.why}`, ...x.notes, x.rate != null && `Khoảng ${String(x.rate).replace('.', ',')} trong 100 lá số có cách này`], ['tvcach.' + x.id]) };
+  const [name, life, mind] = CACH[x.id], bad = isHeavy(x), f = x.focus, home = f.id === 'menh', seen = home ? 'Mệnh' : `cung ${f.name}`;
+  return { title: name, ...say(`${life}. ${mind}. ${!end ? '' : bad ? 'Sách xưa nói cách này bằng lời khá nặng. Tôi chỉ giữ phần giúp bạn hiểu mình.' : f.sat.length ? `Trong lá số của bạn, ${join(f.sat)} cũng nhìn vào ${seen}, nên nét này cần thời gian và va chạm mới rõ.` : `Không có sát tinh nào nhìn vào ${seen}, nên nét này khá thuần.`}${end && !bad && f.voided ? ` ${home ? 'Mệnh' : `Cung ${f.name}`} có Tuần hoặc Triệt, nên thường thấy rõ hơn ở nửa sau của đời.` : ''}`, [`Điều kiện: ${x.why}`, ...x.notes, x.rate != null && `Khoảng ${String(x.rate).replace('.', ',')} trong 100 lá số có cách này`], ['tvcach.' + x.id]) };
 }
 /** Những mạch nối đáng nói trong cả lá số. */
 export function tuviLinks(a, kid = false) {
