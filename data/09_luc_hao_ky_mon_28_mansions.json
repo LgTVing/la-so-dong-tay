@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "name": "Nhị Thập Bát Tú (28 Mansions), Lục Hào Nạp Giáp & Kỳ Môn Độn Giáp",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "public_domain_classical_eastern_systems_and_original_synthesis",
+      "description": "Bảng Nhị Thập Bát Tú kiểm chứng toán học theo JDN, quy tắc Lục Hào Nạp Giáp (Kinh Phòng / Tăng San Bốc Dịch) và Kỳ Môn Độn Giáp cổ điển (Public Domain)."
+    }
+  },
+  "twenty_eight_mansions": {
+    "formula_verified": "mansion_idx = (jdn + 11) % 28",
+    "verification_anchor": {
+      "date_solar": "2025-01-01",
+      "jdn": 2460677,
+      "weekday": "Wednesday",
+      "mansion_idx": 20,
+      "mansion_name": "Sâm Thủy Viên"
+    },
+    "list_0_to_27": [
+      { "index": 0,  "name_vi": "Giác Mộc Giao", "quadrant": "Đông - Thanh Long", "day_ruler": "Mộc (Thứ 5)", "grade": "auspicious", "score_delta": 10 },
+      { "index": 1,  "name_vi": "Cang Kim Long", "quadrant": "Đông - Thanh Long", "day_ruler": "Kim (Thứ 6)", "grade": "caution", "score_delta": -8 },
+      { "index": 2,  "name_vi": "Đê Thổ Lạc",    "quadrant": "Đông - Thanh Long", "day_ruler": "Thổ (Thứ 7)", "grade": "caution", "score_delta": -10 },
+      { "index": 3,  "name_vi": "Phòng Nhật Thố","quadrant": "Đông - Thanh Long", "day_ruler": "Nhật (CN)",   "grade": "auspicious", "score_delta": 12 },
+      { "index": 4,  "name_vi": "Tâm Nguyệt Hồ", "quadrant": "Đông - Thanh Long", "day_ruler": "Nguyệt (T2)", "grade": "caution", "score_delta": -10 },
+      { "index": 5,  "name_vi": "Vĩ Hỏa Hổ",     "quadrant": "Đông - Thanh Long", "day_ruler": "Hỏa (Thứ 3)", "grade": "auspicious", "score_delta": 12 },
+      { "index": 6,  "name_vi": "Cơ Thủy Báo",   "quadrant": "Đông - Thanh Long", "day_ruler": "Thủy (Thứ 4)","grade": "auspicious", "score_delta": 10 },
+      { "index": 7,  "name_vi": "Đẩu Mộc Giải",  "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Mộc (Thứ 5)", "grade": "auspicious", "score_delta": 12 },
+      { "index": 8,  "name_vi": "Ngưu Kim Ngưu", "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Kim (Thứ 6)", "grade": "caution", "score_delta": -10 },
+      { "index": 9,  "name_vi": "Nữ Thổ Bức",    "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Thổ (Thứ 7)", "grade": "caution", "score_delta": -10 },
+      { "index": 10, "name_vi": "Hư Nhật Thử",   "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Nhật (CN)",   "grade": "caution", "score_delta": -8 },
+      { "index": 11, "name_vi": "Nguy Nguyệt Yến","quadrant": "Bắc - Huyền Vũ",   "day_ruler": "Nguyệt (T2)", "grade": "caution", "score_delta": -10 },
+      { "index": 12, "name_vi": "Thất Hỏa Trư",  "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Hỏa (Thứ 3)", "grade": "auspicious", "score_delta": 12 },
+      { "index": 13, "name_vi": "Bích Thủy Du",  "quadrant": "Bắc - Huyền Vũ",    "day_ruler": "Thủy (Thứ 4)","grade": "auspicious", "score_delta": 12 },
+      { "index": 14, "name_vi": "Khuê Mộc Lang", "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Mộc (Thứ 5)", "grade": "neutral_caution", "score_delta": -4 },
+      { "index": 15, "name_vi": "Lâu Kim Cẩu",   "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Kim (Thứ 6)", "grade": "auspicious", "score_delta": 10 },
+      { "index": 16, "name_vi": "Vị Thổ Trĩ",    "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Thổ (Thứ 7)", "grade": "auspicious", "score_delta": 10 },
+      { "index": 17, "name_vi": "Mão Nhật Kê",   "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Nhật (CN)",   "grade": "caution", "score_delta": -8 },
+      { "index": 18, "name_vi": "Tất Nguyệt Ô",  "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Nguyệt (T2)", "grade": "auspicious", "score_delta": 12 },
+      { "index": 19, "name_vi": "Chủy Hỏa Hầu",  "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Hỏa (Thứ 3)", "grade": "caution", "score_delta": -12 },
+      { "index": 20, "name_vi": "Sâm Thủy Viên", "quadrant": "Tây - Bạch Hổ",     "day_ruler": "Thủy (Thứ 4)","grade": "neutral_good", "score_delta": 4 },
+      { "index": 21, "name_vi": "Tỉnh Mộc Hãn",  "quadrant": "Nam - Chu Tước",    "day_ruler": "Mộc (Thứ 5)", "grade": "auspicious", "score_delta": 8 },
+      { "index": 22, "name_vi": "Quỷ Kim Dương", "quadrant": "Nam - Chu Tước",    "day_ruler": "Kim (Thứ 6)", "grade": "caution", "score_delta": -12 },
+      { "index": 23, "name_vi": "Liễu Thổ Chướng","quadrant": "Nam - Chu Tước",   "day_ruler": "Thổ (Thứ 7)", "grade": "caution", "score_delta": -10 },
+      { "index": 24, "name_vi": "Tinh Nhật Mã",  "quadrant": "Nam - Chu Tước",    "day_ruler": "Nhật (CN)",   "grade": "neutral_caution", "score_delta": -4 },
+      { "index": 25, "name_vi": "Trương Nguyệt Lộc","quadrant": "Nam - Chu Tước", "day_ruler": "Nguyệt (T2)", "grade": "auspicious", "score_delta": 12 },
+      { "index": 26, "name_vi": "Dực Hỏa Xà",    "quadrant": "Nam - Chu Tước",    "day_ruler": "Hỏa (Thứ 3)", "grade": "caution", "score_delta": -8 },
+      { "index": 27, "name_vi": "Chẩn Thủy Dẫn", "quadrant": "Nam - Chu Tước",    "day_ruler": "Thủy (Thứ 4)","grade": "auspicious", "score_delta": 10 }
+    ]
+  },
+  "luc_hao_nap_giap": {
+    "trigram_branch_assignments": {
+      "note": "Địa Chi cho 3 hào Nội Quái (hào 1,2,3) và 3 hào Ngoại Quái (hào 4,5,6) theo Kinh Phòng Nạp Giáp.",
+      "Càn":  { "element": "Kim",  "inner_1_2_3": ["Tý", "Dần", "Thìn"], "outer_4_5_6": ["Ngọ", "Thân", "Tuất"] },
+      "Khảm": { "element": "Thủy", "inner_1_2_3": ["Dần", "Thìn", "Ngọ"], "outer_4_5_6": ["Thân", "Tuất", "Tý"] },
+      "Cấn":  { "element": "Thổ",  "inner_1_2_3": ["Thìn", "Ngọ", "Thân"], "outer_4_5_6": ["Tuất", "Tý", "Dần"] },
+      "Chấn": { "element": "Mộc",  "inner_1_2_3": ["Tý", "Dần", "Thìn"], "outer_4_5_6": ["Ngọ", "Thân", "Tuất"] },
+      "Tốn":  { "element": "Mộc",  "inner_1_2_3": ["Sửu", "Hợi", "Dậu"], "outer_4_5_6": ["Mùi", "Tỵ", "Mão"] },
+      "Ly":   { "element": "Hỏa",  "inner_1_2_3": ["Mão", "Sửu", "Hợi"], "outer_4_5_6": ["Dậu", "Mùi", "Tỵ"] },
+      "Khôn": { "element": "Thổ",  "inner_1_2_3": ["Mùi", "Tỵ", "Mão"], "outer_4_5_6": ["Sửu", "Hợi", "Dậu"] },
+      "Đoài": { "element": "Kim",  "inner_1_2_3": ["Tỵ", "Mão", "Sửu"], "outer_4_5_6": ["Hợi", "Dậu", "Mùi"] }
+    },
+    "six_relatives_mapping": {
+      "generates_palace": { "name_vi": "Phụ Mẫu", "domains": ["learning_growth", "family_home"], "role": "Học vấn, hợp đồng, nhà cửa, che chở" },
+      "same_as_palace":   { "name_vi": "Huynh Đệ", "domains": ["finance", "career"], "role": "Đồng nghiệp, cạnh tranh, hao tài" },
+      "palace_generates": { "name_vi": "Tử Tôn", "domains": ["health_energy", "learning_growth"], "role": "Phúc thần, giải ách, nguồn sinh tài, con cái" },
+      "palace_controls":  { "name_vi": "Thê Tài", "domains": ["finance", "love_relationships"], "role": "Tài chính, lợi nhuận, vợ/tình cảm" },
+      "controls_palace":  { "name_vi": "Quan Quỷ", "domains": ["career", "health_energy", "love_relationships"], "role": "Công danh, áp lực, bệnh tật, chồng" }
+    },
+    "six_beasts_start_by_day_stem": {
+      "order": ["Thanh Long", "Chu Tước", "Câu Trận", "Đằng Xà", "Bạch Hổ", "Huyền Vũ"],
+      "start_index_at_line_1_by_day_stem": { "0": 0, "1": 0, "2": 1, "3": 1, "4": 2, "5": 3, "6": 4, "7": 4, "8": 5, "9": 5 }
+    }
+  },
+  "ky_mon_don_giap": {
+    "luoshu_palaces_9": [
+      { "palace": 1, "trigram": "Khảm", "direction": "Bắc", "element": "Thủy" },
+      { "palace": 2, "trigram": "Khôn", "direction": "Tây Nam", "element": "Thổ" },
+      { "palace": 3, "trigram": "Chấn", "direction": "Đông", "element": "Mộc" },
+      { "palace": 4, "trigram": "Tốn",  "direction": "Đông Nam", "element": "Mộc" },
+      { "palace": 5, "trigram": "Trung","direction": "Trung ương", "element": "Thổ" },
+      { "palace": 6, "trigram": "Càn",  "direction": "Tây Bắc", "element": "Kim" },
+      { "palace": 7, "trigram": "Đoài", "direction": "Tây", "element": "Kim" },
+      { "palace": 8, "trigram": "Cấn",  "direction": "Đông Bắc", "element": "Thổ" },
+      { "palace": 9, "trigram": "Ly",   "direction": "Nam", "element": "Hỏa" }
+    ],
+    "eight_doors": [
+      { "name_vi": "Hưu Môn",   "home_palace": 1, "grade": "major_auspicious", "best_for": ["Quý nhân", "Ngoại giao", "Nghỉ dưỡng", "Xin việc"] },
+      { "name_vi": "Sinh Môn",  "home_palace": 8, "grade": "major_auspicious", "best_for": ["Tài lộc", "Kinh doanh", "Đầu tư", "Bất động sản"] },
+      { "name_vi": "Thương Môn","home_palace": 3, "grade": "caution",          "best_for": ["Đòi nợ", "Thi đấu cạnh tranh"] },
+      { "name_vi": "Đỗ Môn",    "home_palace": 4, "grade": "neutral_defensive","best_for": ["Kỹ thuật", "Ẩn mình", "Bảo mật"] },
+      { "name_vi": "Cảnh Môn",  "home_palace": 9, "grade": "neutral_good",     "best_for": ["Truyền thông", "Thi cử", "Quảng bá", "Giấy tờ"] },
+      { "name_vi": "Tử Môn",    "home_palace": 2, "grade": "major_caution",    "best_for": ["Kết thúc việc cũ", "Tránh khai trương/điều trị"] },
+      { "name_vi": "Kinh Môn",  "home_palace": 7, "grade": "caution",          "best_for": ["Tranh tụng", "Thuyết trình gây chú ý"] },
+      { "name_vi": "Khai Môn",  "home_palace": 6, "grade": "major_auspicious", "best_for": ["Khai trương", "Sự nghiệp", "Xuất hành", "Khởi sự"] }
+    ],
+    "three_wonders_six_instruments": {
+      "tam_ky": ["Ất", "Bính", "Đinh"],
+      "luc_nghi": ["Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
+    },
+    "yang_yin_dun_cycle_rules": {
+      "yang_dun_solar_terms": {
+        "Đông Chí": [1, 7, 4], "Tiểu Hàn": [2, 8, 5], "Đại Hàn": [3, 9, 6],
+        "Lập Xuân": [8, 5, 2], "Vũ Thủy": [9, 6, 3], "Kinh Trập": [1, 7, 4],
+        "Xuân Phân": [3, 9, 6], "Thanh Minh": [4, 1, 7], "Cốc Vũ": [5, 2, 8],
+        "Lập Hạ": [4, 1, 7], "Tiểu Mãn": [5, 2, 8], "Mang Chủng": [6, 3, 9]
+      },
+      "yin_dun_solar_terms": {
+        "Hạ Chí": [9, 3, 6], "Tiểu Thử": [8, 2, 5], "Đại Thử": [7, 1, 4],
+        "Lập Thu": [2, 5, 8], "Xử Thử": [1, 4, 7], "Bạch Lộ": [9, 3, 6],
+        "Thu Phân": [7, 1, 4], "Hàn Lộ": [6, 9, 3], "Sương Giáng": [5, 8, 2],
+        "Lập Đông": [6, 9, 3], "Tiểu Tuyết": [5, 8, 2], "Đại Tuyết": [4, 7, 1]
+      }
+    }
+  }
+}

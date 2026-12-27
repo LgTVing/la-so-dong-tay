@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "name": "Western Tropical Astrology Algorithmic & Transit Rules",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "original_synthesis_of_public_domain_classical_astrology",
+      "description": "Quy tắc Chiêm Tinh Nhiệt Đới (Tropical), Whole Sign Houses, Aspects, Annual Profections và phân tầng Transits cổ điển (Public Domain)."
+    }
+  },
+  "zodiac_signs": [
+    { "index": 0, "id": "aries", "name_vi": "Bạch Dương", "deg_start": 0, "element": "Fire", "modality": "Cardinal", "classical_ruler": "Mars", "modern_ruler": "Mars" },
+    { "index": 1, "id": "taurus", "name_vi": "Kim Ngưu", "deg_start": 30, "element": "Earth", "modality": "Fixed", "classical_ruler": "Venus", "modern_ruler": "Venus" },
+    { "index": 2, "id": "gemini", "name_vi": "Song Tử", "deg_start": 60, "element": "Air", "modality": "Mutable", "classical_ruler": "Mercury", "modern_ruler": "Mercury" },
+    { "index": 3, "id": "cancer", "name_vi": "Cự Giải", "deg_start": 90, "element": "Water", "modality": "Cardinal", "classical_ruler": "Moon", "modern_ruler": "Moon" },
+    { "index": 4, "id": "leo", "name_vi": "Sư Tử", "deg_start": 120, "element": "Fire", "modality": "Fixed", "classical_ruler": "Sun", "modern_ruler": "Sun" },
+    { "index": 5, "id": "virgo", "name_vi": "Xử Nữ", "deg_start": 150, "element": "Earth", "modality": "Mutable", "classical_ruler": "Mercury", "modern_ruler": "Mercury" },
+    { "index": 6, "id": "libra", "name_vi": "Thiên Bình", "deg_start": 180, "element": "Air", "modality": "Cardinal", "classical_ruler": "Venus", "modern_ruler": "Venus" },
+    { "index": 7, "id": "scorpio", "name_vi": "Bọ Cạp", "deg_start": 210, "element": "Water", "modality": "Fixed", "classical_ruler": "Mars", "modern_ruler": "Pluto" },
+    { "index": 8, "id": "sagittarius", "name_vi": "Nhân Mã", "deg_start": 240, "element": "Fire", "modality": "Mutable", "classical_ruler": "Jupiter", "modern_ruler": "Jupiter" },
+    { "index": 9, "id": "capricorn", "name_vi": "Ma Kết", "deg_start": 270, "element": "Earth", "modality": "Cardinal", "classical_ruler": "Saturn", "modern_ruler": "Saturn" },
+    { "index": 10, "id": "aquarius", "name_vi": "Bảo Bình", "deg_start": 300, "element": "Air", "modality": "Fixed", "classical_ruler": "Saturn", "modern_ruler": "Uranus" },
+    { "index": 11, "id": "pisces", "name_vi": "Song Ngư", "deg_start": 330, "element": "Water", "modality": "Mutable", "classical_ruler": "Jupiter", "modern_ruler": "Neptune" }
+  ],
+  "planets": [
+    { "id": "Moon", "name_vi": "Mặt Trăng", "speed_tier": "ultra_fast", "avg_deg_per_day": 13.18, "forecast_horizon": ["next_week"], "nature": "emotional_rhythm", "domains": ["health_energy", "family_home", "love_relationships"] },
+    { "id": "Sun", "name_vi": "Mặt Trời", "speed_tier": "fast", "avg_deg_per_day": 0.99, "forecast_horizon": ["next_week", "next_month"], "nature": "vitality_focus", "domains": ["career", "health_energy"] },
+    { "id": "Mercury", "name_vi": "Sao Thủy", "speed_tier": "fast", "avg_deg_per_day": 1.38, "forecast_horizon": ["next_week", "next_month"], "nature": "communication_logic", "retrograde_caution": "Tránh ký kết vội vàng, kiểm tra kỹ dữ liệu/lịch trình.", "domains": ["learning_growth", "career", "change_travel"] },
+    { "id": "Venus", "name_vi": "Sao Kim", "speed_tier": "fast", "avg_deg_per_day": 1.20, "forecast_horizon": ["next_week", "next_month"], "nature": "benefic_minor", "retrograde_caution": "Xem xét lại giá trị tình cảm & chi tiêu lớn.", "domains": ["love_relationships", "finance"] },
+    { "id": "Mars", "name_vi": "Sao Hỏa", "speed_tier": "medium_fast", "avg_deg_per_day": 0.52, "forecast_horizon": ["next_week", "next_month"], "nature": "malefic_minor_action", "retrograde_caution": "Tiết chế nóng nảy, năng lượng dễ phân tán.", "domains": ["career", "health_energy", "change_travel"] },
+    { "id": "Jupiter", "name_vi": "Sao Mộc", "speed_tier": "slow", "avg_deg_per_day": 0.083, "forecast_horizon": ["next_month", "next_year"], "nature": "benefic_major", "domains": ["finance", "career", "learning_growth", "change_travel"] },
+    { "id": "Saturn", "name_vi": "Sao Thổ", "speed_tier": "slow", "avg_deg_per_day": 0.033, "forecast_horizon": ["next_month", "next_year"], "nature": "malefic_major_structure", "domains": ["career", "health_energy", "family_home"] },
+    { "id": "Uranus", "name_vi": "Sao Thiên Vương", "speed_tier": "outer", "avg_deg_per_day": 0.012, "forecast_horizon": ["next_year"], "nature": "disruption_innovation", "domains": ["change_travel", "career"] },
+    { "id": "Neptune", "name_vi": "Sao Hải Vương", "speed_tier": "outer", "avg_deg_per_day": 0.006, "forecast_horizon": ["next_year"], "nature": "intuition_illusion", "domains": ["learning_growth", "love_relationships", "health_energy"] },
+    { "id": "Pluto", "name_vi": "Sao Diêm Vương", "speed_tier": "outer", "avg_deg_per_day": 0.004, "forecast_horizon": ["next_year"], "nature": "deep_transformation", "domains": ["career", "finance", "change_travel"] }
+  ],
+  "houses_12": [
+    { "number": 1, "theme_vi": "Bản thân, ngoại hình, khởi đầu mới", "domains": ["health_energy", "career"] },
+    { "number": 2, "theme_vi": "Thu nhập, tiền bạc, tài sản cá nhân", "domains": ["finance"] },
+    { "number": 3, "theme_vi": "Giao tiếp, học ngắn hạn, di chuyển gần, anh chị em", "domains": ["learning_growth", "change_travel", "family_home"] },
+    { "number": 4, "theme_vi": "Gia đình, nhà cửa, bất động sản, gốc rễ", "domains": ["family_home", "finance"] },
+    { "number": 5, "theme_vi": "Tình yêu lãng mạn, sáng tạo, con cái, giải trí", "domains": ["love_relationships", "learning_growth"] },
+    { "number": 6, "theme_vi": "Công việc hàng ngày, thói quen, sức khỏe", "domains": ["health_energy", "career"] },
+    { "number": 7, "theme_vi": "Hôn nhân, đối tác kinh doanh, hợp đồng", "domains": ["love_relationships", "career"] },
+    { "number": 8, "theme_vi": "Tài chính chung, đầu tư, chuyển hóa sâu", "domains": ["finance", "change_travel"] },
+    { "number": 9, "theme_vi": "Học cao, du lịch xa, triết lý sống, pháp lý", "domains": ["learning_growth", "change_travel"] },
+    { "number": 10, "theme_vi": "Sự nghiệp, danh vọng, địa vị xã hội", "domains": ["career"] },
+    { "number": 11, "theme_vi": "Bạn bè, cộng đồng, mạng lưới, ước mơ dài hạn", "domains": ["change_travel", "career"] },
+    { "number": 12, "theme_vi": "Tiềm thức, nghỉ ngơi, ẩn dật, giải tỏa áp lực cũ", "domains": ["health_energy", "learning_growth"] }
+  ],
+  "major_aspects": [
+    { "id": "conjunction", "name_vi": "Trùng tụ", "angle": 0, "orb_natal": 8, "orb_transit": 2.5, "base_valence": 0.2, "intensity": 1.0, "note": "Cát nếu có Jupiter/Venus, căng nếu có Saturn/Mars/Pluto." },
+    { "id": "sextile", "name_vi": "Lục hợp", "angle": 60, "orb_natal": 5, "orb_transit": 2.0, "base_valence": 0.65, "intensity": 0.6 },
+    { "id": "square", "name_vi": "Vuông góc", "angle": 90, "orb_natal": 7, "orb_transit": 2.5, "base_valence": -0.75, "intensity": 0.9 },
+    { "id": "trine", "name_vi": "Tam hợp", "angle": 120, "orb_natal": 7, "orb_transit": 2.5, "base_valence": 0.85, "intensity": 0.85 },
+    { "id": "opposition", "name_vi": "Đối đỉnh", "angle": 180, "orb_natal": 8, "orb_transit": 2.5, "base_valence": -0.65, "intensity": 0.95 }
+  ],
+  "transit_phase_multipliers": {
+    "exact_within_0_3_deg": 1.25,
+    "applying": 1.0,
+    "separating": 0.6
+  },
+  "annual_profections": {
+    "formula": "profected_house = (completed_solar_age % 12) + 1",
+    "lord_of_year_multiplier": 1.5
+  }
+}

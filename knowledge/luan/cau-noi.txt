@@ -1,0 +1,43 @@
+# menh_than
+# Nhóm sao ở Mệnh (Tử Vi) gặp nhóm Thập Thần dày nhất (Bát Tự)
+hanh_dong+ty|Hai môn cùng tả một người thích tự đi đường mình: sao ở Mệnh chủ động, Bát Tự lại dày Tỷ Kiếp. Sức bật lớn, đổi lại ít khi chịu dừng để nghe
+hanh_dong+thuc|Sao ở Mệnh ưa hành động, Bát Tự dày Thực Thương nên nhiều ý. Hai nét này cộng lại thường ra người nghĩ là làm, hợp việc sáng tạo hoặc tự chủ
+hanh_dong+tai|Sao ở Mệnh ưa hành động, Bát Tự dày Tài nên nhìn việc rất thực tế. Dễ thành người giỏi chớp cơ hội, cần thêm khoảng nghỉ
+hanh_dong+quan|Sao ở Mệnh muốn bứt ra, còn Bát Tự dày Quan Sát lại kéo về khuôn phép. Hai lực này giằng nhau, dùng khéo thì thành người làm được việc khó trong khuôn khổ
+hanh_dong+an|Sao ở Mệnh muốn đi nhanh, Bát Tự dày Ấn lại muốn nghĩ kỹ. Có lúc bạn thấy mình hai tính, và đó cũng là cách tự cân bằng
+vung+ty|Sao ở Mệnh vững, Bát Tự dày Tỷ Kiếp. Dễ là người có chính kiến và được bạn bè dựa vào, để ý lúc giữ ý mình quá lâu
+vung+thuc|Sao ở Mệnh giữ nề nếp, Bát Tự dày Thực Thương lại muốn nói và làm theo ý riêng. Hợp vai người vừa giữ khung vừa đem ý mới
+vung+tai|Sao ở Mệnh vững, Bát Tự dày Tài. Hai môn cùng gợi khả năng quản lý và lo toan, để ý lúc ôm hết việc của mọi người
+vung+quan|Hai môn cùng tả một người có trách nhiệm: sao ở Mệnh đĩnh đạc, Bát Tự dày Quan Sát. Được tin cậy, đổi lại dễ tự đặt áp lực
+vung+an|Sao ở Mệnh vững, Bát Tự dày Ấn. Dễ là người hiểu biết, có chỗ dựa, để ý lúc chần chừ vì muốn thật chắc
+nghi+ty|Sao ở Mệnh thiên về suy nghĩ và cảm nhận, Bát Tự dày Tỷ Kiếp cho thêm sự tự tin. Nghĩ kỹ rồi vẫn dám giữ ý mình
+nghi+thuc|Hai môn cùng tả một đầu óc nhiều ý: sao ở Mệnh nhạy, Bát Tự dày Thực Thương. Hợp việc viết, nói, thiết kế, để ý lúc ý nhiều mà việc chưa xong
+nghi+tai|Sao ở Mệnh hay suy tính, Bát Tự dày Tài. Dễ là người tính toán giỏi, để ý lúc lo tiền thành mất ngủ
+nghi+quan|Sao ở Mệnh nhạy, Bát Tự dày Quan Sát. Bên ngoài chỉn chu mà bên trong nghĩ nhiều, nên có người để trút bớt
+nghi+an|Hai môn cùng nghiêng về nội tâm: sao ở Mệnh hay nghĩ, Bát Tự dày Ấn. Học sâu và hiểu người, để ý lúc nghĩ thay cho làm
+# dong_thuan
+thuan|Hai môn cùng nghiêng về phía thuận ở chỗ này. Trong nghề, chỗ hai cách xem gặp nhau thường được để ý trước
+nang|Hai môn cùng nhắc nên cẩn thận ở chỗ này. Đây là nơi đáng chuẩn bị sớm, không phải nơi để lo sợ
+bt_hon|Bát Tự nghiêng thuận, Tử Vi thì dè dặt hơn. Có thể hiểu là sức của bạn có, còn hoàn cảnh cần thêm thời gian
+tv_hon|Tử Vi nghiêng thuận, Bát Tự thì dè dặt hơn. Có thể hiểu là hoàn cảnh mở ra, còn sức của bạn nên dùng vừa phải
+giua|Hai môn đều ở mức pha trộn, nên kết quả tùy nhiều vào cách bạn làm hơn là vào lá số
+# linh_vuc
+career|Công việc|quan_loc|Đây có thể là chỗ đáng đặt công sức lâu dài|Kết quả thường đến theo từng giai đoạn, giữ một nghề chính sẽ dễ thở hơn|Nên đi từng bước, có người hướng dẫn thì nhẹ hơn nhiều
+finance|Tiền bạc|tai_bach|Có khả năng gây dựng, phần cần thêm là kỷ luật giữ lại|Tiền vào ra tùy lúc, để riêng một khoản dự phòng thường giúp yên tâm|Nên giữ chi tiêu gọn và cân nhắc kỹ các khoản đòi quyết nhanh
+love|Tình cảm|phu_the|Có duyên gặp người hợp, phần còn lại là dành thời gian cho nhau|Mối quan hệ có lúc gần lúc xa, nói ra sớm thì dễ hiểu nhau hơn|Đây là chỗ cần nhiều kiên nhẫn, tìm hiểu lâu một chút thường có lợi
+family|Gia đình và nhà cửa|phu_mau,dien_trach,tu_tuc|Gia đình có thể là chỗ dựa tốt|Có chỗ dựa mà cũng có chỗ phải lo, chia việc rõ thì êm|Chuyện nhà dễ chiếm nhiều tâm sức, nên giữ một khoảng riêng cho mình
+friends|Bạn bè và cộng sự|no_boc,huynh_de|Người quanh bạn có thể giúp được nhiều|Bạn bè đủ kiểu, nên phân biệt người để vui và người để làm việc|Nên chậm lại khi góp vốn hoặc giao việc lớn cho người mới quen
+travel|Ra ngoài và thay đổi|thien_di|Ra ngoài thường mở thêm cơ hội|Đi hay ở đều được, chuẩn bị kỹ thì lợi hơn|Nên tìm hiểu nơi đến trước, tránh đổi chỗ chỉ vì đang bực
+health|Giữ sức|tat_ach,phuc_duc|Nền sức khá, giữ nếp đều là đủ|Sức lên xuống theo việc, nên xen kẽ lúc nghỉ|Nên ưu tiên giấc ngủ và khám định kỳ. Lá số không nói được bệnh, có dấu hiệu lạ thì nên hỏi bác sĩ
+# nhom_tre
+ty|thêm bạn, học cách chia sẻ|chơi nhóm, thể thao đồng đội
+thuc|thích thể hiện, nhiều sáng kiến|học vẽ, nhạc, viết, thuyết trình
+tai|tập việc thực tế, học cách giữ đồ và tiêu tiền|giao việc nhỏ có kết quả thấy được
+quan|nề nếp, thi cử và quy tắc nổi lên|chia bài thành phần nhỏ, bớt so sánh
+an|việc học, đọc và được người lớn kèm|đọc sách, tìm thầy hợp
+# sac_thai
+4|quãng thuận hơn hẳn
+3|quãng khá dễ thở
+2|quãng pha trộn, có được có lo
+1|quãng nên giữ nhịp
+0|quãng nên đi chậm và chừa khoảng đệm

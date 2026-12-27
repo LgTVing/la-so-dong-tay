@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "name": "Bát Tự (Tứ Trụ - Tử Bình) Algorithmic Rules",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "original_synthesis_of_public_domain_classical_bazi",
+      "description": "Quy tắc tính toán Bát Tự dựa trên Tử Bình kinh điển (Public Domain) và mô hình chấm điểm định lượng biên soạn độc lập."
+    }
+  },
+  "pillar_formulas": {
+    "year_stem": "(bazi_year + 6) % 10",
+    "year_branch": "(bazi_year + 8) % 12",
+    "month_branch": "(bazi_month_1_to_12 + 1) % 12",
+    "month_stem_wu_hu_dun": "(((year_stem % 5) * 2 + 2) + (bazi_month_1_to_12 - 1)) % 10",
+    "day_stem": "(jdn + 9) % 10",
+    "day_branch": "(jdn + 1) % 12",
+    "hour_branch": "floor(((hour_0_to_23 + 1) % 24) / 2)",
+    "hour_stem_wu_shu_dun": "((day_stem % 5) * 2 + hour_branch) % 10"
+  },
+  "ten_gods": [
+    {
+      "id": "ty_kien", "name_vi": "Tỷ Kiên", "relation": "same_element", "same_polarity": true,
+      "domains": ["career", "finance"],
+      "favorable_meaning": "Tự chủ, đồng đội hỗ trợ, năng lượng vững vàng.",
+      "unfavorable_meaning": "Cạnh tranh gay gắt, hao tài chia lợi, bảo thủ."
+    },
+    {
+      "id": "kiep_tai", "name_vi": "Kiếp Tài", "relation": "same_element", "same_polarity": false,
+      "domains": ["finance", "career", "love_relationships"],
+      "favorable_meaning": "Quyết đoán, mở rộng quan hệ xã giao, hợp tác táo bạo.",
+      "unfavorable_meaning": "Chi tiêu đột xuất, rủi ro tranh chấp tiền bạc, xung đột cảm xúc."
+    },
+    {
+      "id": "thuc_than", "name_vi": "Thực Thần", "relation": "dm_generates", "same_polarity": true,
+      "domains": ["learning_growth", "finance", "health_energy"],
+      "favorable_meaning": "Sáng tạo dồi dào, hưởng thụ nhẹ nhàng, sinh tài bền vững.",
+      "unfavorable_meaning": "Chậm trễ hành động, chủ quan, thiếu kỷ luật."
+    },
+    {
+      "id": "thuong_quan", "name_vi": "Thương Quan", "relation": "dm_generates", "same_polarity": false,
+      "domains": ["career", "change_travel", "love_relationships"],
+      "favorable_meaning": "Đột phá ý tưởng, thể hiện tài năng xuất sắc, đổi mới.",
+      "unfavorable_meaning": "Khẩu thiệt thị phi, mâu thuẫn cấp trên hoặc bạn đời."
+    },
+    {
+      "id": "chinh_tai", "name_vi": "Chính Tài", "relation": "dm_controls", "same_polarity": false,
+      "domains": ["finance", "love_relationships"],
+      "favorable_meaning": "Thu nhập chính ổn định, tích lũy tốt, gia đạo hài hòa.",
+      "unfavorable_meaning": "Áp lực chi phí cố định, mệt mỏi vì quản lý tiền bạc."
+    },
+    {
+      "id": "thien_tai", "name_vi": "Thiên Tài", "relation": "dm_controls", "same_polarity": true,
+      "domains": ["finance", "change_travel"],
+      "favorable_meaning": "Cơ hội tài lộc bất ngờ, đầu tư hoặc nguồn thu phụ khởi sắc.",
+      "unfavorable_meaning": "Dễ đầu tư mạo hiểm, tiền vào nhanh ra nhanh."
+    },
+    {
+      "id": "chinh_quan", "name_vi": "Chính Quan", "relation": "controls_dm", "same_polarity": false,
+      "domains": ["career", "love_relationships"],
+      "favorable_meaning": "Thăng tiến, uy tín tăng cao, công việc có quy củ và được công nhận.",
+      "unfavorable_meaning": "Áp lực trách nhiệm nặng, gò bó quy định."
+    },
+    {
+      "id": "that_sat", "name_vi": "Thất Sát", "relation": "controls_dm", "same_polarity": true,
+      "domains": ["career", "health_energy", "change_travel"],
+      "favorable_meaning": "Uy quyền mạnh, vượt qua thử thách lớn, bứt phá lãnh đạo.",
+      "unfavorable_meaning": "Áp lực đột ngột, stress cao, cần chú ý sức khỏe và tiểu nhân."
+    },
+    {
+      "id": "chinh_an", "name_vi": "Chính Ấn", "relation": "generates_dm", "same_polarity": false,
+      "domains": ["learning_growth", "family_home", "career"],
+      "favorable_meaning": "Quý nhân nâng đỡ, học hành thi cử thuận lợi, giấy tờ/bất động sản tốt.",
+      "unfavorable_meaning": "Ỷ lại, chậm chạp trước cơ hội kinh doanh."
+    },
+    {
+      "id": "thien_an", "name_vi": "Thiên Ấn", "relation": "generates_dm", "same_polarity": true,
+      "domains": ["learning_growth", "health_energy"],
+      "favorable_meaning": "Trực giác sắc bén, nghiên cứu chuyên sâu, giải pháp độc đáo.",
+      "unfavorable_meaning": "Lo âu nội tâm, thay đổi kế hoạch bất ngờ, cô độc."
+    }
+  ],
+  "twelve_life_stages": {
+    "order": ["Trường Sinh", "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy", "Bệnh", "Tử", "Mộ", "Tuyệt", "Thai", "Dưỡng"],
+    "classical_start_branch_by_stem": {
+      "0": { "branch": 11, "direction": 1 },
+      "1": { "branch": 6, "direction": -1 },
+      "2": { "branch": 2, "direction": 1 },
+      "3": { "branch": 9, "direction": -1 },
+      "4": { "branch": 2, "direction": 1 },
+      "5": { "branch": 9, "direction": -1 },
+      "6": { "branch": 5, "direction": 1 },
+      "7": { "branch": 0, "direction": -1 },
+      "8": { "branch": 8, "direction": 1 },
+      "9": { "branch": 3, "direction": -1 }
+    }
+  },
+  "strength_scoring_model": {
+    "position_weights_total_100": {
+      "month_branch": 36,
+      "day_branch": 14,
+      "month_stem": 10,
+      "hour_stem": 10,
+      "hour_branch": 10,
+      "year_branch": 8,
+      "year_stem": 6,
+      "day_stem": 6
+    },
+    "thresholds": {
+      "special_weak_max": 20,
+      "weak_max": 42,
+      "balanced_max": 58,
+      "strong_max": 80,
+      "special_strong_min": 80
+    }
+  },
+  "luck_cycles_forecast": {
+    "da_van_direction": {
+      "forward_cases": ["male_yang_year", "female_yin_year"],
+      "backward_cases": ["male_yin_year", "female_yang_year"],
+      "time_conversion": { "days_per_year": 3, "hours_per_year": 72, "months_per_day": 4 }
+    },
+    "layer_weights": {
+      "next_year": { "da_van": 0.35, "luu_nien": 0.65 },
+      "next_month": { "da_van": 0.20, "luu_nien": 0.30, "luu_nguyet": 0.50 },
+      "next_week": { "luu_nien": 0.15, "luu_nguyet": 0.35, "luu_nhat_7d": 0.50 }
+    },
+    "stem_vs_branch_weight": { "stem": 0.4, "branch": 0.6 }
+  }
+}

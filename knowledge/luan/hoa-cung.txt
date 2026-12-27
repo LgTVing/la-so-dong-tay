@@ -1,0 +1,48 @@
+loc|menh|Hóa Lộc ở Mệnh thường cho người dễ gặp may về cơ hội, được quý mến, biết hưởng
+loc|phu_mau|Hóa Lộc ở Phụ Mẫu gợi được cha mẹ, người trên hoặc giấy tờ mang lại lợi
+loc|phuc_duc|Hóa Lộc ở Phúc Đức gợi lòng dễ vui, có phần phúc từ nếp nhà
+loc|dien_trach|Hóa Lộc ở Điền Trạch gợi duyên với nhà cửa, tài sản tăng dần
+loc|quan_loc|Hóa Lộc ở Quan Lộc gợi công việc trôi chảy, làm nghề mình có lợi
+loc|no_boc|Hóa Lộc ở Nô Bộc gợi bạn bè đem cơ hội tới, đổi lại hay tốn cho bạn
+loc|thien_di|Hóa Lộc ở Thiên Di gợi ra ngoài gặp dịp tốt, đi xa có lợi
+loc|tat_ach|Hóa Lộc ở Tật Ách gợi sức hồi khá, để ý chuyện ăn uống sung túc
+loc|tai_bach|Hóa Lộc ở Tài Bạch gợi nguồn tiền thông, có nhiều hơn một lối thu
+loc|tu_tuc|Hóa Lộc ở Tử Tức gợi niềm vui từ con cái hoặc từ thứ mình tạo ra
+loc|phu_the|Hóa Lộc ở Phu Thê gợi tình cảm có duyên, bạn đời mang lại điều tốt
+loc|huynh_de|Hóa Lộc ở Huynh Đệ gợi anh chị em, bạn thân hỗ trợ nhau
+quyen|menh|Hóa Quyền ở Mệnh thường cho người chủ động, thích cầm trịch
+quyen|phu_mau|Hóa Quyền ở Phụ Mẫu gợi người trên có tiếng nói mạnh, dễ phải theo ý họ
+quyen|phuc_duc|Hóa Quyền ở Phúc Đức gợi ý chí bên trong lớn, khó nghỉ
+quyen|dien_trach|Hóa Quyền ở Điền Trạch gợi bạn muốn tự quyết chuyện nhà
+quyen|quan_loc|Hóa Quyền ở Quan Lộc gợi có dịp nắm việc, lên vai trò cao hơn
+quyen|no_boc|Hóa Quyền ở Nô Bộc gợi bạn bè hoặc cấp dưới mạnh, dễ lấn
+quyen|thien_di|Hóa Quyền ở Thiên Di gợi ra ngoài có uy, dễ được nghe theo
+quyen|tat_ach|Hóa Quyền ở Tật Ách gợi hay ép sức mình
+quyen|tai_bach|Hóa Quyền ở Tài Bạch gợi muốn tự tay quản tiền, dám làm lớn
+quyen|tu_tuc|Hóa Quyền ở Tử Tức gợi con cái cứng cỏi, hoặc mình nghiêm với con
+quyen|phu_the|Hóa Quyền ở Phu Thê gợi một trong hai người muốn dẫn dắt
+quyen|huynh_de|Hóa Quyền ở Huynh Đệ gợi anh chị em có người quyết thay
+khoa|menh|Hóa Khoa ở Mệnh thường cho người có tiếng tốt, ham học, gặp khó dễ có người nói giúp
+khoa|phu_mau|Hóa Khoa ở Phụ Mẫu gợi duyên với học hành, bằng cấp, thầy tốt
+khoa|phuc_duc|Hóa Khoa ở Phúc Đức gợi lòng thanh thản, có gu tinh thần
+khoa|dien_trach|Hóa Khoa ở Điền Trạch gợi nhà có nếp, giấy tờ rõ
+khoa|quan_loc|Hóa Khoa ở Quan Lộc gợi được ghi nhận nhờ chuyên môn
+khoa|no_boc|Hóa Khoa ở Nô Bộc gợi quen người có học, giúp bằng lời khuyên
+khoa|thien_di|Hóa Khoa ở Thiên Di gợi ra ngoài được tiếng tốt
+khoa|tat_ach|Hóa Khoa ở Tật Ách gợi gặp mệt thì tìm được đúng người giúp
+khoa|tai_bach|Hóa Khoa ở Tài Bạch gợi tiền đến đều từ uy tín
+khoa|tu_tuc|Hóa Khoa ở Tử Tức gợi con cái ham học hoặc có tiếng tốt
+khoa|phu_the|Hóa Khoa ở Phu Thê gợi quan hệ có sự tôn trọng
+khoa|huynh_de|Hóa Khoa ở Huynh Đệ gợi anh chị em giúp nhau chuyện học, chuyện nghề
+ky|menh|Hóa Kỵ ở Mệnh thường cho người hay tự đòi hỏi, để tâm nhiều, dễ thấy chưa đủ
+ky|phu_mau|Hóa Kỵ ở Phụ Mẫu gợi điều chưa nói được với cha mẹ, hoặc giấy tờ hay trục trặc
+ky|phuc_duc|Hóa Kỵ ở Phúc Đức gợi khó thả lỏng, vui chưa trọn
+ky|dien_trach|Hóa Kỵ ở Điền Trạch gợi chuyện nhà cửa làm bận tâm, nên rõ giấy tờ
+ky|quan_loc|Hóa Kỵ ở Quan Lộc gợi công việc phải đi vòng, dồn nhiều tâm sức
+ky|no_boc|Hóa Kỵ ở Nô Bộc gợi dễ buồn vì bạn bè, nên cẩn thận khi góp vốn
+ky|thien_di|Hóa Kỵ ở Thiên Di gợi ra ngoài hay gặp trở ngại nhỏ, nên chuẩn bị kỹ
+ky|tat_ach|Hóa Kỵ ở Tật Ách gợi hay nén mệt, nên khám và nghỉ định kỳ
+ky|tai_bach|Hóa Kỵ ở Tài Bạch gợi hay lo chuyện tiền, dòng tiền lúc kẹt lúc thông
+ky|tu_tuc|Hóa Kỵ ở Tử Tức gợi lo nhiều cho con, hoặc việc sáng tạo hay dang dở
+ky|phu_the|Hóa Kỵ ở Phu Thê gợi tình cảm là nơi bạn học nhiều nhất, dễ để bụng
+ky|huynh_de|Hóa Kỵ ở Huynh Đệ gợi có khúc mắc với anh chị em, chuyện tiền nên rõ

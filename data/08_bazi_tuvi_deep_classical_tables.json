@@ -1,0 +1,129 @@
+{
+  "metadata": {
+    "name": "Deep Classical BaZi & Zi Wei Dou Shu Verified Tables",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "public_domain_classical_eastern_tables_and_original_synthesis",
+      "description": "Bảng Nhân Nguyên Tư Lệnh 12 tháng, quy tắc Chân Hóa vs Hợp Trói, bảng Miếu/Vượng/Đắc/Bình/Hãm 14 Chính tinh Tử Vi, Tuần/Triệt và các vòng sao lớn (Public Domain)."
+    }
+  },
+  "bazi_deep_logic": {
+    "nhan_nguyen_tu_lenh_30_days": {
+      "description": "Số ngày cầm quyền (tư lệnh) của từng Thiên Can sau giờ giao Tiết Khí (Jie) theo Uyên Hải Tử Bình & Tam Mệnh Thông Hội. Tổng mỗi tháng = 30 ngày.",
+      "months_by_branch_index": {
+        "0": [{ "stem": "Nhâm", "days": 10 }, { "stem": "Quý", "days": 20 }],
+        "1": [{ "stem": "Quý", "days": 9 }, { "stem": "Tân", "days": 3 }, { "stem": "Kỷ", "days": 18 }],
+        "2": [{ "stem": "Mậu", "days": 7 }, { "stem": "Bính", "days": 7 }, { "stem": "Giáp", "days": 16 }],
+        "3": [{ "stem": "Giáp", "days": 10 }, { "stem": "Ất", "days": 20 }],
+        "4": [{ "stem": "Ất", "days": 9 }, { "stem": "Quý", "days": 3 }, { "stem": "Mậu", "days": 18 }],
+        "5": [{ "stem": "Mậu", "days": 7 }, { "stem": "Canh", "days": 7 }, { "stem": "Bính", "days": 16 }],
+        "6": [{ "stem": "Bính", "days": 10 }, { "stem": "Kỷ", "days": 9 }, { "stem": "Đinh", "days": 11 }],
+        "7": [{ "stem": "Đinh", "days": 9 }, { "stem": "Ất", "days": 3 }, { "stem": "Kỷ", "days": 18 }],
+        "8": [{ "stem": "Mậu", "days": 7 }, { "stem": "Nhâm", "days": 7 }, { "stem": "Canh", "days": 16 }],
+        "9": [{ "stem": "Canh", "days": 10 }, { "stem": "Tân", "days": 20 }],
+        "10": [{ "stem": "Tân", "days": 9 }, { "stem": "Đinh", "days": 3 }, { "stem": "Mậu", "days": 18 }],
+        "11": [{ "stem": "Mậu", "days": 7 }, { "stem": "Giáp", "days": 7 }, { "stem": "Nhâm", "days": 16 }]
+      }
+    },
+    "transformation_vs_binding_rules": {
+      "true_transformation_requires": [
+        "adjacent_pillars == true",
+        "month_branch_supports_transformed_element == true",
+        "no_strong_adjacent_blocker_element == true"
+      ],
+      "binding_effect_if_not_transformed": {
+        "effective_power_multiplier": 0.60,
+        "interpretation": "Hợp Trói (Hợp Nhi Bất Hóa): giảm 40% lực tác động của cả hai Can/Chi tham gia."
+      },
+      "pillar_distance_multipliers": {
+        "adjacent_gap_0": 1.0,
+        "separated_gap_1": 0.5,
+        "separated_gap_2_year_hour": 0.25
+      },
+      "harmony_strength_multipliers": {
+        "full_three_harmony": 1.0,
+        "half_harmony_with_cardinal": 0.65,
+        "arch_harmony_missing_cardinal": 0.35,
+        "six_harmony": 0.75
+      },
+      "clash_relieved_by_harmony_multiplier": 0.50
+    }
+  },
+  "tuvi_deep_logic": {
+    "brightness_multipliers": {
+      "M": { "label_vi": "Miếu địa", "multiplier": 1.40 },
+      "V": { "label_vi": "Vượng địa", "multiplier": 1.20 },
+      "D": { "label_vi": "Đắc địa", "multiplier": 1.00 },
+      "B": { "label_vi": "Bình hòa", "multiplier": 0.75 },
+      "H": { "label_vi": "Hãm địa", "multiplier": 0.35 }
+    },
+    "major_stars_brightness_12_branches_ty_to_hoi": {
+      "note": "Thứ tự 12 phần tử tương ứng [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi] chuẩn hóa theo Nam Phái / Tử Vi Đẩu Số Toàn Thư.",
+      "Tử Vi":      ["B", "M", "M", "V", "D", "V", "M", "M", "V", "B", "D", "V"],
+      "Thiên Cơ":   ["M", "H", "D", "V", "M", "B", "M", "H", "D", "V", "M", "B"],
+      "Thái Dương": ["H", "H", "V", "M", "V", "V", "M", "D", "B", "H", "H", "H"],
+      "Vũ Khúc":    ["V", "M", "D", "B", "M", "B", "V", "M", "D", "V", "M", "B"],
+      "Thiên Đồng": ["V", "H", "D", "M", "B", "M", "H", "H", "V", "B", "B", "M"],
+      "Liêm Trinh": ["B", "D", "M", "B", "V", "H", "B", "D", "M", "B", "V", "H"],
+      "Thiên Phủ":  ["M", "M", "M", "B", "M", "D", "V", "M", "D", "B", "M", "D"],
+      "Thái Âm":    ["M", "M", "H", "H", "H", "H", "H", "B", "D", "V", "V", "M"],
+      "Tham Lang":  ["V", "M", "B", "D", "M", "H", "V", "M", "B", "D", "M", "H"],
+      "Cự Môn":     ["V", "H", "M", "M", "B", "B", "V", "H", "M", "M", "B", "V"],
+      "Thiên Tướng":["M", "M", "M", "H", "D", "D", "V", "D", "M", "H", "D", "D"],
+      "Thiên Lương":["M", "V", "M", "M", "V", "H", "M", "V", "D", "H", "V", "H"],
+      "Thất Sát":   ["V", "D", "M", "H", "B", "B", "V", "D", "M", "H", "B", "B"],
+      "Phá Quân":   ["M", "V", "H", "H", "V", "B", "M", "V", "H", "H", "V", "B"]
+    },
+    "tuan_and_triet_voids": {
+      "tuan_formula": "jia_b = mod12(year_branch - year_stem); [mod12(jia_b - 2), mod12(jia_b - 1)]",
+      "triet_by_year_stem": {
+        "0": [8, 9], "5": [8, 9],
+        "1": [6, 7], "6": [6, 7],
+        "2": [4, 5], "7": [4, 5],
+        "3": [2, 3], "8": [2, 3],
+        "4": [0, 1], "9": [0, 1]
+      },
+      "effect_rules": {
+        "bright_star_hit_by_void_multiplier": 0.60,
+        "fallen_star_hit_by_void_inversion": "Giảm 50% tác hại Hãm địa, chuyển sang thế phản vi kỳ cách.",
+        "empty_palace_with_void": "Giúp cung Vô Chính Diệu ổn định, giảm lực xâm nhập của sát tinh."
+      }
+    },
+    "auxiliary_star_rings": {
+      "vong_thai_tue_12_clockwise_from_year_branch": [
+        "Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù",
+        "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù"
+      ],
+      "vong_bac_si_12_from_loc_ton": {
+        "direction_rule": "Dương Nam / Âm Nữ đi thuận (+1); Âm Nam / Dương Nữ đi nghịch (-1)",
+        "stars": [
+          "Bác Sĩ", "Lực Sĩ", "Thanh Long", "Tiểu Hao", "Tướng Quân", "Tấu Thư",
+          "Phi Liêm", "Hỷ Thần", "Bệnh Phù", "Đại Hao", "Phục Binh", "Quan Phủ"
+        ]
+      },
+      "vong_truong_sinh_12_by_bureau": {
+        "start_branch_by_bureau": { "2": 8, "3": 11, "4": 5, "5": 8, "6": 2 },
+        "direction_rule": "Dương Nam / Âm Nữ đi thuận (+1); Âm Nam / Dương Nữ đi nghịch (-1)",
+        "stars": [
+          "Trường Sinh", "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy",
+          "Bệnh", "Tử", "Mộ", "Tuyệt", "Thai", "Dưỡng"
+        ]
+      },
+      "hoa_tinh_linh_tinh_start_by_year_branch_group": {
+        "note": "Khởi giờ Tý tại cung gốc rồi đếm thuận đến giờ sinh (theo bản Nam Phái phổ thông / Toàn Thư; một số phái Bắc đếm theo Âm/Dương giới tính).",
+        "2_6_10": { "hoa_tinh_start": 1, "linh_tinh_start": 3 },
+        "8_0_4":  { "hoa_tinh_start": 2, "linh_tinh_start": 10 },
+        "5_9_1":  { "hoa_tinh_start": 3, "linh_tinh_start": 10 },
+        "11_3_7": { "hoa_tinh_start": 9, "linh_tinh_start": 10 }
+      }
+    },
+    "palace_evaluation_weights": {
+      "self_palace": 0.50,
+      "opposite_palace_plus_6": 0.25,
+      "trine_palace_plus_4": 0.10,
+      "trine_palace_plus_8": 0.10,
+      "flanking_palaces_minus1_plus1": 0.05,
+      "empty_palace_borrow_opposite_ratio": 0.70
+    }
+  }
+}

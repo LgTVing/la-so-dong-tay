@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "name": "Pythagorean Numerology Rules & Personal Cycle Forecasts",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "original_synthesis_of_public_domain_pythagorean_numerology",
+      "description": "Công thức Thần Số Học Pythagoras chuẩn (Component Reduction) và chu kỳ 9 nhịp Năm/Tháng/Tuần/Ngày Cá Nhân."
+    }
+  },
+  "letter_mapping_pythagorean": {
+    "A": 1, "J": 1, "S": 1,
+    "B": 2, "K": 2, "T": 2,
+    "C": 3, "L": 3, "U": 3,
+    "D": 4, "M": 4, "V": 4,
+    "E": 5, "N": 5, "W": 5,
+    "F": 6, "O": 6, "X": 6,
+    "G": 7, "P": 7, "Y": 7,
+    "H": 8, "Q": 8, "Z": 8,
+    "I": 9, "R": 9
+  },
+  "master_numbers": [11, 22, 33],
+  "karmic_debt_numbers": [13, 14, 16, 19],
+  "formulas": {
+    "life_path_default": "reduce(reduce(birth_month) + reduce(birth_day) + reduce(birth_year), preserve_masters=true)",
+    "pinnacle_1_end_age": "36 - reduce(life_path, preserve_masters=false)",
+    "personal_year": "reduce(reduce(birth_month, false) + reduce(birth_day, false) + reduce(target_year, false), preserve_masters=false)",
+    "personal_month": "reduce(personal_year + target_month, preserve_masters=false)",
+    "personal_day": "reduce(personal_month + target_day, preserve_masters=false)",
+    "personal_week_anchor": "reduce(personal_month + week_of_month_1_to_5, preserve_masters=false)"
+  },
+  "core_and_cycle_meanings": {
+    "1": {
+      "keywords": ["Khởi đầu", "Độc lập", "Lãnh đạo", "Gieo hạt"],
+      "opportunity_bias": 35,
+      "primary_domains": ["career", "change_travel"],
+      "cycle_guidance": "Thời điểm vàng để mở dự án mới, ra quyết định độc lập và đặt mục tiêu cho chu kỳ mới."
+    },
+    "2": {
+      "keywords": ["Hợp tác", "Kiên nhẫn", "Ngoại giao", "Cảm xúc"],
+      "opportunity_bias": 15,
+      "primary_domains": ["love_relationships", "family_home"],
+      "cycle_guidance": "Chậm lại để lắng nghe, vun đắp mối quan hệ và phối hợp đồng đội thay vì đi một mình."
+    },
+    "3": {
+      "keywords": ["Sáng tạo", "Giao tiếp", "Tỏa sáng", "Lạc quan"],
+      "opportunity_bias": 30,
+      "primary_domains": ["learning_growth", "love_relationships", "career"],
+      "cycle_guidance": "Phát huy khả năng trình bày, mở rộng kết nối xã hội và truyền cảm hứng; tránh phân tán."
+    },
+    "4": {
+      "keywords": ["Nền tảng", "Kỷ luật", "Thực tế", "Ổn định"],
+      "opportunity_bias": 5,
+      "primary_domains": ["career", "finance", "health_energy"],
+      "cycle_guidance": "Tập trung quy trình, quản lý chi tiêu chặt chẽ, chăm sóc sức khỏe và xây dựng bền vững."
+    },
+    "5": {
+      "keywords": ["Tự do", "Thay đổi", "Dịch chuyển", "Đột phá"],
+      "opportunity_bias": 20,
+      "volatility_bias": 30,
+      "primary_domains": ["change_travel", "career"],
+      "cycle_guidance": "Đón nhận cơ hội bất ngờ, linh hoạt thích ứng với biến động; tránh cam kết bốc đồng."
+    },
+    "6": {
+      "keywords": ["Gia đình", "Trách nhiệm", "Yêu thương", "Hài hòa"],
+      "opportunity_bias": 25,
+      "primary_domains": ["family_home", "love_relationships", "finance"],
+      "cycle_guidance": "Ưu tiên tổ ấm, người thân, trách nhiệm cộng đồng và cân bằng công việc – cuộc sống."
+    },
+    "7": {
+      "keywords": ["Chiêm nghiệm", "Học sâu", "Phân tích", "Tĩnh lặng"],
+      "opportunity_bias": -10,
+      "primary_domains": ["learning_growth", "health_energy"],
+      "cycle_guidance": "Phù hợp nghiên cứu, nâng cấp chuyên môn và nghỉ ngơi tinh thần; không nên mở rộng đầu tư mạo hiểm."
+    },
+    "8": {
+      "keywords": ["Thành tựu", "Tài chính", "Quyền lực", "Thu hoạch"],
+      "opportunity_bias": 40,
+      "primary_domains": ["finance", "career"],
+      "cycle_guidance": "Giai đoạn gặt hái thành quả vật chất và thăng tiến sự nghiệp; đề cao tính công bằng và quản trị."
+    },
+    "9": {
+      "keywords": ["Hoàn tất", "Buông bỏ", "Nhân đạo", "Tổng kết"],
+      "opportunity_bias": 0,
+      "volatility_bias": 20,
+      "primary_domains": ["change_travel", "learning_growth", "family_home"],
+      "cycle_guidance": "Khép lại dự án/thói quen cũ không còn phù hợp để dọn đường cho chu kỳ 1 kế tiếp."
+    },
+    "11": {
+      "keywords": ["Trực giác bậc thầy", "Cảm hứng", "Tâm linh", "Nhạy cảm"],
+      "opportunity_bias": 25,
+      "volatility_bias": 25,
+      "primary_domains": ["learning_growth", "love_relationships"],
+      "cycle_guidance": "Trực giác sắc bén và sức ảnh hưởng lớn, nhưng cần giữ cân bằng thần kinh trước áp lực."
+    },
+    "22": {
+      "keywords": ["Kiến tạo vĩ mô", "Tầm nhìn thực tiễn", "Kỷ luật đỉnh cao"],
+      "opportunity_bias": 45,
+      "primary_domains": ["career", "finance"],
+      "cycle_guidance": "Biến ý tưởng lớn thành công trình thực tế có tác động dài hạn."
+    },
+    "33": {
+      "keywords": ["Chữa lành", "Phụng sự", "Tình yêu vô điều kiện"],
+      "opportunity_bias": 35,
+      "primary_domains": ["family_home", "love_relationships", "learning_growth"],
+      "cycle_guidance": "Lan tỏa giá trị nhân văn, hướng dẫn và hỗ trợ cộng đồng."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lá số Đông và Tây</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b5321f'/%3E%3Cpath d='M6 6h20v20H6zM6 11h20M6 21h20M11 6v5M11 21v5M21 6v5M21 21v5M11 11v10M21 11v10' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start" class="start">
+  <div class="start-form">
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M6 6h20v20H6zM6 11h20M6 21h20M11 6v5M11 21v5M21 6v5M21 21v5M11 11v10M21 11v10"/></svg>Lá số Đông và Tây</p>
+    <h1>Đọc lá số của bạn, có căn cứ từng câu</h1>
+    <p class="lead">Bát Tự, Tử Vi, chiêm tinh và thần số học từ một ngày sinh. Đông và Tây được để riêng để bạn tự so.</p>
+    <form id="form" novalidate>
+      <fieldset class="field"><legend>Ngày sinh dương lịch</legend>
+        <div class="dmy">
+          <label>Ngày<input id="bd" inputmode="numeric" maxlength="2" autocomplete="bday-day" placeholder="05"></label>
+          <label>Tháng<input id="bm" inputmode="numeric" maxlength="2" autocomplete="bday-month" placeholder="11"></label>
+          <label>Năm<input id="by" inputmode="numeric" maxlength="4" autocomplete="bday-year" placeholder="1995"></label>
+        </div>
+      </fieldset>
+      <fieldset class="field"><legend>Giờ sinh</legend>
+        <div class="hm"><label>Giờ<select id="bh"><option value="">Không nhớ</option></select></label><label>Phút<input id="bi" inputmode="numeric" maxlength="2" placeholder="00"></label></div>
+        <small>Có giờ sinh thì xem được Tử Vi và Cung Mọc.</small>
+      </fieldset>
+      <fieldset class="field"><legend>Giới tính</legend>
+        <div class="seg"><label><input type="radio" name="gender" value="female"><span>Nữ</span></label><label><input type="radio" name="gender" value="male"><span>Nam</span></label><label><input type="radio" name="gender" value="" checked><span>Không nêu</span></label></div>
+        <small>Dùng để tính các vận mười năm.</small>
+      </fieldset>
+      <div class="pair">
+        <div class="field"><label for="place">Nơi sinh</label><select id="place"></select></div>
+        <div class="field"><label for="name">Họ tên</label><input id="name" autocomplete="off" aria-describedby="nameHelp"><small id="nameHelp">Chỉ dùng cho Thần số học.</small></div>
+      </div>
+      <div id="custom" class="triple" hidden>
+        <div class="field"><label for="lat">Vĩ độ</label><input id="lat" inputmode="decimal" placeholder="48.86"></div>
+        <div class="field"><label for="lng">Kinh độ</label><input id="lng" inputmode="decimal" placeholder="2.35"></div>
+        <div class="field"><label for="tz">Múi giờ</label><input id="tz" placeholder="Europe/Paris"></div>
+      </div>
+      <p id="formError" class="error" role="alert" hidden></p>
+      <div class="gate"><button class="primary" type="submit" id="submit">Lập lá số</button></div>
+    </form>
+    <p class="fine">Ý nghĩa trong app là truyền thống văn hóa, chưa có bằng chứng khoa học cho thấy dự báo được tương lai. Thông tin bạn nhập chỉ lưu trên máy này.</p>
+  </div>
+  <aside class="start-side">
+    <div id="sky"></div>
+    <div class="free"><div id="rack" class="rack" aria-hidden="true"></div><h2>Xem ngay, không cần ngày sinh</h2>
+      <ul>
+        <li><button type="button" data-guest="east.kieu"><strong>Bói Kiều</strong><span>Mở Truyện Kiều, gặp câu nào đọc câu ấy</span></button></li>
+        <li><button type="button" data-guest="east.cast"><strong>Gieo quẻ</strong><span>Tung ba đồng xu, đọc một trong 64 quẻ</span></button></li>
+        <li><button type="button" data-guest="west.tarot"><strong>Tarot</strong><span>Rút một lá cho hôm nay hoặc trải nhiều lá</span></button></li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="topbar"><button type="button" id="openNav" class="iconbtn" aria-label="Mở danh mục" aria-expanded="false" aria-controls="nav"></button><span id="barTitle"></span><button type="button" id="openChat2" class="iconbtn" aria-label="Hỏi đáp"></button></header>
+  <aside id="nav" class="nav" aria-label="Danh mục">
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M6 6h20v20H6zM6 11h20M6 21h20M11 6v5M11 21v5M21 6v5M21 21v5M11 11v10M21 11v10"/></svg>Lá số Đông và Tây</p>
+    <div id="who" class="who"><div id="whoText"></div><button type="button" id="edit" class="plain small"></button></div>
+    <nav id="menu" aria-label="Phương pháp"></nav>
+  </aside>
+  <main class="reading" id="panel" tabindex="-1">
+    <header class="head"><div><p id="school" class="school"></p><h1 id="title"></h1><p id="intro" class="lead"></p><button type="button" id="openChat"></button></div><div id="emblem" class="emblem" aria-hidden="true"></div></header>
+    <section id="cases" aria-label="Lưu ý về cách tính"></section>
+    <div id="content"></div>
+  </main>
+  <aside class="margin" id="margin" aria-label="Chú giải và hỏi đáp">
+    <div class="margin-tabs"><div role="tablist" aria-label="Khung bên"><button role="tab" id="mt-note" data-m="note" aria-controls="noteBox">Chú giải</button><button role="tab" id="mt-chat" data-m="chat" aria-controls="chatBox">Hỏi đáp</button></div><button type="button" id="closeMargin" class="iconbtn" aria-label="Đóng khung bên"></button></div>
+    <div id="noteBox" class="note-box" role="tabpanel" aria-labelledby="mt-note" aria-live="polite"></div>
+    <div id="chatBox" class="chat-box" role="tabpanel" aria-labelledby="mt-chat" hidden>
+      <div id="log" class="log" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form">
+        <p id="about" class="about" hidden><span id="aboutText"></span><button type="button" class="link" id="aboutOff">Bỏ</button></p>
+        <label for="q" class="sr">Câu hỏi</label>
+        <textarea id="q" rows="2" maxlength="2000" placeholder="Công việc năm tới của tôi thế nào?"></textarea>
+        <div class="chat-actions"><label class="switch"><input type="checkbox" id="useAi"> Trả lời bằng AI</label><button class="primary" type="submit" id="ask">Hỏi</button></div>
+        <small id="aiHelp">Khi bật, lá số đã tính, kết quả gieo và câu hỏi được gửi tới Claude. Tên và ngày sinh không gửi, nhưng có thể suy ra ngày sinh từ lá số.</small>
+      </form>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

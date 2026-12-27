@@ -1,0 +1,28 @@
+{
+  "name": "la-so-dong-tay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bộ tính lá số Đông và Tây, kho chú giải Graph RAG và chatbot",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "build:kb": "node --disable-warning=ExperimentalWarning src/rag/build.js",
+    "eval:rag": "node --disable-warning=ExperimentalWarning tests/rag-eval.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@huggingface/transformers": "^4.3.2",
+    "astronomy-engine": "^2.1.19",
+    "sqlite-vec": "^0.1.9"
+  },
+  "devDependencies": {
+    "@fontsource-variable/literata": "^6.0.1",
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "iztro": "^2.7.1",
+    "lunar-javascript": "^1.8.1"
+  }
+}

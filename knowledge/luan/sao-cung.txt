@@ -1,0 +1,280 @@
+# Tử Vi
+loi: muốn làm chủ, có lòng tự trọng cao và để ý danh dự
+sang: Sao sáng nên khí chất đĩnh đạc, người khác dễ tin và giao việc lớn
+mo: Sao không sáng nên dễ thấy mình chưa được nhìn nhận đúng, hoặc ôm việc vì sợ mất vị trí
+van_thuan: có dịp đứng ra cầm việc, được người trên để mắt
+van_kho: dễ gánh trách nhiệm nhiều hơn quyền hạn
+nen: chọn vài người thật giỏi để san việc
+giu: tránh để sĩ diện quyết thay lý trí
+menh: Bạn thường có dáng của người đứng đầu, thích tự quyết và khó chịu khi bị xem nhẹ
+phu_mau: Cha mẹ hoặc người trên hay đặt kỳ vọng cao, cũng thường là chỗ dựa có tiếng nói
+phuc_duc: Bên trong bạn cần thấy đời mình có ý nghĩa, ít thỏa mãn với chuyện tầm thường
+dien_trach: Bạn có khuynh hướng coi trọng nơi ở đàng hoàng, dễ có phần tài sản từ gia đình hoặc tự gây dựng
+quan_loc: Công việc hợp vai điều phối, quản lý, nơi có thứ bậc rõ ràng
+no_boc: Bạn bè hay có người giỏi hơn mình về vị thế, đôi khi khó sai bảo
+thien_di: Ra ngoài dễ được trọng, gặp người có vai vế
+tat_ach: Thể trạng nhìn chung có sức chống đỡ, chỗ mệt thường đến từ việc ôm quá nhiều
+tai_bach: Tiền thường đến cùng uy tín và vị trí, chi tiêu cũng chuộng cái xứng tầm
+tu_tuc: Con cái thường có cá tính, muốn được hỏi ý kiến
+phu_the: Bạn dễ bị thu hút bởi người có bản lĩnh, và cũng dễ có chuyện ai nghe ai
+huynh_de: Anh chị em có người nổi bật, vừa đáng tự hào vừa dễ bị so sánh
+# Thiên Cơ
+loi: suy tính nhanh, thích tìm cách khác và hay đổi hướng
+sang: Sao sáng nên đầu óc linh hoạt, tính toán có lớp lang
+mo: Sao mờ nên nghĩ nhiều mà khó chốt, dễ lo xa thành mệt
+van_thuan: hợp học thêm nghề, đổi cách làm, tìm lối đi mới
+van_kho: kế hoạch dễ thay đổi giữa chừng
+nen: viết kế hoạch ra giấy và đặt hạn chốt
+giu: tránh đổi hướng chỉ vì sốt ruột
+menh: Bạn thường là người tính trước, học nhanh và không ngồi yên một chỗ lâu
+phu_mau: Quan hệ với cha mẹ thiên về trao đổi, lý lẽ, có lúc xa cách vì khác suy nghĩ
+phuc_duc: Tâm trí ít khi nghỉ, cần sở thích giúp đầu óc chậm lại
+dien_trach: Chỗ ở hay thay đổi hoặc thích sửa sang, sắp xếp lại
+quan_loc: Công việc hợp phân tích, kỹ thuật, tư vấn, lên kế hoạch
+no_boc: Bạn bè nhiều kiểu, đến rồi đi, giữ được ít mà chất
+thien_di: Đi lại nhiều thì mở được nhiều ý, môi trường mới giúp bạn sáng ra
+tat_ach: Chỗ mệt thường nằm ở giấc ngủ và sự căng đầu
+tai_bach: Tiền đến từ đầu óc và tay nghề, lúc nhiều lúc ít theo dự án
+tu_tuc: Con cái thường lanh, hay hỏi, cần được giải thích hơn là ra lệnh
+phu_the: Bạn hợp người nói chuyện được, mối quan hệ cần cái mới để không nhạt
+huynh_de: Anh chị em mỗi người một hướng, hợp giúp nhau bằng ý kiến
+# Thái Dương
+loi: thẳng, hay cho đi và coi trọng tiếng tăm
+sang: Sao sáng nên sự rộng rãi của bạn được đáp lại, tiếng tốt đi trước
+mo: Sao khuất sáng nên làm nhiều mà ít được ghi nhận, dễ mệt vì cho quá tay
+van_thuan: hợp ra mặt, nhận việc công khai, làm việc có tiếng nói
+van_kho: dễ vất vả vì chuyện chung
+nen: nói rõ phần việc và phần công của mình
+giu: tránh nhận lời chỉ vì ngại từ chối
+menh: Bạn thường nhiệt tình, nói thẳng và khó làm ngơ trước chuyện bất công
+phu_mau: Bóng của người cha hoặc người đàn ông lớn tuổi trong nhà khá đậm
+phuc_duc: Bạn thấy vui khi có ích cho người khác, ít hợp lối sống khép kín
+dien_trach: Nhà cửa có thể hưởng từ đời trước nhưng cần tự tay giữ gìn
+quan_loc: Công việc hợp nơi đông người: giảng dạy, truyền thông, quản lý, việc công
+no_boc: Bạn hay giúp bạn bè trước, nên cần chọn người biết giữ nghĩa
+thien_di: Ra ngoài năng nổ, càng đi càng có tiếng, đổi lại là bận
+tat_ach: Chỗ cần giữ là sức, vì hay làm quá giờ
+tai_bach: Tiền đến theo danh tiếng, vào được mà ra cũng nhanh
+tu_tuc: Con cái thường hướng ngoại, thích được công nhận
+phu_the: Bạn đời hay là người năng động, bận rộn, cần sắp giờ cho nhau
+huynh_de: Anh chị em có người đứng ra lo việc chung
+# Vũ Khúc
+loi: thực tế, nói ít làm nhiều và rõ ràng chuyện tiền nong
+sang: Sao sáng nên giỏi xoay xở và giữ được thành quả
+mo: Sao mờ nên dễ cứng, vì tiền mà căng thẳng với người thân
+van_thuan: hợp gây dựng tài chính, làm việc cần quyết đoán
+van_kho: dễ căng vì chi tiêu hoặc việc phải tự gánh
+nen: đặt con số cụ thể cho từng mục tiêu
+giu: tránh để lời thẳng thành lời gắt
+menh: Bạn thường chắc tay, chịu khó và thích kết quả nhìn thấy được
+phu_mau: Tình cảm với cha mẹ có mà ít nói ra, dễ hiểu lầm vì thẳng quá
+phuc_duc: Bạn yên lòng khi tài chính ổn, khó nghỉ khi việc còn dở
+dien_trach: Có khả năng tự mua sắm nhà cửa bằng sức mình
+quan_loc: Công việc hợp tài chính, kỹ thuật, kinh doanh, nơi tính bằng kết quả
+no_boc: Quan hệ bạn bè rõ ràng, ít mà bền
+thien_di: Ra ngoài kiếm được việc thật, cần mềm hơn khi giao tiếp
+tat_ach: Hay chịu đựng rồi mới nói, nên để ý dấu hiệu mệt sớm hơn
+tai_bach: Đây là chỗ sao này hợp nhất, giỏi kiếm và giỏi giữ, chỉ cần tránh liều vì tự tin
+tu_tuc: Dạy con thiên về kỷ luật, nên thêm lời khen
+phu_the: Hai người dễ thiên về lo việc hơn là nói lời ngọt, cần chủ động bày tỏ
+huynh_de: Anh chị em giúp nhau bằng việc làm, chuyện tiền nên rõ từ đầu
+# Thiên Đồng
+loi: hiền, dễ thích nghi và muốn sống nhẹ nhõm
+sang: Sao sáng nên gặp khó thường có người đỡ, tâm tính dễ chịu
+mo: Sao mờ nên dễ chần chừ, đổi ý hoặc buông sớm
+van_thuan: đời sống dễ thở hơn, có dịp hưởng điều mình gây dựng
+van_kho: dễ lười đổi mới, để việc trôi
+nen: đặt một thử thách nhỏ để giữ nhịp
+giu: tránh né chuyện khó quá lâu
+menh: Bạn thường hòa nhã, có nét trẻ lâu và ngại tranh hơn thua
+phu_mau: Cha mẹ có phần chiều hoặc nhẹ tay, quan hệ khá êm
+phuc_duc: Đây là chỗ sao này rất hợp, bạn biết tìm niềm vui trong chuyện nhỏ
+dien_trach: Nhà cửa đến dần dần, thường phải tự gây rồi mới yên
+quan_loc: Công việc hợp dịch vụ, chăm sóc, sáng tạo, môi trường thân thiện
+no_boc: Bạn bè dễ mến, vui là chính, việc lớn cần chọn người chắc
+thien_di: Ra ngoài dễ được thương, đi xa thường gặp may nhỏ
+tat_ach: Sức khỏe nhìn chung hợp nếp sống điều độ, tránh thả lỏng quá
+tai_bach: Tiền đến từ từ, đủ dùng, nên có người nhắc tiết kiệm
+tu_tuc: Quan hệ với con gần gũi như bạn
+phu_the: Bạn hợp người dịu dàng, tình cảm lớn dần theo thời gian
+huynh_de: Anh chị em hòa thuận, ít va chạm
+# Liêm Trinh
+loi: có nguyên tắc riêng, cảm xúc mạnh và giỏi giao tế
+sang: Sao sáng nên biết giữ chừng mực, vừa khéo vừa có lập trường
+mo: Sao mờ nên dễ mâu thuẫn trong lòng, vướng chuyện giấy tờ hoặc lời qua tiếng lại
+van_thuan: hợp việc cần bản lĩnh, thương lượng, giữ kỷ luật
+van_kho: dễ vướng quy định hoặc tình cảm phức tạp
+nen: đọc kỹ giấy tờ, hỏi người hiểu luật
+giu: tránh quyết khi đang nóng
+menh: Bạn thường có hai mặt cùng lúc, rất lý và rất tình
+phu_mau: Khác quan điểm với cha mẹ là chuyện dễ gặp, cần nói bằng sự tôn trọng
+phuc_duc: Lòng hay bận, cần một nguyên tắc sống để bám vào
+dien_trach: Nhà cửa nên rõ ràng giấy tờ ngay từ đầu
+quan_loc: Công việc hợp nơi có luật lệ: hành chính, pháp lý, an ninh, quản trị
+no_boc: Bạn bè nhiều tầng lớp, nên phân biệt thân và quen
+thien_di: Ra ngoài khéo, dễ được chú ý, cũng dễ bị nói tới
+tat_ach: Nên để ý nếp nghỉ ngơi khi cảm xúc lên xuống
+tai_bach: Kiếm tiền qua quan hệ và sự khéo, tránh các khoản mập mờ
+tu_tuc: Con cái có cá tính mạnh, càng ép càng chống
+phu_the: Tình cảm sâu đậm mà dễ ghen hoặc giận lâu, cần nói rõ ranh giới
+huynh_de: Anh chị em thương nhau nhưng dễ tranh lý
+# Thiên Phủ
+loi: chắc chắn, giỏi giữ và thích sự ổn định
+sang: Sao sáng nên giữ được của, giữ được người
+mo: Sao kém sáng nên giữ kỹ quá, bỏ lỡ dịp vì thận trọng
+van_thuan: hợp tích lũy, củng cố, quản lý
+van_kho: dễ đứng yên trong vùng an toàn
+nen: dành một phần nhỏ để thử điều mới
+giu: tránh để sự lo xa thành keo kiệt với chính mình
+menh: Bạn thường điềm đạm, có uy ngầm, người khác yên tâm khi giao việc
+phu_mau: Cha mẹ là chỗ dựa vững, có nề nếp
+phuc_duc: Bạn thích sống yên, coi trọng sự đủ đầy
+dien_trach: Đây là chỗ sao này hợp, có duyên giữ nhà đất
+quan_loc: Công việc hợp quản lý, tài chính, hành chính, nơi ổn định lâu dài
+no_boc: Bạn bè đáng tin, có người giúp quản việc
+thien_di: Ra ngoài được tin cậy, hợp nơi quen hơn nơi quá lạ
+tat_ach: Thể trạng khá, chỗ cần để ý là ăn uống và ít vận động
+tai_bach: Tiền vào đều, giữ tốt, hợp tích lũy dài hạn
+tu_tuc: Con cái ngoan nếp, được lo chu đáo
+phu_the: Bạn đời hay là người chín chắn, biết lo
+huynh_de: Anh chị em có người làm trụ
+# Thái Âm
+loi: tinh tế, kín đáo và chăm chút cho nhà cửa, người thân
+sang: Sao sáng nên cảm nhận tốt, tích lũy âm thầm mà bền
+mo: Sao khuất sáng nên hay nghĩ ngợi, giữ trong lòng, dễ tủi
+van_thuan: hợp tích lũy, chuyện nhà cửa, việc cần sự tỉ mỉ
+van_kho: dễ lo thầm và mệt vì cảm xúc
+nen: nói ra điều mình cần thay vì chờ người khác hiểu
+giu: tránh quyết chuyện tiền lúc đang buồn
+menh: Bạn thường dịu, để ý chi tiết, có đời sống nội tâm phong phú
+phu_mau: Bóng của người mẹ hoặc người phụ nữ trong nhà khá đậm
+phuc_duc: Bạn cần khoảng yên, hợp nghệ thuật, thiên nhiên
+dien_trach: Đây là chỗ sao này rất hợp, có duyên với nhà đất và sự ấm cúng
+quan_loc: Công việc hợp tài chính, thiết kế, chăm sóc, nghiên cứu, việc hậu trường
+no_boc: Bạn bè ít mà tâm sự được, có người giúp kín đáo
+thien_di: Ra ngoài nhẹ nhàng, hợp môi trường lịch sự
+tat_ach: Chỗ cần giữ là giấc ngủ và tâm trạng
+tai_bach: Tiền tích từ từ, hợp tài sản dài hạn hơn là lướt nhanh
+tu_tuc: Gần con bằng sự chăm chút, con thường nhạy cảm
+phu_the: Bạn đời hay là người tinh tế, cần được lắng nghe
+huynh_de: Tình anh chị em âm thầm mà sâu
+# Tham Lang
+loi: ham sống, nhiều tài lẻ và giao thiệp rộng
+sang: Sao sáng nên mở được nhiều cửa, biến sở thích thành nghề
+mo: Sao mờ nên dễ dàn trải, ham vui hoặc hứa nhiều
+van_thuan: hợp mở quan hệ, học tài mới, thử lĩnh vực mới
+van_kho: dễ tiêu hao vì tiệc tùng, đam mê hoặc chuyện tình cảm
+nen: chọn một đam mê để đi sâu
+giu: tránh các lời mời kiếm nhanh
+menh: Bạn thường cuốn hút, tò mò và không muốn bỏ lỡ điều hay
+phu_mau: Với cha mẹ khi gần khi xa, hợp nói chuyện như bạn
+phuc_duc: Bạn cần sự mới mẻ, để ý đừng tìm vui thay cho nghỉ
+dien_trach: Nhà cửa hay thay đổi, sau mới ổn
+quan_loc: Công việc hợp kinh doanh, giải trí, đối ngoại, nơi cần duyên
+no_boc: Quen biết rộng, nên phân biệt bạn vui và bạn khó
+thien_di: Ra ngoài rất có duyên, cơ hội đến qua người quen
+tat_ach: Nên để ý điều độ trong ăn uống và thức khuya
+tai_bach: Kiếm được từ quan hệ và sự nhạy, cần kỷ luật khi tiêu
+tu_tuc: Con cái năng khiếu, thích tự do
+phu_the: Tình cảm nồng, cần tin nhau và cùng có thú vui chung
+huynh_de: Anh chị em mỗi người một vẻ, vui khi gặp
+# Cự Môn
+loi: giỏi nói, hay đặt câu hỏi và nhìn ra chỗ chưa ổn
+sang: Sao sáng nên lời nói có sức nặng, hợp nghề dùng miệng lưỡi và phân tích
+mo: Sao mờ nên dễ bị hiểu lầm, vướng lời ra tiếng vào
+van_thuan: hợp trình bày, đàm phán, học chuyên sâu
+van_kho: dễ tranh cãi hoặc bị nói sau lưng
+nen: hỏi lại cho rõ và ghi lại điều đã thỏa thuận
+giu: tránh nói lúc bực, tránh chuyện nghe kể lại
+menh: Bạn thường nghĩ sâu, nói có lý và khó tin ngay điều gì
+phu_mau: Với cha mẹ dễ khác lời, hãy chọn lúc bình tĩnh để nói
+phuc_duc: Lòng hay hoài nghi, viết ra sẽ nhẹ hơn
+dien_trach: Nhà đất cần xem kỹ giấy tờ, ranh giới
+quan_loc: Công việc hợp giảng dạy, luật, tư vấn, nghiên cứu, truyền thông
+no_boc: Bạn bè dễ có lúc hiểu lầm, nói thẳng sớm thì tốt hơn
+thien_di: Ra ngoài nên cẩn trọng lời nói, giỏi thuyết phục khi chuẩn bị kỹ
+tat_ach: Nên để ý ăn uống đúng bữa và cách giải tỏa căng thẳng
+tai_bach: Tiền đến từ lời nói và chất xám, tranh chấp nhỏ nên giải quyết sớm
+tu_tuc: Con hay hỏi vặn, hợp cách dạy bằng đối thoại
+phu_the: Hai người dễ cãi vì câu chữ, thương nhau thì nên học cách nghe
+huynh_de: Anh chị em có lúc khắc khẩu
+# Thiên Tướng
+loi: công bằng, thích giúp và coi trọng thể diện
+sang: Sao sáng nên được tin giao việc, giữ lời
+mo: Sao mờ nên dễ bị kéo theo ý người khác
+van_thuan: hợp hợp tác, làm việc có giấy tờ, có người đỡ
+van_kho: dễ vướng việc của người khác
+nen: chọn kỹ người đi cùng, vì sao này chịu ảnh hưởng của hai bên
+giu: tránh đứng tên hoặc bảo lãnh khi chưa rõ
+menh: Bạn thường chỉn chu, biết điều và không chịu được sự bất công
+phu_mau: Cha mẹ trọng lễ nghĩa, sẵn lòng hỗ trợ
+phuc_duc: Bạn thích đời sống tươm tất, có qua có lại
+dien_trach: Nhà cửa gọn gàng, có thể nhờ người giúp mà có
+quan_loc: Công việc hợp vai trợ lý cấp cao, hành chính, nhân sự, ngoại giao
+no_boc: Có bạn tốt giúp thật lòng
+thien_di: Ra ngoài được nể vì cách cư xử
+tat_ach: Nhìn chung ổn nếu giữ nếp đều
+tai_bach: Tiền đến đều, thường qua công việc ổn định
+tu_tuc: Con cái biết điều, có trách nhiệm
+phu_the: Bạn đời chu đáo, hai người hợp cùng xây dựng
+huynh_de: Anh chị em biết đỡ nhau
+# Thiên Lương
+loi: hay che chở, thích khuyên bảo và sống có đạo lý
+sang: Sao sáng nên gặp khó thường gỡ được, được người lớn tuổi quý
+mo: Sao mờ nên dễ lo chuyện người mà bỏ chuyện mình
+van_thuan: hợp học, dạy, giúp người, việc dài hạn
+van_kho: gặp rắc rối rồi mới được giải, dễ mệt vì lo
+nen: tìm người đi trước để hỏi
+giu: tránh khuyên khi người ta chưa hỏi
+menh: Bạn thường chín hơn tuổi, thích giúp và có chút bảo thủ
+phu_mau: Có duyên được cha mẹ, người lớn che chở
+phuc_duc: Đời sống tinh thần vững, hợp việc thiện
+dien_trach: Có thể nhận nhà cửa từ người thân, sống yên
+quan_loc: Công việc hợp giáo dục, y tế, xã hội, giám sát
+no_boc: Bạn bè lớn tuổi hoặc từng trải giúp được nhiều
+thien_di: Ra ngoài có quý nhân, đi đâu cũng gặp người giúp
+tat_ach: Sao này được coi là đỡ cho cung này, gặp mệt thì hồi tốt
+tai_bach: Tiền không vội, nên tránh việc được nhanh mà không rõ
+tu_tuc: Con cái hiền, được dạy kỹ
+phu_the: Hợp người chín chắn, có thể chênh tuổi
+huynh_de: Có anh chị em đóng vai người lớn
+# Thất Sát
+loi: độc lập, dám làm và quyết nhanh
+sang: Sao sáng nên bản lĩnh, chịu được áp lực lớn
+mo: Sao mờ nên dễ nóng, làm một mình rồi đuối
+van_thuan: hợp khởi sự, chuyển hướng, nhận việc khó
+van_kho: biến động nhanh, dễ căng
+nen: có phương án hai trước khi lao vào
+giu: tránh quyết lớn khi đang mệt
+menh: Bạn thường mạnh mẽ, ít nói về khó khăn và muốn tự đi con đường của mình
+phu_mau: Sớm tự lập, xa thì thương gần thì dễ cãi
+phuc_duc: Lòng ít yên, cần vận động để xả
+dien_trach: Nhà cửa thay đổi vài lần, tự tay gây dựng
+quan_loc: Công việc hợp nơi thử thách: kinh doanh, kỹ thuật, điều hành, việc tự chủ
+no_boc: Bạn bè thẳng tính, có người giỏi nhưng khó giữ
+thien_di: Ra ngoài mạnh dạn, hợp đi xa lập nghiệp
+tat_ach: Nên để ý an toàn khi vận động, đi lại
+tai_bach: Kiếm theo đợt, có lúc lớn, nên để dành khi thuận
+tu_tuc: Con cái mạnh mẽ, cần khoảng tự do
+phu_the: Hai cá tính mạnh, nên cho nhau không gian, cưới chín chắn hơn cưới vội
+huynh_de: Anh chị em mỗi người tự lo
+# Phá Quân
+loi: thích phá cái cũ làm cái mới, ghét gò bó
+sang: Sao sáng nên đổi thay mang lại kết quả
+mo: Sao mờ nên hao sức hao của vì đổi nhiều
+van_thuan: hợp làm mới, bỏ thứ không còn hợp
+van_kho: chi nhiều, xáo trộn, phải làm lại
+nen: đổi từng phần, giữ lại một điểm tựa
+giu: tránh cắt đứt khi còn giận
+menh: Bạn thường táo bạo, khó ngồi yên và không ngại bắt đầu lại
+phu_mau: Khác thế hệ rõ, cần thời gian để hiểu nhau
+phuc_duc: Bạn thấy sống khi được đổi mới, dễ mệt vì tự gây xáo trộn
+dien_trach: Nhà cửa hay sửa, dời, ổn định muộn hơn
+quan_loc: Công việc hợp đổi mới, khởi nghiệp, sáng tạo, xử lý khủng hoảng
+no_boc: Bạn bè thay đổi theo từng giai đoạn
+thien_di: Ra ngoài nhiều biến chuyển, hợp nơi năng động
+tat_ach: Nên để ý nhịp nghỉ vì hay dốc hết sức
+tai_bach: Tiền vào ra mạnh, nên tách quỹ dự phòng
+tu_tuc: Con cái có ý riêng từ sớm
+phu_the: Tình cảm nhiều sóng, hợp người chịu cùng thay đổi
+huynh_de: Anh chị em ít giống nhau

@@ -1,0 +1,501 @@
+{
+ "metadata": {
+  "name": "Độ sáng 14 chính tinh và 6 phụ tinh theo 12 cung (Tý..Hợi)",
+  "source": "Trích từ thư viện iztro 2.7.1, giấy phép MIT, © SylarLong",
+  "note": "Bảng thông dụng. Tử Vi Đẩu Số Tân Biên và một số phái Việt Nam có vài ô khác.",
+  "levels": ["Miếu", "Vượng", "Đắc", "Lợi", "Bình", "Bất đắc", "Hãm"],
+  "note_vn": "table_vn: bảng phái Việt Nam, trích từ thư viện lasotuvi (MIT, © doanguyen). 14 chính tinh đã khớp với lá số ví dụ công khai trên saoduyen.vn."
+ },
+ "table": {
+  "Vũ Khúc": ["Vượng", "Miếu", "Đắc", "Lợi", "Miếu", "Bình", "Vượng", "Miếu", "Đắc", "Lợi", "Miếu", "Bình"],
+  "Thiên Tướng": ["Miếu", "Miếu", "Miếu", "Hãm", "Đắc", "Đắc", "Miếu", "Đắc", "Miếu", "Hãm", "Đắc", "Đắc"],
+  "Thái Dương": ["Hãm", "Bất đắc", "Vượng", "Miếu", "Vượng", "Vượng", "Vượng", "Đắc", "Đắc", "Bình", "Bất đắc", "Hãm"],
+  "Thiên Lương": ["Miếu", "Vượng", "Miếu", "Miếu", "Miếu", "Hãm", "Miếu", "Vượng", "Hãm", "Đắc", "Miếu", "Hãm"],
+  "Thất Sát": ["Vượng", "Miếu", "Miếu", "Vượng", "Miếu", "Bình", "Vượng", "Miếu", "Miếu", "Vượng", "Miếu", "Bình"],
+  "Văn Khúc": ["Đắc", "Miếu", "Bình", "Vượng", "Đắc", "Miếu", "Hãm", "Vượng", "Đắc", "Miếu", "Hãm", "Vượng"],
+  "Thiên Cơ": ["Miếu", "Hãm", "Đắc", "Vượng", "Lợi", "Bình", "Miếu", "Hãm", "Đắc", "Vượng", "Lợi", "Bình"],
+  "Tử Vi": ["Bình", "Miếu", "Vượng", "Vượng", "Đắc", "Vượng", "Miếu", "Miếu", "Vượng", "Vượng", "Đắc", "Vượng"],
+  "Phá Quân": ["Miếu", "Vượng", "Đắc", "Hãm", "Vượng", "Bình", "Miếu", "Vượng", "Đắc", "Hãm", "Vượng", "Bình"],
+  "Hỏa Tinh": ["Hãm", "Đắc", "Miếu", "Lợi", "Hãm", "Đắc", "Miếu", "Lợi", "Hãm", "Đắc", "Miếu", "Lợi"],
+  "Liêm Trinh": ["Bình", "Lợi", "Miếu", "Bình", "Lợi", "Hãm", "Bình", "Lợi", "Miếu", "Bình", "Lợi", "Hãm"],
+  "Thiên Phủ": ["Miếu", "Miếu", "Miếu", "Đắc", "Miếu", "Đắc", "Vượng", "Miếu", "Đắc", "Vượng", "Miếu", "Đắc"],
+  "Văn Xương": ["Đắc", "Miếu", "Hãm", "Lợi", "Đắc", "Miếu", "Hãm", "Lợi", "Đắc", "Miếu", "Hãm", "Lợi"],
+  "Linh Tinh": ["Hãm", "Đắc", "Miếu", "Lợi", "Hãm", "Đắc", "Miếu", "Lợi", "Hãm", "Đắc", "Miếu", "Lợi"],
+  "Thái Âm": ["Miếu", "Miếu", "Vượng", "Hãm", "Hãm", "Hãm", "Bất đắc", "Bất đắc", "Lợi", "Vượng", "Vượng", "Miếu"],
+  "Đà La": [null, "Miếu", "Hãm", null, "Miếu", "Hãm", null, "Miếu", "Hãm", null, "Miếu", "Hãm"],
+  "Tham Lang": ["Vượng", "Miếu", "Bình", "Lợi", "Miếu", "Hãm", "Vượng", "Miếu", "Bình", "Lợi", "Miếu", "Hãm"],
+  "Thiên Đồng": ["Vượng", "Bất đắc", "Lợi", "Bình", "Bình", "Miếu", "Hãm", "Bất đắc", "Vượng", "Bình", "Bình", "Miếu"],
+  "Cự Môn": ["Vượng", "Bất đắc", "Miếu", "Miếu", "Hãm", "Vượng", "Vượng", "Bất đắc", "Miếu", "Miếu", "Hãm", "Vượng"],
+  "Kình Dương": ["Hãm", "Miếu", null, "Hãm", "Miếu", null, "Hãm", "Miếu", null, "Hãm", "Miếu", null]
+ },
+ "table_vn": {
+  "Tử Vi": ["Bình", "Đắc", "Miếu", "Bình", "Vượng", "Miếu", "Miếu", "Đắc", "Miếu", "Bình", "Vượng", "Bình"],
+  "Liêm Trinh": ["Vượng", "Đắc", "Vượng", "Hãm", "Miếu", "Hãm", "Vượng", "Đắc", "Vượng", "Hãm", "Miếu", "Hãm"],
+  "Thiên Đồng": ["Vượng", "Hãm", "Miếu", "Đắc", "Hãm", "Đắc", "Hãm", "Hãm", "Miếu", "Hãm", "Hãm", "Đắc"],
+  "Vũ Khúc": ["Vượng", "Miếu", "Vượng", "Đắc", "Miếu", "Hãm", "Vượng", "Miếu", "Vượng", "Đắc", "Miếu", "Hãm"],
+  "Thái Dương": ["Hãm", "Đắc", "Vượng", "Vượng", "Vượng", "Miếu", "Miếu", "Đắc", "Hãm", "Hãm", "Hãm", "Hãm"],
+  "Thiên Cơ": ["Đắc", "Đắc", "Hãm", "Miếu", "Miếu", "Vượng", "Đắc", "Đắc", "Vượng", "Miếu", "Miếu", "Hãm"],
+  "Thái Âm": ["Vượng", "Đắc", "Hãm", "Hãm", "Hãm", "Hãm", "Hãm", "Đắc", "Vượng", "Miếu", "Miếu", "Miếu"],
+  "Tham Lang": ["Hãm", "Miếu", "Đắc", "Hãm", "Vượng", "Hãm", "Hãm", "Miếu", "Đắc", "Hãm", "Vượng", "Hãm"],
+  "Cự Môn": ["Vượng", "Hãm", "Vượng", "Miếu", "Hãm", "Hãm", "Vượng", "Hãm", "Đắc", "Miếu", "Hãm", "Đắc"],
+  "Thiên Tướng": ["Vượng", "Đắc", "Miếu", "Hãm", "Vượng", "Đắc", "Vượng", "Đắc", "Miếu", "Hãm", "Vượng", "Đắc"],
+  "Thiên Lương": ["Vượng", "Đắc", "Vượng", "Vượng", "Miếu", "Hãm", "Miếu", "Đắc", "Vượng", "Hãm", "Miếu", "Hãm"],
+  "Thất Sát": ["Miếu", "Đắc", "Miếu", "Hãm", "Hãm", "Vượng", "Miếu", "Đắc", "Miếu", "Hãm", "Hãm", "Vượng"],
+  "Phá Quân": ["Miếu", "Vượng", "Hãm", "Hãm", "Đắc", "Hãm", "Miếu", "Vượng", "Hãm", "Hãm", "Đắc", "Hãm"],
+  "Đà La": ["Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm"],
+  "Kình Dương": ["Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm"],
+  "Linh Tinh": ["Hãm", "Hãm", "Đắc", "Đắc", "Đắc", "Đắc", "Đắc", "Hãm", "Hãm", "Hãm", "Hãm", "Hãm"],
+  "Hỏa Tinh": ["Hãm", "Hãm", "Đắc", "Đắc", "Đắc", "Đắc", "Đắc", "Hãm", "Hãm", "Hãm", "Hãm", "Hãm"],
+  "Văn Xương": ["Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Đắc"],
+  "Văn Khúc": ["Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Đắc"],
+  "Địa Không": ["Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc"],
+  "Địa Kiếp": ["Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc", "Hãm", "Hãm", "Đắc"],
+  "Hóa Kỵ": [null, "Đắc", null, null, "Đắc", null, null, "Đắc", null, null, "Đắc", null],
+  "Đại Hao": [null, null, "Đắc", "Đắc", null, null, null, null, "Đắc", "Đắc", null, null],
+  "Tiểu Hao": [null, null, "Đắc", "Đắc", null, null, null, null, "Đắc", "Đắc", null, null],
+  "Thiên Khốc": ["Đắc", "Đắc", null, "Đắc", null, null, "Đắc", "Đắc", null, "Đắc", null, null],
+  "Thiên Hư": ["Đắc", "Đắc", null, "Đắc", null, null, "Đắc", "Đắc", null, "Đắc", null, null],
+  "Thiên Mã": [null, null, "Đắc", null, null, "Đắc", null, null, null, null, null, null],
+  "Thiên Hình": [null, null, "Đắc", "Đắc", null, null, null, null, "Đắc", "Đắc", null, null],
+  "Thiên Riêu": [null, null, "Đắc", "Đắc", null, null, null, null, null, "Đắc", "Đắc", null],
+  "Thiên Phủ": ["Miếu", "Bình", "Miếu", "Bình", "Vượng", "Đắc", "Miếu", "Đắc", "Miếu", "Bình", "Vượng", "Đắc"]
+ },
+ "star_meta": {
+  "Tử Vi": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Liêm Trinh": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Đồng": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Vũ Khúc": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Thái Dương": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Cơ": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Thiên Phủ": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Thái Âm": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Tham Lang": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Cự Môn": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thiên Tướng": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thiên Lương": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Thất Sát": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Phá Quân": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thái Tuế": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Thiếu Dương": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Tang Môn": {
+   "hanh": "Mộc",
+   "nhom": "hung"
+  },
+  "Thiếu Âm": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Quan Phù": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Tử Phù": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Tuế Phá": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Long Đức": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Bạch Hổ": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Phúc Đức": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Điếu Khách": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Trực Phù": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Lộc Tồn": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Bác Sĩ": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Lực Sĩ": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thanh Long": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Tiểu Hao": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Tướng Quân": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Tấu Thư": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Phi Liêm": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Hỷ Thần": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Bệnh Phù": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Đại Hao": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Phục Binh": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Tràng Sinh": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Mộc Dục": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Quan Đới": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Lâm Quan": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Đế Vượng": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Suy": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Bệnh": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Tử": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Mộ": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Tuyệt": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Thai": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Dưỡng": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Đà La": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Kình Dương": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Địa Không": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Địa Kiếp": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Linh Tinh": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Hỏa Tinh": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Văn Xương": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Văn Khúc": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thiên Khôi": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Việt": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Hữu Bật": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Long Trì": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Phượng Các": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Tam Thai": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Bát Tọa": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Ân Quang": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Thiên Quý": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Thiên Khốc": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Thiên Hư": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Thiên Đức": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Nguyệt Đức": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Hình": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Thiên Riêu": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Thiên Y": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Quốc Ấn": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Đường Phù": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Đào Hoa": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Hồng Loan": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thiên Hỷ": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Thiên Giải": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Địa Giải": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Giải Thần": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Thai Phụ": {
+   "hanh": "Kim",
+   "nhom": "cat"
+  },
+  "Phong Cáo": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Thiên Tài": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Thiên Thọ": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Thiên Thương": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Thiên Sứ": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Thiên La": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Địa Võng": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Hóa Khoa": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Hóa Quyền": {
+   "hanh": "Thủy",
+   "nhom": "cat"
+  },
+  "Hóa Lộc": {
+   "hanh": "Mộc",
+   "nhom": "cat"
+  },
+  "Hóa Kỵ": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Cô Thần": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Quả Tú": {
+   "hanh": "Thổ",
+   "nhom": "hung"
+  },
+  "Thiên Mã": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Phá Toái": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Thiên Quan": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Phúc": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Lưu Hà": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Thiên Trù": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Kiếp Sát": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  },
+  "Hoa Cái": {
+   "hanh": "Kim",
+   "nhom": "hung"
+  },
+  "Lưu Niên Văn Tinh": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Đẩu Quân": {
+   "hanh": "Hỏa",
+   "nhom": "cat"
+  },
+  "Thiên Không": {
+   "hanh": "Thủy",
+   "nhom": "hung"
+  },
+  "Tả Phụ": {
+   "hanh": "Thổ",
+   "nhom": "cat"
+  },
+  "Quan Phủ": {
+   "hanh": "Hỏa",
+   "nhom": "hung"
+  }
+ }
+}

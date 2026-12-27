@@ -1,0 +1,224 @@
+{
+  "metadata": {
+    "name": "Can Chi, Ngũ Hành, Tàng Can, 60 Hoa Giáp Nạp Âm & 24 Tiết Khí",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "public_domain_classical_calendar_and_elements",
+      "description": "Bảng chuẩn lịch pháp Can Chi, Ngũ Hành, Tàng Can, 60 Hoa Giáp Nạp Âm và 24 Tiết khí cổ điển (Public Domain)."
+    }
+  },
+  "five_elements": {
+    "order": ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"],
+    "generates": { "Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc" },
+    "controls": { "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc" }
+  },
+  "heavenly_stems": [
+    { "index": 0, "name_vi": "Giáp", "hanzi": "甲", "polarity": "Dương", "element": "Mộc", "direction": "Đông" },
+    { "index": 1, "name_vi": "Ất", "hanzi": "乙", "polarity": "Âm", "element": "Mộc", "direction": "Đông" },
+    { "index": 2, "name_vi": "Bính", "hanzi": "丙", "polarity": "Dương", "element": "Hỏa", "direction": "Nam" },
+    { "index": 3, "name_vi": "Đinh", "hanzi": "丁", "polarity": "Âm", "element": "Hỏa", "direction": "Nam" },
+    { "index": 4, "name_vi": "Mậu", "hanzi": "戊", "polarity": "Dương", "element": "Thổ", "direction": "Trung ương" },
+    { "index": 5, "name_vi": "Kỷ", "hanzi": "己", "polarity": "Âm", "element": "Thổ", "direction": "Trung ương" },
+    { "index": 6, "name_vi": "Canh", "hanzi": "庚", "polarity": "Dương", "element": "Kim", "direction": "Tây" },
+    { "index": 7, "name_vi": "Tân", "hanzi": "辛", "polarity": "Âm", "element": "Kim", "direction": "Tây" },
+    { "index": 8, "name_vi": "Nhâm", "hanzi": "壬", "polarity": "Dương", "element": "Thủy", "direction": "Bắc" },
+    { "index": 9, "name_vi": "Quý", "hanzi": "癸", "polarity": "Âm", "element": "Thủy", "direction": "Bắc" }
+  ],
+  "earthly_branches": [
+    {
+      "index": 0, "name_vi": "Tý", "hanzi": "子", "zodiac_vn": "Chuột", "polarity": "Dương", "element": "Thủy",
+      "hours": "23:00-00:59", "group": "Tứ Chính",
+      "hidden_stems": [{ "stem_index": 9, "name_vi": "Quý", "role": "main", "weight": 1.0 }]
+    },
+    {
+      "index": 1, "name_vi": "Sửu", "hanzi": "丑", "zodiac_vn": "Trâu", "polarity": "Âm", "element": "Thổ",
+      "hours": "01:00-02:59", "group": "Tứ Mộ",
+      "hidden_stems": [
+        { "stem_index": 5, "name_vi": "Kỷ", "role": "main", "weight": 0.6 },
+        { "stem_index": 9, "name_vi": "Quý", "role": "middle", "weight": 0.3 },
+        { "stem_index": 7, "name_vi": "Tân", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 2, "name_vi": "Dần", "hanzi": "寅", "zodiac_vn": "Hổ", "polarity": "Dương", "element": "Mộc",
+      "hours": "03:00-04:59", "group": "Tứ Sinh",
+      "hidden_stems": [
+        { "stem_index": 0, "name_vi": "Giáp", "role": "main", "weight": 0.6 },
+        { "stem_index": 2, "name_vi": "Bính", "role": "middle", "weight": 0.3 },
+        { "stem_index": 4, "name_vi": "Mậu", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 3, "name_vi": "Mão", "hanzi": "卯", "zodiac_vn": "Mèo", "polarity": "Âm", "element": "Mộc",
+      "hours": "05:00-06:59", "group": "Tứ Chính",
+      "hidden_stems": [{ "stem_index": 1, "name_vi": "Ất", "role": "main", "weight": 1.0 }]
+    },
+    {
+      "index": 4, "name_vi": "Thìn", "hanzi": "辰", "zodiac_vn": "Rồng", "polarity": "Dương", "element": "Thổ",
+      "hours": "07:00-08:59", "group": "Tứ Mộ",
+      "hidden_stems": [
+        { "stem_index": 4, "name_vi": "Mậu", "role": "main", "weight": 0.6 },
+        { "stem_index": 1, "name_vi": "Ất", "role": "middle", "weight": 0.3 },
+        { "stem_index": 9, "name_vi": "Quý", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 5, "name_vi": "Tỵ", "hanzi": "巳", "zodiac_vn": "Rắn", "polarity": "Âm", "element": "Hỏa",
+      "hours": "09:00-10:59", "group": "Tứ Sinh",
+      "hidden_stems": [
+        { "stem_index": 2, "name_vi": "Bính", "role": "main", "weight": 0.6 },
+        { "stem_index": 6, "name_vi": "Canh", "role": "middle", "weight": 0.3 },
+        { "stem_index": 4, "name_vi": "Mậu", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 6, "name_vi": "Ngọ", "hanzi": "午", "zodiac_vn": "Ngựa", "polarity": "Dương", "element": "Hỏa",
+      "hours": "11:00-12:59", "group": "Tứ Chính",
+      "hidden_stems": [
+        { "stem_index": 3, "name_vi": "Đinh", "role": "main", "weight": 0.7 },
+        { "stem_index": 5, "name_vi": "Kỷ", "role": "middle", "weight": 0.3 }
+      ]
+    },
+    {
+      "index": 7, "name_vi": "Mùi", "hanzi": "未", "zodiac_vn": "Dê", "polarity": "Âm", "element": "Thổ",
+      "hours": "13:00-14:59", "group": "Tứ Mộ",
+      "hidden_stems": [
+        { "stem_index": 5, "name_vi": "Kỷ", "role": "main", "weight": 0.6 },
+        { "stem_index": 3, "name_vi": "Đinh", "role": "middle", "weight": 0.3 },
+        { "stem_index": 1, "name_vi": "Ất", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 8, "name_vi": "Thân", "hanzi": "申", "zodiac_vn": "Khỉ", "polarity": "Dương", "element": "Kim",
+      "hours": "15:00-16:59", "group": "Tứ Sinh",
+      "hidden_stems": [
+        { "stem_index": 6, "name_vi": "Canh", "role": "main", "weight": 0.6 },
+        { "stem_index": 8, "name_vi": "Nhâm", "role": "middle", "weight": 0.3 },
+        { "stem_index": 4, "name_vi": "Mậu", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 9, "name_vi": "Dậu", "hanzi": "酉", "zodiac_vn": "Gà", "polarity": "Âm", "element": "Kim",
+      "hours": "17:00-18:59", "group": "Tứ Chính",
+      "hidden_stems": [{ "stem_index": 7, "name_vi": "Tân", "role": "main", "weight": 1.0 }]
+    },
+    {
+      "index": 10, "name_vi": "Tuất", "hanzi": "戌", "zodiac_vn": "Chó", "polarity": "Dương", "element": "Thổ",
+      "hours": "19:00-20:59", "group": "Tứ Mộ",
+      "hidden_stems": [
+        { "stem_index": 4, "name_vi": "Mậu", "role": "main", "weight": 0.6 },
+        { "stem_index": 7, "name_vi": "Tân", "role": "middle", "weight": 0.3 },
+        { "stem_index": 3, "name_vi": "Đinh", "role": "residual", "weight": 0.1 }
+      ]
+    },
+    {
+      "index": 11, "name_vi": "Hợi", "hanzi": "亥", "zodiac_vn": "Lợn", "polarity": "Âm", "element": "Thủy",
+      "hours": "21:00-22:59", "group": "Tứ Sinh",
+      "hidden_stems": [
+        { "stem_index": 8, "name_vi": "Nhâm", "role": "main", "weight": 0.7 },
+        { "stem_index": 0, "name_vi": "Giáp", "role": "middle", "weight": 0.3 }
+      ]
+    }
+  ],
+  "stem_interactions": {
+    "combinations": [
+      { "stems": [0, 5], "names": ["Giáp", "Kỷ"], "transforms_to": "Thổ" },
+      { "stems": [1, 6], "names": ["Ất", "Canh"], "transforms_to": "Kim" },
+      { "stems": [2, 7], "names": ["Bính", "Tân"], "transforms_to": "Thủy" },
+      { "stems": [3, 8], "names": ["Đinh", "Nhâm"], "transforms_to": "Mộc" },
+      { "stems": [4, 9], "names": ["Mậu", "Quý"], "transforms_to": "Hỏa" }
+    ],
+    "clashes": [
+      [0, 6], [1, 7], [2, 8], [3, 9]
+    ]
+  },
+  "branch_interactions": {
+    "six_harmonies": [
+      { "branches": [0, 1], "names": ["Tý", "Sửu"], "transforms_to": "Thổ" },
+      { "branches": [2, 11], "names": ["Dần", "Hợi"], "transforms_to": "Mộc" },
+      { "branches": [3, 10], "names": ["Mão", "Tuất"], "transforms_to": "Hỏa" },
+      { "branches": [4, 9], "names": ["Thìn", "Dậu"], "transforms_to": "Kim" },
+      { "branches": [5, 8], "names": ["Tỵ", "Thân"], "transforms_to": "Thủy" },
+      { "branches": [6, 7], "names": ["Ngọ", "Mùi"], "transforms_to": "Hỏa/Thổ" }
+    ],
+    "three_harmonies": [
+      { "branches": [8, 0, 4], "names": ["Thân", "Tý", "Thìn"], "element": "Thủy" },
+      { "branches": [11, 3, 7], "names": ["Hợi", "Mão", "Mùi"], "element": "Mộc" },
+      { "branches": [2, 6, 10], "names": ["Dần", "Ngọ", "Tuất"], "element": "Hỏa" },
+      { "branches": [5, 9, 1], "names": ["Tỵ", "Dậu", "Sửu"], "element": "Kim" }
+    ],
+    "three_meetings": [
+      { "branches": [2, 3, 4], "names": ["Dần", "Mão", "Thìn"], "element": "Mộc", "season": "Xuân" },
+      { "branches": [5, 6, 7], "names": ["Tỵ", "Ngọ", "Mùi"], "element": "Hỏa", "season": "Hạ" },
+      { "branches": [8, 9, 10], "names": ["Thân", "Dậu", "Tuất"], "element": "Kim", "season": "Thu" },
+      { "branches": [11, 0, 1], "names": ["Hợi", "Tý", "Sửu"], "element": "Thủy", "season": "Đông" }
+    ],
+    "six_clashes": [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]],
+    "six_harms": [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]],
+    "six_destructions": [[0, 9], [3, 6], [4, 1], [10, 7], [2, 11], [5, 8]],
+    "punishments": {
+      "ungrateful_triple": [2, 5, 8],
+      "bullying_triple": [1, 10, 7],
+      "rude_pair": [0, 3],
+      "self_punishments": [4, 6, 9, 11]
+    }
+  },
+  "solar_terms_24": [
+    { "index": 0, "name_vi": "Lập Xuân", "type": "Jie", "sun_longitude_deg": 315, "bazi_month_branch_index": 2 },
+    { "index": 1, "name_vi": "Vũ Thủy", "type": "Qi", "sun_longitude_deg": 330, "bazi_month_branch_index": 2 },
+    { "index": 2, "name_vi": "Kinh Trập", "type": "Jie", "sun_longitude_deg": 345, "bazi_month_branch_index": 3 },
+    { "index": 3, "name_vi": "Xuân Phân", "type": "Qi", "sun_longitude_deg": 0, "bazi_month_branch_index": 3 },
+    { "index": 4, "name_vi": "Thanh Minh", "type": "Jie", "sun_longitude_deg": 15, "bazi_month_branch_index": 4 },
+    { "index": 5, "name_vi": "Cốc Vũ", "type": "Qi", "sun_longitude_deg": 30, "bazi_month_branch_index": 4 },
+    { "index": 6, "name_vi": "Lập Hạ", "type": "Jie", "sun_longitude_deg": 45, "bazi_month_branch_index": 5 },
+    { "index": 7, "name_vi": "Tiểu Mãn", "type": "Qi", "sun_longitude_deg": 60, "bazi_month_branch_index": 5 },
+    { "index": 8, "name_vi": "Mang Chủng", "type": "Jie", "sun_longitude_deg": 75, "bazi_month_branch_index": 6 },
+    { "index": 9, "name_vi": "Hạ Chí", "type": "Qi", "sun_longitude_deg": 90, "bazi_month_branch_index": 6 },
+    { "index": 10, "name_vi": "Tiểu Thử", "type": "Jie", "sun_longitude_deg": 105, "bazi_month_branch_index": 7 },
+    { "index": 11, "name_vi": "Đại Thử", "type": "Qi", "sun_longitude_deg": 120, "bazi_month_branch_index": 7 },
+    { "index": 12, "name_vi": "Lập Thu", "type": "Jie", "sun_longitude_deg": 135, "bazi_month_branch_index": 8 },
+    { "index": 13, "name_vi": "Xử Thử", "type": "Qi", "sun_longitude_deg": 150, "bazi_month_branch_index": 8 },
+    { "index": 14, "name_vi": "Bạch Lộ", "type": "Jie", "sun_longitude_deg": 165, "bazi_month_branch_index": 9 },
+    { "index": 15, "name_vi": "Thu Phân", "type": "Qi", "sun_longitude_deg": 180, "bazi_month_branch_index": 9 },
+    { "index": 16, "name_vi": "Hàn Lộ", "type": "Jie", "sun_longitude_deg": 195, "bazi_month_branch_index": 10 },
+    { "index": 17, "name_vi": "Sương Giáng", "type": "Qi", "sun_longitude_deg": 210, "bazi_month_branch_index": 10 },
+    { "index": 18, "name_vi": "Lập Đông", "type": "Jie", "sun_longitude_deg": 225, "bazi_month_branch_index": 11 },
+    { "index": 19, "name_vi": "Tiểu Tuyết", "type": "Qi", "sun_longitude_deg": 240, "bazi_month_branch_index": 11 },
+    { "index": 20, "name_vi": "Đại Tuyết", "type": "Jie", "sun_longitude_deg": 255, "bazi_month_branch_index": 0 },
+    { "index": 21, "name_vi": "Đông Chí", "type": "Qi", "sun_longitude_deg": 270, "bazi_month_branch_index": 0 },
+    { "index": 22, "name_vi": "Tiểu Hàn", "type": "Jie", "sun_longitude_deg": 285, "bazi_month_branch_index": 1 },
+    { "index": 23, "name_vi": "Đại Hàn", "type": "Qi", "sun_longitude_deg": 300, "bazi_month_branch_index": 1 }
+  ],
+  "sexagenary_nayin_pairs": [
+    { "pair_index": 0, "pillars": ["Giáp Tý", "Ất Sửu"], "nayin_vi": "Hải Trung Kim", "element": "Kim" },
+    { "pair_index": 1, "pillars": ["Bính Dần", "Đinh Mão"], "nayin_vi": "Lư Trung Hỏa", "element": "Hỏa" },
+    { "pair_index": 2, "pillars": ["Mậu Thìn", "Kỷ Tỵ"], "nayin_vi": "Đại Lâm Mộc", "element": "Mộc" },
+    { "pair_index": 3, "pillars": ["Canh Ngọ", "Tân Mùi"], "nayin_vi": "Lộ Bàng Thổ", "element": "Thổ" },
+    { "pair_index": 4, "pillars": ["Nhâm Thân", "Quý Dậu"], "nayin_vi": "Kiếm Phong Kim", "element": "Kim" },
+    { "pair_index": 5, "pillars": ["Giáp Tuất", "Ất Hợi"], "nayin_vi": "Sơn Đầu Hỏa", "element": "Hỏa" },
+    { "pair_index": 6, "pillars": ["Bính Tý", "Đinh Sửu"], "nayin_vi": "Giản Hạ Thủy", "element": "Thủy" },
+    { "pair_index": 7, "pillars": ["Mậu Dần", "Kỷ Mão"], "nayin_vi": "Thành Đầu Thổ", "element": "Thổ" },
+    { "pair_index": 8, "pillars": ["Canh Thìn", "Tân Tỵ"], "nayin_vi": "Bạch Lạp Kim", "element": "Kim" },
+    { "pair_index": 9, "pillars": ["Nhâm Ngọ", "Quý Mùi"], "nayin_vi": "Dương Liễu Mộc", "element": "Mộc" },
+    { "pair_index": 10, "pillars": ["Giáp Thân", "Ất Dậu"], "nayin_vi": "Tuyền Trung Thủy", "element": "Thủy" },
+    { "pair_index": 11, "pillars": ["Bính Tuất", "Đinh Hợi"], "nayin_vi": "Ốc Thượng Thổ", "element": "Thổ" },
+    { "pair_index": 12, "pillars": ["Mậu Tý", "Kỷ Sửu"], "nayin_vi": "Tích Lịch Hỏa", "element": "Hỏa" },
+    { "pair_index": 13, "pillars": ["Canh Dần", "Tân Mão"], "nayin_vi": "Tùng Bách Mộc", "element": "Mộc" },
+    { "pair_index": 14, "pillars": ["Nhâm Thìn", "Quý Tỵ"], "nayin_vi": "Trường Lưu Thủy", "element": "Thủy" },
+    { "pair_index": 15, "pillars": ["Giáp Ngọ", "Ất Mùi"], "nayin_vi": "Sa Trung Kim", "element": "Kim" },
+    { "pair_index": 16, "pillars": ["Bính Thân", "Đinh Dậu"], "nayin_vi": "Sơn Hạ Hỏa", "element": "Hỏa" },
+    { "pair_index": 17, "pillars": ["Mậu Tuất", "Kỷ Hợi"], "nayin_vi": "Bình Địa Mộc", "element": "Mộc" },
+    { "pair_index": 18, "pillars": ["Canh Tý", "Tân Sửu"], "nayin_vi": "Bích Thượng Thổ", "element": "Thổ" },
+    { "pair_index": 19, "pillars": ["Nhâm Dần", "Quý Mão"], "nayin_vi": "Kim Bạch Kim", "element": "Kim" },
+    { "pair_index": 20, "pillars": ["Giáp Thìn", "Ất Tỵ"], "nayin_vi": "Phú Đăng Hỏa", "element": "Hỏa" },
+    { "pair_index": 21, "pillars": ["Bính Ngọ", "Đinh Mùi"], "nayin_vi": "Thiên Hà Thủy", "element": "Thủy" },
+    { "pair_index": 22, "pillars": ["Mậu Thân", "Kỷ Dậu"], "nayin_vi": "Đại Trạch Thổ", "element": "Thổ" },
+    { "pair_index": 23, "pillars": ["Canh Tuất", "Tân Hợi"], "nayin_vi": "Thoa Xuyến Kim", "element": "Kim" },
+    { "pair_index": 24, "pillars": ["Nhâm Tý", "Quý Sửu"], "nayin_vi": "Tang Đố Mộc", "element": "Mộc" },
+    { "pair_index": 25, "pillars": ["Giáp Dần", "Ất Mão"], "nayin_vi": "Đại Khê Thủy", "element": "Thủy" },
+    { "pair_index": 26, "pillars": ["Bính Thìn", "Đinh Tỵ"], "nayin_vi": "Sa Trung Thổ", "element": "Thổ" },
+    { "pair_index": 27, "pillars": ["Mậu Ngọ", "Kỷ Mùi"], "nayin_vi": "Thiên Thượng Hỏa", "element": "Hỏa" },
+    { "pair_index": 28, "pillars": ["Canh Thân", "Tân Dậu"], "nayin_vi": "Thạch Lựu Mộc", "element": "Mộc" },
+    { "pair_index": 29, "pillars": ["Nhâm Tuất", "Quý Hợi"], "nayin_vi": "Đại Hải Thủy", "element": "Thủy" }
+  ]
+}

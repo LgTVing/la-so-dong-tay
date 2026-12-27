@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "name": "Cross-Tradition & Intra-School Contradictions Registry",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "original_audit_and_resolution_policy",
+      "description": "Danh mục kiểm toán 14 điểm mâu thuẫn kinh điển giữa các trường phái Đông – Tây và chính sách mặc định đảm bảo tính logic cho ứng dụng."
+    }
+  },
+  "contradictions": [
+    {
+      "id": "C01_ZI_HOUR_BOUNDARY",
+      "scope": "intra_eastern",
+      "systems": ["bazi", "tuvi"],
+      "severity": "critical",
+      "conflict": "Sinh khung 23:00–23:59 (Giờ Tý muộn / Dạ Tý): tính sang ngày hôm sau (23:00) hay giữ ngày hiện tại (00:00).",
+      "default_app_policy": "Đổi ngày lúc 23:00; tự động bật cảnh báo boundary_warning cho user sinh 23:00–23:59 để đối chiếu 2 lá số."
+    },
+    {
+      "id": "C02_TRUE_SOLAR_TIME",
+      "scope": "intra_eastern",
+      "systems": ["bazi", "tuvi"],
+      "severity": "high",
+      "conflict": "Dùng giờ đồng hồ hành chính UTC+7 hay Chân Thái Dương Thời (True Solar Time theo kinh độ + Equation of Time).",
+      "default_app_policy": "Bát Tự dùng True Solar Time khi có tọa độ; Tử Vi mặc định giờ UTC+7; cảnh báo khi cách mốc đổi giờ < 20 phút."
+    },
+    {
+      "id": "C03_NEW_YEAR_BOUNDARY",
+      "scope": "cross_system",
+      "systems": ["bazi", "tuvi", "numerology", "western_astrology"],
+      "severity": "critical",
+      "conflict": "3 mốc đổi năm khác nhau: 01/01 Dương lịch (Thần số học), Mùng 1 Tết Âm lịch (Tử Vi), Tiết Lập Xuân ~04/02 (Bát Tự).",
+      "default_app_policy": "Giữ nguyên chuẩn lịch riêng của từng Engine ở tầng tính toán; tầng tổng hợp dự báo quy chiếu theo thời gian thực Dương lịch và chú thích rõ giai đoạn giao mùa."
+    },
+    {
+      "id": "C04_TUVI_LEAP_MONTH",
+      "scope": "intra_tuvi",
+      "systems": ["tuvi"],
+      "severity": "medium",
+      "conflict": "Tháng nhuận Âm lịch: tính tháng gốc, chia ngày 1–15 / 16–30, hay tính sang tháng sau.",
+      "default_app_policy": "Mặc định chia mốc ngày 15/16 (split_day_15), cho phép cấu hình trong school_preferences."
+    },
+    {
+      "id": "C05_TUVI_SIHUA_SCHOOLS",
+      "scope": "intra_tuvi",
+      "systems": ["tuvi"],
+      "severity": "high",
+      "conflict": "Khác biệt bảng Tứ Hóa ở Can Canh, Nhâm, Mậu giữa Nam Phái (Toàn Thư) và Bắc Phái / Trung Châu.",
+      "default_app_policy": "Mặc định Nam Phái / Tử Vi Đẩu Số Toàn Thư; hỗ trợ preset Bắc Phái / Trung Châu."
+    },
+    {
+      "id": "C06_BAZI_YIN_LIFE_STAGES",
+      "scope": "intra_bazi",
+      "systems": ["bazi"],
+      "severity": "medium",
+      "conflict": "Vòng Trường Sinh cho Âm Can: đi nghịch (Tử Bình cổ điển) hay đi thuận giống Dương Can (phái hiện đại).",
+      "default_app_policy": "Hiển thị nhãn theo cổ điển (Âm nghịch), nhưng chấm điểm vượng suy Nhật Chủ hoàn toàn dựa trên Nguyệt Lệnh & Tàng Can để đảm bảo logic tự nhiên."
+    },
+    {
+      "id": "C07_TROPICAL_VS_SIDEREAL",
+      "scope": "intra_astrology",
+      "systems": ["western_astrology"],
+      "severity": "critical",
+      "conflict": "Hoàng đạo Nhiệt đới (Tropical) lệch ~24.2° so với Hoàng đạo Sao cố định (Sidereal / Vedic).",
+      "default_app_policy": "Khóa chuẩn Tropical cho Chiêm Tinh Phương Tây (đồng bộ 100% với 24 Tiết Khí Bát Tự); không trộn lẫn Vedic vào cùng công thức."
+    },
+    {
+      "id": "C08_ASTROLOGY_HOUSE_SYSTEMS",
+      "scope": "intra_astrology",
+      "systems": ["western_astrology"],
+      "severity": "medium",
+      "conflict": "Whole Sign Houses vs Placidus Houses có thể đẩy hành tinh sang nhà lân cận và Placidus lỗi ở vĩ độ cực.",
+      "default_app_policy": "Mặc định Whole Sign Houses (khớp Annual Profections và 12 cung Tử Vi); hỗ trợ Placidus như tùy chọn nâng cao."
+    },
+    {
+      "id": "C09_NUMEROLOGY_LIFE_PATH_METHOD",
+      "scope": "intra_numerology",
+      "systems": ["numerology"],
+      "severity": "high",
+      "conflict": "Component Reduction vs Straight Addition có thể khác nhau về việc xuất hiện Master Numbers (11, 22, 33).",
+      "default_app_policy": "Mặc định Component Reduction (chuẩn Pythagoras hiện đại / Decoz)."
+    },
+    {
+      "id": "C10_PERSONAL_YEAR_AND_VN_CN_LUNAR",
+      "scope": "intra_numerology_and_calendar",
+      "systems": ["numerology", "tuvi", "bazi"],
+      "severity": "high",
+      "conflict": "Năm Cá Nhân đổi 01/01 hay Sinh Nhật; Âm lịch VN (UTC+7) có thể lệch 1 ngày so với Âm lịch TQ (UTC+8).",
+      "default_app_policy": "Năm Cá Nhân mặc định đổi 01/01 (kèm ghi chú vùng giao thoa quanh sinh nhật); Âm lịch bắt buộc dùng chuẩn UTC+7 (Hồ Ngọc Đức) cho người dùng Việt Nam."
+    },
+    {
+      "id": "C11_FIVE_ELEMENTS_VS_FOUR_ELEMENTS",
+      "scope": "east_west_bridge",
+      "systems": ["bazi", "tuvi", "western_astrology"],
+      "severity": "high",
+      "conflict": "Ngũ Hành (5 yếu tố) không thể ánh xạ 1-1 trực tiếp với Tứ Nguyên Tố (4 yếu tố).",
+      "default_app_policy": "Cấm ánh xạ trực tiếp 5-sang-4; quy chiếu tất cả các môn qua lớp trung gian 7 Lĩnh Vực Đời Sống & điểm năng lượng [-100, +100]."
+    },
+    {
+      "id": "C12_OPPOSING_FORECAST_SIGNALS",
+      "scope": "east_west_bridge",
+      "systems": ["bazi", "tuvi", "western_astrology", "numerology", "mai_hoa"],
+      "severity": "high",
+      "conflict": "Một môn báo Cát mạnh trong khi môn khác báo Hung mạnh trong cùng tuần/tháng.",
+      "default_app_policy": "Áp dụng mô hình 2 trục độc lập (Opportunity Score & Volatility Index); khi Volatility >= 55 diễn giải rõ cơ hội song hành rủi ro thay vì cộng trung bình làm mờ thông tin."
+    },
+    {
+      "id": "C13_FATALISM_VS_FREE_WILL",
+      "scope": "east_west_bridge",
+      "systems": ["bazi", "tuvi", "western_astrology", "numerology"],
+      "severity": "medium",
+      "conflict": "Ngôn ngữ cổ điển định mệnh cực đoan xung đột với tâm lý học phương Tây.",
+      "default_app_policy": "Chuẩn hóa toàn bộ đầu ra sang ngôn ngữ xác suất, xu hướng và hành động chủ động (Actionable Guidance)."
+    },
+    {
+      "id": "C14_MISSING_BIRTH_TIME",
+      "scope": "input_completeness",
+      "systems": ["bazi", "tuvi", "western_astrology", "numerology", "mai_hoa"],
+      "severity": "critical",
+      "conflict": "Thiếu giờ sinh khiến Tử Vi và Hệ thống 12 Nhà Chiêm Tinh mất cơ sở tính toán.",
+      "default_app_policy": "Tự động tắt Tử Vi (trọng số 0%), chuyển Chiêm Tinh sang Solar Chart và tái phân bổ trọng số sang Bát Tự (3 trụ) + Thần Số Học + Chiêm Tinh."
+    }
+  ]
+}

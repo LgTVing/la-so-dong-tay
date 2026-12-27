@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "name": "Eastern Classical Masters & Public Domain Canon Rules",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "public_domain_classical_eastern_canon_and_original_synthesis",
+      "description": "Tổng hợp thuật toán và quy tắc từ các bộ cổ thư kinh điển phương Đông (Đường–Tống–Minh–Thanh, thuộc phạm vi công cộng Public Domain), biên soạn độc lập dưới dạng dữ liệu có cấu trúc cho ứng dụng."
+    }
+  },
+  "classical_masters_catalog": [
+    {
+      "id": "uyen_hai_tu_binh",
+      "work_vi": "Uyên Hải Tử Bình",
+      "work_hanzi": "淵海子平",
+      "master": "Từ Tử Bình & Từ Đại Thăng",
+      "dynasty": "Ngũ Đại – Tống",
+      "system": "bazi",
+      "app_tier": "tier_1_core_engine",
+      "core_contribution": "Định chuẩn lấy Nhật Chủ làm gốc, hệ thống 10 Thập Thần, Đại Vận, Tứ Trụ hoàn chỉnh."
+    },
+    {
+      "id": "trich_thien_tuy",
+      "work_vi": "Trích Thiên Tủy",
+      "work_hanzi": "滴天髓",
+      "master": "Lưu Bá Ôn (tương truyền) & Nhậm Thiết Tiều (chú giải)",
+      "dynasty": "Minh – Thanh",
+      "system": "bazi",
+      "app_tier": "tier_2_refinement_layer",
+      "core_contribution": "Bản chất 10 Thiên Can, luận Khí Thế, Phù Ức, phân biệt Chân/Giả Tòng Cách."
+    },
+    {
+      "id": "tu_binh_chan_thuyen",
+      "work_vi": "Tử Bình Chân Thuyên",
+      "work_hanzi": "子平真詮",
+      "master": "Thẩm Hiếu Chiêm",
+      "dynasty": "Thanh",
+      "system": "bazi",
+      "app_tier": "tier_2_refinement_layer",
+      "core_contribution": "Hệ thống 10 Cách Cục Nguyệt Lệnh, quy tắc Thuận dụng (4 Cát thần) và Nghịch dụng (4 Hung thần)."
+    },
+    {
+      "id": "cung_thong_bao_giam",
+      "work_vi": "Cùng Thông Bảo Giám (Lan Giang Võng)",
+      "work_hanzi": "窮通寶鑑",
+      "master": "Dư Xuân Đài (biên tập)",
+      "dynasty": "Thanh",
+      "system": "bazi",
+      "app_tier": "tier_2_refinement_layer",
+      "core_contribution": "Hệ thống Điều Hầu Dụng Thần theo hàn – nhiệt – táo – thấp của 10 Thiên Can qua 12 tháng sinh."
+    },
+    {
+      "id": "tam_menh_thong_hoi",
+      "work_vi": "Tam Mệnh Thông Hội",
+      "work_hanzi": "三命通會",
+      "master": "Vạn Dân Anh",
+      "dynasty": "Minh",
+      "system": "bazi",
+      "app_tier": "tier_2_refinement_layer",
+      "core_contribution": "Bách khoa toàn thư Thần Sát, 60 Nạp Âm, Nhật Thời đoạn và các cách cục đặc biệt."
+    },
+    {
+      "id": "tu_vi_dau_so_toan_thu",
+      "work_vi": "Tử Vi Đẩu Số Toàn Thư",
+      "work_hanzi": "紫微斗數全書",
+      "master": "Trần Đoàn (tương truyền) & La Hồng Tiên (tập hợp)",
+      "dynasty": "Ngũ Đại – Minh",
+      "system": "tuvi",
+      "app_tier": "tier_1_core_engine",
+      "core_contribution": "Toàn bộ thuật toán an sao, Ngũ Hành Cục, 14 chính tinh, Tứ Hóa Nam Phái và Phú Cách Cục."
+    },
+    {
+      "id": "hiep_ky_bien_phuong_thu",
+      "work_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư",
+      "work_hanzi": "協紀辨方書",
+      "master": "Học sĩ triều Càn Long (biên soạn chuẩn hóa)",
+      "dynasty": "Thanh (1741)",
+      "system": "trach_nhat",
+      "app_tier": "tier_3_daily_almanac",
+      "core_contribution": "Chuẩn mực Trạch Nhật: 12 Trực Kiến Trừ, 12 Thần Hoàng Đạo/Hắc Đạo, thanh lọc mê tín dân gian."
+    },
+    {
+      "id": "mai_hoa_dich_so",
+      "work_vi": "Mai Hoa Dịch Số",
+      "work_hanzi": "梅花易數",
+      "master": "Thiệu Ung (Thiệu Khang Tiết)",
+      "dynasty": "Bắc Tống",
+      "system": "mai_hoa",
+      "app_tier": "tier_3_daily_almanac",
+      "core_contribution": "Lập quẻ theo thời gian/con số và luận Thể – Dụng Ngũ Hành nhanh, logic."
+    },
+    {
+      "id": "tang_san_boc_dich",
+      "work_vi": "Tăng San Bốc Dịch & Kinh Thị Dịch Truyện",
+      "work_hanzi": "增刪卜易",
+      "master": "Kinh Phòng (Hán) & Dã Hạc Lão Nhân (Thanh)",
+      "dynasty": "Hán – Thanh",
+      "system": "luc_hao",
+      "app_tier": "tier_3_daily_almanac",
+      "core_contribution": "Nạp Giáp Lục Hào, Nhật/Nguyệt Kiến, Lục Thân, Thế–Ứng để giải đáp sự việc chi tiết."
+    },
+    {
+      "id": "ky_mon_don_giap",
+      "work_vi": "Kỳ Môn Độn Giáp Thống Tông / Bảo Giám",
+      "work_hanzi": "奇門遁甲",
+      "master": "Cổ truyền (gắn danh Trương Lương, Gia Cát Lượng, Lưu Bá Ôn)",
+      "dynasty": "Hán – Minh – Thanh",
+      "system": "ky_mon",
+      "app_tier": "tier_3_daily_almanac",
+      "core_contribution": "9 Cung Lạc Thư, Bát Môn (Khai–Hưu–Sinh cát môn) cho phương vị và thời điểm hành động."
+    },
+    {
+      "id": "xung_cot_toan_menh",
+      "work_vi": "Xưng Cốt Toán Mệnh (Cân Lượng)",
+      "work_hanzi": "稱骨算命",
+      "master": "Viên Thiên Cang (tương truyền)",
+      "dynasty": "Đường",
+      "system": "can_luong",
+      "app_tier": "tier_4_cultural_entertainment",
+      "core_contribution": "Đọc vui văn hóa cổ truyền bằng tổng lượng 4 trụ Âm lịch; KHÔNG đưa vào engine dự báo chính."
+    },
+    {
+      "id": "thai_at_than_kinh",
+      "work_vi": "Thái Ất Thần Kinh",
+      "work_hanzi": "太乙神經",
+      "master": "Trạng Trình Nguyễn Bỉnh Khiêm",
+      "dynasty": "Việt Nam (Thế kỷ XVI)",
+      "system": "thai_at",
+      "app_tier": "tier_4_cultural_entertainment",
+      "core_contribution": "Kinh điển Dịch học & Thái Ất Việt Nam về vận hội vĩ mô (mang giá trị học thuật – lịch sử)."
+    }
+  ],
+  "bazi_conflict_resolution_hierarchy": [
+    "1. Lập Tứ Trụ & Thập Thần chuẩn theo Uyên Hải Tử Bình.",
+    "2. Xét Vượng Suy & Khí Thế (Phù Ức / Tòng Cách) theo Trích Thiên Tủy.",
+    "3. Áp dụng Điều Hầu (Hỏa sưởi mùa Đông, Thủy giải nhiệt mùa Hạ) theo Cùng Thông Bảo Giám làm trọng số ưu tiên khi sinh tháng Hợi–Tý–Sửu hoặc Tỵ–Ngọ–Mùi.",
+    "4. Xác định Cách Cục Nguyệt Lệnh (Thuận dụng / Nghịch dụng) theo Tử Bình Chân Thuyên.",
+    "5. Gắn 8 Thần Sát cốt lõi từ Tam Mệnh Thông Hội làm tín hiệu chi tiết (không ghi đè Dụng Thần chính)."
+  ],
+  "trich_thien_tuy_ten_stems_essence": {
+    "0": { "name_vi": "Giáp", "archetype": "Cây đại thụ tham thiên", "core_trait": "Chính trực, vươn lên, chịu áp lực lớn; mùa Xuân thích Hỏa tiết tú, mùa Thu thích Canh Kim đẽo gọt có Hỏa luyện." },
+    "1": { "name_vi": "Ất", "archetype": "Hoa cỏ dây leo mềm dẻo", "core_trait": "Linh hoạt, bền bỉ, khéo thích nghi; thích dựa Giáp Mộc (Đằng La Hệ Giáp), cần Bính Hỏa & Quý Thủy." },
+    "2": { "name_vi": "Bính", "archetype": "Ánh sáng Mặt Trời", "core_trait": "Nhiệt huyết, quang minh, lan tỏa; không sợ suy chỉ sợ mây che (Thổ dày); mùa Hạ cực cần Nhâm Thủy điều hòa." },
+    "3": { "name_vi": "Đinh", "archetype": "Ngọn đèn, lò luyện kim", "core_trait": "Tinh tế, nội lực bền bỉ; không sợ suy nhược miễn có Giáp Mộc dẫn lửa (Đích Mẹ sinh Con)." },
+    "4": { "name_vi": "Mậu", "archetype": "Núi lớn, đê điều", "core_trait": "Vững chãi, đáng tin cậy, kiên định; vượng cần Giáp Mộc khai sơn & Nhâm Thủy nhuận thổ." },
+    "5": { "name_vi": "Kỷ", "archetype": "Đất ruộng màu mỡ", "core_trait": "Bao dung, nuôi dưỡng, thực tế; cần Bính Hỏa sưởi ấm và Quý Thủy tưới ẩm để sinh vạn vật." },
+    "6": { "name_vi": "Canh", "archetype": "Kim loại thô, rìu búa", "core_trait": "Cương nghị, quyết đoán, trọng nghĩa; cần Đinh Hỏa tôi luyện thành khí và Giáp Mộc dẫn hỏa." },
+    "7": { "name_vi": "Tân", "archetype": "Châu ngọc tinh xảo", "core_trait": "Sắc sảo, cầu toàn, thanh quý; sợ lửa dữ thiêu đốt, cực thích Nhâm Thủy rửa sạch cho sáng (Đào Tẩy Châu Ngọc)." },
+    "8": { "name_vi": "Nhâm", "archetype": "Sông lớn, biển cả", "core_trait": "Thông minh, rộng lượng, hành động mạnh; vượng cần Mậu Thổ đắp đê định hướng, mùa Đông cần Bính Hỏa phá băng." },
+    "9": { "name_vi": "Quý", "archetype": "Mưa sương, mạch nước ngầm", "core_trait": "Mềm mại, thấu hiểu, sâu sắc; mùa Hạ cần Canh/Tân phát nguồn, mùa Đông cần Bính Hỏa làm ấm." }
+  },
+  "cung_thong_bao_giam_seasonal_climate_matrix": {
+    "description": "Ma trận Điều Hầu ưu tiên theo 4 mùa (Dần–Mão–Thìn: Xuân; Tỵ–Ngọ–Mùi: Hạ; Thân–Dậu–Tuất: Thu; Hợi–Tý–Sửu: Đông).",
+    "by_day_master_and_season": {
+      "0": { "spring": ["Bính", "Quý"], "summer": ["Quý", "Đinh", "Canh"], "autumn": ["Đinh", "Canh", "Bính"], "winter": ["Bính", "Đinh", "Mậu"] },
+      "1": { "spring": ["Bính", "Quý"], "summer": ["Quý", "Bính"], "autumn": ["Bính", "Quý", "Giáp"], "winter": ["Bính", "Mậu"] },
+      "2": { "spring": ["Nhâm", "Canh"], "summer": ["Nhâm", "Canh"], "autumn": ["Giáp", "Nhâm"], "winter": ["Giáp", "Mậu", "Canh"] },
+      "3": { "spring": ["Giáp", "Canh"], "summer": ["Giáp", "Nhâm", "Canh"], "autumn": ["Giáp", "Canh"], "winter": ["Giáp", "Canh"] },
+      "4": { "spring": ["Bính", "Giáp", "Quý"], "summer": ["Quý", "Giáp", "Bính"], "autumn": ["Bính", "Quý", "Giáp"], "winter": ["Bính", "Giáp"] },
+      "5": { "spring": ["Bính", "Quý", "Giáp"], "summer": ["Quý", "Bính"], "autumn": ["Bính", "Quý"], "winter": ["Bính", "Giáp", "Mậu"] },
+      "6": { "spring": ["Mậu", "Giáp", "Đinh"], "summer": ["Nhâm", "Mậu", "Đinh"], "autumn": ["Đinh", "Giáp", "Bính"], "winter": ["Bính", "Đinh", "Giáp"] },
+      "7": { "spring": ["Nhâm", "Kỷ", "Giáp"], "summer": ["Nhâm", "Kỷ", "Quý"], "autumn": ["Nhâm", "Giáp"], "winter": ["Bính", "Nhâm", "Mậu"] },
+      "8": { "spring": ["Canh", "Bính", "Mậu"], "summer": ["Nhâm", "Canh", "Quý"], "autumn": ["Mậu", "Đinh", "Giáp"], "winter": ["Bính", "Mậu"] },
+      "9": { "spring": ["Tân", "Bính"], "summer": ["Canh", "Tân", "Nhâm"], "autumn": ["Tân", "Đinh", "Bính"], "winter": ["Bính", "Tân", "Mậu"] }
+    }
+  },
+  "tu_binh_chan_thuyen_ten_structures": [
+    { "id": "chinh_quan_cach", "ten_god": "Chính Quan", "category": "four_auspicious_shun_yong", "rule": "Thuận dụng: thích Ấn hộ Quan, Tài sinh Quan; kỵ Thương Quan phá cách." },
+    { "id": "chinh_tai_cach", "ten_god": "Chính Tài", "category": "four_auspicious_shun_yong", "rule": "Thuận dụng: thích Thực Thương sinh Tài, Quan hộ Tài; kỵ Tỷ Kiếp đoạt Tài." },
+    { "id": "thien_tai_cach", "ten_god": "Thiên Tài", "category": "four_auspicious_shun_yong", "rule": "Thuận dụng: thích Thực Thương sinh Tài, Thân đủ vượng để gánh Tài." },
+    { "id": "chinh_an_cach", "ten_god": "Chính Ấn", "category": "four_auspicious_shun_yong", "rule": "Thuận dụng: thích Quan Sát sinh Ấn, Thực Thương tiết tú; kỵ Tài mạnh phá Ấn." },
+    { "id": "thuc_than_cach", "ten_god": "Thực Thần", "category": "four_auspicious_shun_yong", "rule": "Thuận dụng: thích sinh Tài hoặc chế Sát; kỵ Thiên Ấn (Kiêu) đoạt Thực." },
+    { "id": "that_sat_cach", "ten_god": "Thất Sát", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cần Thực Thần chế Sát hoặc Ấn tinh hóa Sát sinh Thân." },
+    { "id": "thuong_quan_cach", "ten_god": "Thương Quan", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cần Ấn tinh phối Thương (Thương Quan Phối Ấn) hoặc sinh Tài hóa khí." },
+    { "id": "thien_an_cach", "ten_god": "Thiên Ấn", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cần Tài tinh chế bớt tính cô khắc hoặc Thiên Tài điều hòa." },
+    { "id": "kien_loc_cach", "ten_god": "Tỷ Kiên (Lộc)", "category": "parallel_structure", "rule": "Thân dễ vượng: ưu tiên Quan Sát, Tài tinh hoặc Thực Thương tiết tú." },
+    { "id": "duong_nhan_cach", "ten_god": "Kiếp Tài (Nhận)", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cực cần Thất Sát hoặc Chính Quan chế ngự (Dương Nhận Giá Sát)." }
+  ],
+  "tam_menh_thong_hoi_core_8_shen_sha": {
+    "thien_at_quy_nhan_by_stem": {
+      "0": [1, 7], "1": [0, 8], "2": [11, 9], "3": [11, 9], "4": [1, 7],
+      "5": [0, 8], "6": [1, 7], "7": [6, 2], "8": [3, 5], "9": [3, 5]
+    },
+    "van_xuong_by_stem": {
+      "0": 5, "1": 6, "2": 8, "3": 9, "4": 8, "5": 9, "6": 11, "7": 0, "8": 2, "9": 3
+    },
+    "loc_than_by_stem": {
+      "0": 2, "1": 3, "2": 5, "3": 6, "4": 5, "5": 6, "6": 8, "7": 9, "8": 11, "9": 0
+    },
+    "duong_nhan_by_yang_stem": {
+      "0": 3, "2": 6, "4": 6, "6": 9, "8": 0
+    },
+    "dich_ma_by_branch_group": { "8_0_4": 2, "2_6_10": 8, "11_3_7": 5, "5_9_1": 11 },
+    "dao_hoa_by_branch_group": { "8_0_4": 9, "2_6_10": 3, "11_3_7": 0, "5_9_1": 6 },
+    "hoa_cai_by_branch_group": { "8_0_4": 4, "2_6_10": 10, "11_3_7": 7, "5_9_1": 1 },
+    "khong_vong_formula": "jia_branch = mod12(pillar_branch - pillar_stem); empty_branches = [mod12(jia_branch - 2), mod12(jia_branch - 1)]"
+  },
+  "tu_vi_toan_thu_12_classic_patterns": [
+    { "id": "tu_phu_trieu_vien", "name_vi": "Tử Phủ Triều Viên", "trigger": "Mệnh hoặc Tam Hợp Mệnh hội Tử Vi và Thiên Phủ đắc/miếu, không bị Tuần/Triệt/Sát tinh phá nặng.", "polarity": "auspicious", "summary": "Phú quý vững vàng, năng lực quản trị và tài chính song toàn." },
+    { "id": "co_nguyet_dong_luong", "name_vi": "Cơ Nguyệt Đồng Lương", "trigger": "Tam hợp Mệnh–Tài–Quan hội đủ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương.", "polarity": "auspicious", "summary": "Giỏi hoạch định, chuyên môn, công chức hoặc quản lý tổ chức bền vững." },
+    { "id": "sat_pha_tham", "name_vi": "Sát Phá Tham (Trúc La Tam Hạn)", "trigger": "Tam hợp Mệnh–Tài–Quan hội Thất Sát, Phá Quân, Tham Lang.", "polarity": "dynamic_high_volatility", "summary": "Biến động mạnh, thích hợp tiên phong, kinh doanh đột phá, càng rèn luyện càng thành công." },
+    { "id": "phu_tuong_trieu_vien", "name_vi": "Phủ Tướng Triều Viên", "trigger": "Mệnh/Tài/Quan hội Thiên Phủ và Thiên Tướng miếu vượng, không gặp Địa Không/Địa Kiếp phá.", "polarity": "auspicious", "summary": "Ổn định, uy tín, giữ tài sản tốt và được nhiều người tin cậy." },
+    { "id": "nhat_nguyet_tinh_minh", "name_vi": "Nhật Nguyệt Tịnh Minh", "trigger": "Thái Dương miếu vượng (Dần–Ngọ) hội chiếu Thái Âm miếu vượng (Thân–Tý).", "polarity": "auspicious", "summary": "Danh vọng sáng rõ, thông minh, quý nhân và sự nghiệp hanh thông." },
+    { "id": "cu_nhat_dong_cung", "name_vi": "Cự Nhật Đồng Cung", "trigger": "Cự Môn và Thái Dương đồng cung tại Dần (tốt nhất) hoặc Thân.", "polarity": "auspicious", "summary": "Tài hùng biện, ngoại giao, luật pháp, truyền thông hoặc hợp tác quốc tế." },
+    { "id": "duong_luong_xuong_loc", "name_vi": "Dương Lương Xương Lộc", "trigger": "Thái Dương, Thiên Lương hội Văn Xương và Lộc Tồn/Hóa Lộc (đặc biệt tại Mão).", "polarity": "auspicious", "summary": "Đỉnh cao học thuật, khoa bảng, nghiên cứu và danh tiếng chuyên môn." },
+    { "id": "minh_chau_xuat_hai", "name_vi": "Minh Châu Xuất Hải", "trigger": "Mệnh Vô Chính Diệu tại Mùi có Thái Dương ở Mão và Thái Âm ở Hợi chiếu về.", "polarity": "auspicious", "summary": "Hậu vận tỏa sáng rực rỡ, vượt nghịch cảnh thành danh." },
+    { "id": "co_cu_dong_lam", "name_vi": "Cơ Cự Đồng Lâm", "trigger": "Thiên Cơ và Cự Môn đồng cung tại Mão hoặc Dậu (Mão đẹp hơn Dậu).", "polarity": "mixed_positive", "summary": "Tư duy phân tích sắc bén, khởi nghiệp từ bàn tay trắng, cẩn trọng khẩu thiệt." },
+    { "id": "thach_trung_an_ngoc", "name_vi": "Thạch Trung Ẩn Ngọc", "trigger": "Cự Môn thủ Mệnh tại Tý hoặc Ngọ có Hóa Lộc/Quyền/Khoa hoặc Lộc Tồn hỗ trợ.", "polarity": "late_bloomer", "summary": "Tiền vận vất vả mài giũa, trung hậu vận bộc lộ tài năng và gặt hái lớn." },
+    { "id": "ma_dau_doi_kiem", "name_vi": "Mã Đầu Đới Kiếm", "trigger": "Mệnh tại Ngọ có Kình Dương hội Tham Lang/Thất Sát/Phá Quân.", "polarity": "high_volatility", "summary": "Táo bạo, dũng mãnh, thành công lớn trong môi trường cạnh tranh nhưng cần kiểm soát rủi ro." },
+    { "id": "hinh_tu_giap_an", "name_vi": "Hình Tù Giáp Ấn", "trigger": "Thiên Tướng bị Liêm Trinh và Kình Dương đồng cung hoặc giáp kẹp.", "polarity": "caution", "summary": "Cảnh báo áp lực pháp lý, kỷ luật nghiêm khắc hoặc tranh chấp giấy tờ khi hạn xấu chạm tới." }
+  ],
+  "hiep_ky_bien_phuong_thu_trach_nhat": {
+    "twelve_officers_kien_tru": {
+      "formula": "officer_idx = mod12(day_branch - bazi_month_branch)",
+      "list": [
+        { "index": 0, "name_vi": "Kiến", "grade": "neutral_init", "score_delta": 5, "good_for": ["Khởi sự", "Xuất hành", "Gặp gỡ"], "avoid": ["Động thổ lớn"] },
+        { "index": 1, "name_vi": "Trừ", "grade": "auspicious", "score_delta": 12, "good_for": ["Dọn dẹp", "Chữa bệnh", "Giải quyết tồn đọng", "Hòa giải"], "avoid": ["Khai trương lớn"] },
+        { "index": 2, "name_vi": "Mãn", "grade": "auspicious", "score_delta": 14, "good_for": ["Khai trương", "Cầu tài", "Ký kết", "Cưới hỏi"], "avoid": ["Kiện tụng"] },
+        { "index": 3, "name_vi": "Bình", "grade": "neutral", "score_delta": 2, "good_for": ["Công việc thường nhật", "Sửa chữa", "Đàm phán nhẹ"], "avoid": ["Đầu tư mạo hiểm"] },
+        { "index": 4, "name_vi": "Định", "grade": "auspicious", "score_delta": 15, "good_for": ["Ký hợp đồng", "Giao dịch ổn định", "Cưới hỏi", "Tuyển dụng"], "avoid": ["Kiện tụng"] },
+        { "index": 5, "name_vi": "Chấp", "grade": "neutral", "score_delta": 4, "good_for": ["Thu hồi công nợ", "Xây dựng", "Ký nhận"], "avoid": ["Xuất hành xa"] },
+        { "index": 6, "name_vi": "Phá", "grade": "major_caution", "score_delta": -20, "good_for": ["Phá dỡ cái cũ", "Cắt bỏ thói quen xấu"], "avoid": ["Khai trương", "Ký kết", "Cưới hỏi", "Khởi sự"] },
+        { "index": 7, "name_vi": "Nguy", "grade": "caution", "score_delta": -14, "good_for": ["Cầu an", "Rà soát rủi ro"], "avoid": ["Đi xa mạo hiểm", "Đầu tư lớn", "Cưới hỏi"] },
+        { "index": 8, "name_vi": "Thành", "grade": "major_auspicious", "score_delta": 20, "good_for": ["Mọi việc lớn", "Ký kết", "Khai trương", "Học tập", "Cưới hỏi"], "avoid": ["Kiện tụng"] },
+        { "index": 9, "name_vi": "Thu", "grade": "auspicious", "score_delta": 12, "good_for": ["Thu hoạch", "Thu tiền", "Tích lũy", "Nhập kho"], "avoid": ["Khởi công lớn"] },
+        { "index": 10, "name_vi": "Khai", "grade": "major_auspicious", "score_delta": 20, "good_for": ["Khai trương", "Xuất hành", "Bắt đầu dự án", "Ký kết"], "avoid": ["An táng"] },
+        { "index": 11, "name_vi": "Bế", "grade": "caution", "score_delta": -12, "good_for": ["Đóng sổ", "Nghỉ ngơi", "Bảo trì"], "avoid": ["Khai trương", "Chữa bệnh lớn", "Xuất hành"] }
+      ]
+    },
+    "twelve_yellow_black_path_gods": {
+      "formula": "thanh_long_start = ((bazi_month_1_to_12 - 1) % 6) * 2; god_idx = mod12(day_branch - thanh_long_start)",
+      "auspicious_indices": [0, 1, 4, 5, 7, 10],
+      "list": [
+        { "index": 0, "name_vi": "Thanh Long", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 1, "name_vi": "Minh Đường", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 2, "name_vi": "Thiên Hình", "type": "hac_dao", "score_delta": -10 },
+        { "index": 3, "name_vi": "Chu Tước", "type": "hac_dao", "score_delta": -8 },
+        { "index": 4, "name_vi": "Kim Quỹ", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 5, "name_vi": "Kim Đường (Bảo Quang)", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 6, "name_vi": "Bạch Hổ", "type": "hac_dao", "score_delta": -10 },
+        { "index": 7, "name_vi": "Ngọc Đường", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 8, "name_vi": "Thiên Lao", "type": "hac_dao", "score_delta": -10 },
+        { "index": 9, "name_vi": "Huyền Vũ", "type": "hac_dao", "score_delta": -8 },
+        { "index": 10, "name_vi": "Tư Mệnh", "type": "hoang_dao", "score_delta": 10 },
+        { "index": 11, "name_vi": "Câu Trận", "type": "hac_dao", "score_delta": -8 }
+      ]
+    },
+    "personal_override_rule": "Điểm Trạch Nhật chung chỉ chiếm tối đa 15% tổng điểm ngày; nếu Địa Chi ngày Lục Xung với Chi Ngày hoặc Chi Năm sinh của đương số, hệ thống tự động hạ bậc cảnh báo bất kể ngày Hoàng Đạo."
+  }
+}

@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Large cached ML models (downloaded automatically on demand; >100MB exceeds GitHub limit)
+db/models/
+
+# Python & Node (for future backend/app code)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.log

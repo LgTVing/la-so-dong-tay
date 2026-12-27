@@ -1,0 +1,138 @@
+# than
+# Thần của can ngày so với Nhật Chủ: chủ đề | mặt được | mặt cần để ý | nên | giữ
+ty_kien|việc của mình và người ngang vai|dễ có người cùng làm, tự tin theo ý mình|dễ ai cũng muốn làm theo cách của mình|làm phần việc tự mình nắm rõ|hơn thua chuyện nhỏ
+kiep_tai|giao du và chia sẻ|dễ gặp bạn, có người góp sức|dễ tiêu quá tay hoặc cả nể|hẹn gặp bạn, nói rõ phần ai nấy lo|cho mượn hoặc mua sắm theo hứng
+thuc_than|sự thoải mái và việc làm ra sản phẩm|đầu óc dễ chịu, hợp nấu nướng, viết, làm việc khéo tay|dễ thong thả quá mà để việc trôi|làm một thứ mình thích và làm cho xong|hẹn lại việc đến hạn
+thuong_quan|ý riêng và lời nói|nhiều ý mới, nói năng có sức hút|dễ nói thẳng quá hoặc bực vì khuôn phép|ghi ý ra trước rồi mới nói|tranh cãi, gửi tin nhắn lúc đang bực
+chinh_tai|thu chi và việc nhà|làm việc nào ra việc đó, thấy được kết quả|dễ bận vì những việc lặt vặt phải lo|sắp lại sổ sách, xử lý việc còn dở|ôm thêm việc ngoài sức
+thien_tai|giao tế và dịp bất ngờ|dễ có lời mời, tin hay, người mới|dễ chi nhanh hoặc bị cuốn theo lời rủ|gặp người, hỏi thông tin, thử ở mức nhỏ|xuống tiền ngay trong ngày
+chinh_quan|trách nhiệm và phép tắc|việc có quy trình thì trôi, dễ được ghi nhận|dễ thấy bị soi hoặc gò bó|làm giấy tờ, gặp người trên, giữ đúng hẹn|làm tắt, đến trễ
+that_sat|áp lực và việc khó|có sức xử lý chuyện gấp|dễ căng, nóng ruột, mệt về cuối ngày|chọn một việc khó rồi chia nhỏ ra|đối đầu trực tiếp, nhận thêm việc gấp
+chinh_an|học hỏi và sự nâng đỡ|dễ có người chỉ dẫn, hợp đọc và làm giấy tờ|dễ chần chừ, chờ người khác quyết|đọc, học, hỏi người có kinh nghiệm|để việc nhỏ chờ mãi một câu trả lời
+thien_an|suy nghĩ riêng và trực giác|dễ tập trung sâu, nhìn ra điều người khác bỏ qua|dễ nghĩ quẩn quanh, muốn tránh người|dành một khoảng yên tĩnh để làm việc sâu|đổi kế hoạch chỉ vì thấy bất an
+# cung
+# Cung lưu nhật: chủ đề của ngày | gợi ý nhỏ
+menh|chuyện của chính mình|để ý xem mình đang cần gì
+phu_mau|cha mẹ, người trên và giấy tờ|gọi về nhà hoặc xem lại giấy tờ còn thiếu
+phuc_duc|sự yên trong lòng|chừa một khoảng nghỉ thật sự
+dien_trach|nhà cửa, góc sống|dọn hoặc sửa một chỗ trong nhà
+quan_loc|công việc|làm việc chính trước, việc phụ sau
+no_boc|bạn bè, đồng nghiệp|nói rõ ai làm phần nào
+thien_di|đi lại, gặp người ngoài|xem trước đường đi và giờ hẹn
+tat_ach|sức lực và nếp sinh hoạt|ăn ngủ đúng giờ hơn một chút
+tai_bach|tiền ra tiền vào|ghi lại các khoản chi trong ngày
+tu_tuc|con trẻ, việc sáng tạo|dành thời gian cho người nhỏ hoặc cho sở thích
+phu_the|người thương, người hợp tác|hỏi và nghe nhau thêm một lúc
+huynh_de|anh chị em, bạn thân|nhắn cho một người lâu chưa hỏi thăm
+# truong_sinh
+truong_sinh|khởi sức, như lúc mới bắt đầu
+moc_duc|còn non, dễ đổi ý
+quan_doi|đang sửa soạn
+lam_quan|vững, tự làm được việc
+de_vuong|đầy sức, cũng nên biết điểm dừng
+suy|dịu lại, hợp làm việc quen
+benh|sức xuống thấp, hợp làm vừa phải. Đây là tên gọi của một giai đoạn, không nói về bệnh tật
+tu|lắng xuống, hợp việc bên trong. Đây là tên gọi của một giai đoạn, không nói về sống chết
+mo|thu vào, hợp cất giữ và sắp xếp
+tuyet|chạm đáy trước khi đổi chiều, hợp bỏ bớt
+thai|mới nhen nhóm, hợp nghĩ ý tưởng
+duong|đang được nuôi, hợp chuẩn bị
+# truc
+kien|mở đầu và đặt nền
+tru|dọn bớt điều cũ
+man|gom cho đủ
+binh|làm đều tay
+dinh|chốt lại và giữ ổn định
+chap|giữ và sửa sang
+pha|tháo bỏ, dứt điều không còn dùng
+nguy|đi chậm và cẩn thận
+thanh|hoàn tất
+thu|gom về, thu xếp
+khai|mở ra, gặp gỡ
+be|khép lại, nghỉ và bảo trì
+# than_ngay
+thanh_long|khởi đầu và gặp gỡ
+minh_duong|việc công khai, gặp người trên
+thien_hinh|tránh chuyện kiện cáo, tranh lý
+chu_tuoc|cẩn thận lời nói
+kim_quy|tiền bạc và cưới hỏi
+kim_duong_bao_quang|việc nhà
+bach_ho|tránh việc mạo hiểm
+ngoc_duong|học hành và giấy tờ
+thien_lao|việc dễ kẹt, nên chừa thời gian
+huyen_vu|giữ đồ đạc cẩn thận
+tu_menh|việc ban ngày và chuyện bếp núc
+cau_tran|việc dễ dây dưa, nên chốt cho gọn
+# nen_ngay
+# Đặt ngày vào trong năm: ngày thuận hay chậm + năm thuận hay chậm
+thuan+thuan|Ngày và năm cùng nghiêng thuận với lá số, nên việc đã chuẩn bị có thể làm hôm đó
+thuan+cham|Năm này lá số nên giữ nhịp, còn ngày này lại dễ thở hơn, hợp gỡ những việc nhỏ đang vướng
+cham+thuan|Năm nghiêng thuận mà ngày hơi nặng, nên lùi việc lớn vài hôm thường không mất gì
+cham+cham|Cả năm lẫn ngày đều nhắc đi chậm, nên giữ lịch gọn và chừa khoảng nghỉ
+giua|Ngày này không lệch hẳn về phía nào, nên cách bạn sắp xếp việc có ảnh hưởng nhiều hơn can chi
+# trang_cung
+# Mặt Trăng đi qua cung: không khí của ngày | nên | giữ
+aries|nhanh, thẳng, muốn bắt tay vào làm|khởi động một việc còn chần chừ|nóng ruột
+taurus|chậm và chắc, thích sự dễ chịu|làm việc cần kiên nhẫn, ăn một bữa ngon|cố giữ ý mình
+gemini|nhiều chuyện để nói, đầu óc nhảy ý|gọi điện, viết, hỏi thông tin|nhận quá nhiều việc cùng lúc
+cancer|nhạy, hướng về nhà|ở bên người thân, chăm chỗ ở|để bụng lời nói vô ý
+leo|ấm, muốn được nhìn nhận|trình bày, khen một người đáng khen|tự ái
+virgo|để ý chi tiết, muốn mọi thứ gọn|sắp xếp, sửa lỗi, lên danh sách|bắt bẻ mình và người
+libra|muốn hòa thuận, để ý cái đẹp|hẹn gặp, thương lượng nhẹ nhàng|chần chừ vì sợ mất lòng
+scorpio|sâu, kín, cảm xúc đậm|tập trung vào một chuyện, nói thật với người tin được|nghi ngờ khi chưa hỏi
+sagittarius|cởi mở, muốn đi và học|đi ra ngoài, học điều mới|hứa quá khả năng
+capricorn|nghiêm túc, hướng về mục tiêu|làm việc cần kỷ luật|quên nghỉ
+aquarius|khách quan, thích ý lạ|bàn việc chung, thử cách khác|xa cách với người gần
+pisces|mềm, dễ đồng cảm, hay mơ|nghỉ, nghe nhạc, làm việc sáng tạo|quên giờ, nhận lời vì cả nể
+# nha
+1|bản thân và cách mình xuất hiện
+2|tiền bạc và đồ đạc của mình
+3|trò chuyện, học hỏi, đi lại gần
+4|gia đình và chỗ ở
+5|sáng tạo, vui chơi, chuyện yêu mến
+6|việc hằng ngày và thói quen
+7|người đồng hành, đối tác
+8|tiền chung và sự gắn bó sâu
+9|học cao, đi xa, niềm tin
+10|công việc và vai trò trước mọi người
+11|bạn bè, nhóm và dự định dài
+12|nghỉ ngơi và chuyện trong lòng
+# sao
+Sun|bản sắc và mục đích
+Moon|cảm xúc và thói quen
+Mercury|suy nghĩ và lời nói
+Venus|yêu thích và cách kết nối
+Mars|hành động và sự nóng lòng
+Jupiter|sự mở rộng và niềm tin
+Saturn|giới hạn và trách nhiệm
+Uranus|thay đổi và nhu cầu tự do
+Neptune|ước mơ và sự mơ hồ
+Pluto|chuyển hóa sâu
+asc|cách bạn xuất hiện
+mc|hướng sự nghiệp
+# goc
+conjunction|hòa vào|nên hai điều này dễ nổi lên cùng lúc
+sextile|đỡ nhẹ cho|nên có dịp thuận nếu bạn chủ động
+square|cọ xát với|nên dễ thấy vướng, và cũng dễ có động lực để chỉnh
+trine|hợp nhịp với|nên phần này thường nhẹ tay hơn
+opposition|kéo ngược với|nên dễ phải cân bằng, thường thấy rõ qua người khác
+# pha
+Trăng non|hợp đặt ý định mới
+Lưỡi liềm đầu tháng|hợp làm bước đầu tiên
+Thượng huyền|hợp gỡ chỗ vướng và quyết điều nhỏ
+Trăng gần tròn|hợp chỉnh cho kỹ
+Trăng tròn|nhiều điều dễ lộ rõ, cảm xúc cũng dâng hơn
+Trăng bắt đầu khuyết|hợp chia sẻ và nhìn lại
+Hạ huyền|hợp bỏ bớt
+Lưỡi liềm cuối tháng|hợp nghỉ và khép việc
+# so
+# Số cá nhân: nhịp | nên | giữ
+1|bắt đầu và tự quyết|mở một việc mới, dù nhỏ|làm hết một mình
+2|lắng nghe và chờ nhau|hợp tác, hỏi ý người khác|ngại nói ý mình
+3|nói ra và vui|gặp gỡ, viết, trình bày|phân tán
+4|làm nền và sắp thứ tự|dọn dẹp, sửa quy trình|cứng nhắc
+5|đổi gió|thử cách khác, đi một chỗ lạ|bốc đồng
+6|chăm nhà và người thân|giúp một người gần mình|ôm hết việc
+7|lắng lại và nghĩ sâu|đọc, học, ở một mình một lúc|khép mình
+8|kết quả và cách quản việc|xử lý chuyện tiền, chốt việc|muốn kiểm soát mọi thứ
+9|khép lại và cho đi|dọn bỏ, nói lời cảm ơn|khó buông

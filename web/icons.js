@@ -1,0 +1,8 @@
+// Một bộ biểu tượng nét mảnh, cùng khung 24 và cùng độ dày nét.
+import { svg } from './ui.js';
+const P = {
+  luan: 'M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZV20', bazi: 'M5 4v16M9.7 4v16M14.3 4v16M19 4v16', tuvi: 'M4 4h16v16H4zM4 9h16M4 15h5M15 15h5M9 4v5M15 4v5M9 9v11M15 9v11M9 15h6', time: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2',
+  days: 'M4.5 6h15v14h-15zM4.5 10h15M8.5 3.5V7M15.5 3.5V7M9 15l2 2 4-4', kieu: 'M6 3.5h12v17H7.5A1.5 1.5 0 0 1 6 19zM6 18.5A1.5 1.5 0 0 1 7.5 17H18M9.5 7.5h5', cast: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM9.5 9.5h5v5h-5z', western: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4',
+  numerology: 'M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15.5M4 15h15.5', tarot: 'M8 3.5h11v15H8zM5 7v13.5h11M13.5 8l1.2 2.3 2.3.7-2.3.7-1.2 2.3-1.2-2.3L10 11l2.3-.7z', chat: 'M4 5h16v11.5h-8L7.5 20v-3.5H4z', info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 11v5M12 8v.1', edit: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', menu: 'M4 7h16M4 12h16M4 17h16', close: 'M6 6l12 12M18 6 6 18', next: 'M9.5 6l6 6-6 6', prev: 'M14.5 6l-6 6 6 6', down: 'M6 9.5l6 6 6-6', zoom: 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5', print: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', alert: 'M12 4 3 19.5h18zM12 10v4.5M12 17v.1',
+};
+export const icon = (n, size = 18) => svg('svg', { viewBox: '0 0 24 24', width: size, height: size, class: 'ic', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg('path', { d: P[n] }));

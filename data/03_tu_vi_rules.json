@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "name": "Tử Vi Đẩu Số (Zi Wei Dou Shu) Verified Algorithmic Rules",
+    "schema_version": "1.0.0",
+    "license_and_provenance": {
+      "status": "original_synthesis_of_public_domain_zi_wei_dou_shu",
+      "description": "Thuật toán an sao chuẩn hóa từ Tử Vi Đẩu Số Toàn Thư (Public Domain), đã kiểm chứng toán học từng công thức."
+    }
+  },
+  "coordinate_convention": {
+    "branches_clockwise_0_to_11": ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"],
+    "mod12": "((x % 12) + 12) % 12"
+  },
+  "palaces_clockwise_from_menh": [
+    { "offset_from_menh": 0, "id": "menh", "name_vi": "Mệnh", "domains": ["career", "health_energy", "learning_growth"] },
+    { "offset_from_menh": 1, "id": "phu_mau", "name_vi": "Phụ Mẫu", "domains": ["family_home", "learning_growth"] },
+    { "offset_from_menh": 2, "id": "phuc_duc", "name_vi": "Phúc Đức", "domains": ["family_home", "learning_growth", "health_energy"] },
+    { "offset_from_menh": 3, "id": "dien_trach", "name_vi": "Điền Trạch", "domains": ["finance", "family_home"] },
+    { "offset_from_menh": 4, "id": "quan_loc", "name_vi": "Quan Lộc", "domains": ["career"] },
+    { "offset_from_menh": 5, "id": "no_boc", "name_vi": "Nô Bộc (Giao Hữu)", "domains": ["change_travel", "career"] },
+    { "offset_from_menh": 6, "id": "thien_di", "name_vi": "Thiên Di", "domains": ["change_travel", "career"] },
+    { "offset_from_menh": 7, "id": "tat_ach", "name_vi": "Tật Ách", "domains": ["health_energy"] },
+    { "offset_from_menh": 8, "id": "tai_bach", "name_vi": "Tài Bạch", "domains": ["finance"] },
+    { "offset_from_menh": 9, "id": "tu_tuc", "name_vi": "Tử Tức", "domains": ["family_home", "love_relationships"] },
+    { "offset_from_menh": 10, "id": "phu_the", "name_vi": "Phu Thê", "domains": ["love_relationships"] },
+    { "offset_from_menh": 11, "id": "huynh_de", "name_vi": "Huynh Đệ", "domains": ["family_home", "finance"] }
+  ],
+  "core_formulas": {
+    "menh_idx": "mod12(2 + (lunar_month - 1) - hour_branch)",
+    "than_idx": "mod12(2 + (lunar_month - 1) + hour_branch)",
+    "menh_stem": "(((year_stem % 5) * 2 + 2) + mod12(menh_idx - 2)) % 10",
+    "bureau_from_menh_nayin_element": { "Thủy": 2, "Mộc": 3, "Kim": 4, "Thổ": 5, "Hỏa": 6 },
+    "tu_vi_placement": {
+      "description": "X = (bureau - (lunar_day % bureau)) % bureau; Q = (lunar_day + X) / bureau; P0 = mod12(2 + Q - 1); if X == 0 -> P0; if X is odd -> mod12(P0 - X); if X is even -> mod12(P0 + X)",
+      "day_1_verification": { "2": "Sửu (1)", "3": "Thìn (4)", "4": "Hợi (11)", "5": "Ngọ (6)", "6": "Dậu (9)" }
+    },
+    "thien_phu_idx": "mod12(4 - tuvi_idx)"
+  },
+  "major_stars_14": {
+    "tu_vi_group_counterclockwise": [
+      { "name_vi": "Tử Vi", "offset_from_tuvi": 0, "element": "Thổ", "archetype": "Đế tinh, lãnh đạo, tôn quý, chủ động" },
+      { "name_vi": "Thiên Cơ", "offset_from_tuvi": -1, "element": "Mộc", "archetype": "Mưu lược, linh hoạt, thay đổi, trí tuệ" },
+      { "name_vi": "Thái Dương", "offset_from_tuvi": -3, "element": "Hỏa", "archetype": "Quang minh, danh tiếng, cống hiến, sự nghiệp" },
+      { "name_vi": "Vũ Khúc", "offset_from_tuvi": -4, "element": "Kim", "archetype": "Tài tinh, thực tế, quyết đoán, kỷ luật tài chính" },
+      { "name_vi": "Thiên Đồng", "offset_from_tuvi": -5, "element": "Thủy", "archetype": "Phúc tinh, hòa nhã, nghệ thuật, thích nghi" },
+      { "name_vi": "Liêm Trinh", "offset_from_tuvi": -8, "element": "Hỏa", "archetype": "Chính trị, kỷ cương, đào hoa thứ, cảm xúc mạnh" }
+    ],
+    "thien_phu_group_clockwise": [
+      { "name_vi": "Thiên Phủ", "offset_from_thienphu": 0, "element": "Thổ", "archetype": "Tài khố, bảo toàn, ổn định, quản trị" },
+      { "name_vi": "Thái Âm", "offset_from_thienphu": 1, "element": "Thủy", "archetype": "Tài phú điền sản, tinh tế, nội tâm, gia đạo" },
+      { "name_vi": "Tham Lang", "offset_from_thienphu": 2, "element": "Thủy/Mộc", "archetype": "Đào hoa chính, tham vọng, giao tiếp, đa tài" },
+      { "name_vi": "Cự Môn", "offset_from_thienphu": 3, "element": "Thủy", "archetype": "Ngôn luận, phân tích sâu, dễ thị phi nếu hãm" },
+      { "name_vi": "Thiên Tướng", "offset_from_thienphu": 4, "element": "Thủy", "archetype": "Ấn tinh, công bằng, phò tá, ngoại giao" },
+      { "name_vi": "Thiên Lương", "offset_from_thienphu": 5, "element": "Mộc", "archetype": "Ấm tinh, giải ách, giáo dục, đạo đức, trường thọ" },
+      { "name_vi": "Thất Sát", "offset_from_thienphu": 6, "element": "Kim/Hỏa", "archetype": "Tướng tinh, khai phá, độc lập, biến động mạnh" },
+      { "name_vi": "Phá Quân", "offset_from_thienphu": 10, "element": "Thủy", "archetype": "Hao tinh, phá cũ lập mới, cải cách đột phá" }
+    ]
+  },
+  "key_auxiliary_stars": {
+    "ta_phu": "mod12(4 + lunar_month - 1)",
+    "huu_bat": "mod12(10 - (lunar_month - 1))",
+    "van_xuong": "mod12(10 - hour_branch)",
+    "van_khuc": "mod12(4 + hour_branch)",
+    "dia_kiep": "mod12(11 + hour_branch)",
+    "dia_khong": "mod12(11 - hour_branch)",
+    "loc_ton_by_year_stem": { "0": 2, "1": 3, "2": 5, "3": 6, "4": 5, "5": 6, "6": 8, "7": 9, "8": 11, "9": 0 },
+    "kinh_duong": "mod12(locton_idx + 1)",
+    "da_la": "mod12(locton_idx - 1)",
+    "thien_ma_by_year_branch_group": {
+      "2_6_10": 8,
+      "8_0_4": 2,
+      "5_9_1": 11,
+      "11_3_7": 5
+    },
+    "thien_khoi_viet_by_year_stem_toan_thu": {
+      "0": { "khoi": 1, "viet": 7 },
+      "1": { "khoi": 0, "viet": 8 },
+      "2": { "khoi": 11, "viet": 9 },
+      "3": { "khoi": 11, "viet": 9 },
+      "4": { "khoi": 1, "viet": 7 },
+      "5": { "khoi": 0, "viet": 8 },
+      "6": { "khoi": 1, "viet": 7 },
+      "7": { "khoi": 6, "viet": 2 },
+      "8": { "khoi": 3, "viet": 5 },
+      "9": { "khoi": 3, "viet": 5 }
+    }
+  },
+  "four_transformations_sihua": {
+    "nam_phai_toan_thu": {
+      "0": { "loc": "Liêm Trinh", "quyen": "Phá Quân", "khoa": "Vũ Khúc", "ky": "Thái Dương" },
+      "1": { "loc": "Thiên Cơ", "quyen": "Thiên Lương", "khoa": "Tử Vi", "ky": "Thái Âm" },
+      "2": { "loc": "Thiên Đồng", "quyen": "Thiên Cơ", "khoa": "Văn Xương", "ky": "Liêm Trinh" },
+      "3": { "loc": "Thái Âm", "quyen": "Thiên Đồng", "khoa": "Thiên Cơ", "ky": "Cự Môn" },
+      "4": { "loc": "Tham Lang", "quyen": "Thái Âm", "khoa": "Hữu Bật", "ky": "Thiên Cơ" },
+      "5": { "loc": "Vũ Khúc", "quyen": "Tham Lang", "khoa": "Thiên Lương", "ky": "Văn Khúc" },
+      "6": { "loc": "Thái Dương", "quyen": "Vũ Khúc", "khoa": "Thái Âm", "ky": "Thiên Đồng" },
+      "7": { "loc": "Cự Môn", "quyen": "Thái Dương", "khoa": "Văn Khúc", "ky": "Văn Xương" },
+      "8": { "loc": "Thiên Lương", "quyen": "Tử Vi", "khoa": "Tả Phụ", "ky": "Vũ Khúc" },
+      "9": { "loc": "Phá Quân", "quyen": "Cự Môn", "khoa": "Thái Âm", "ky": "Tham Lang" }
+    },
+    "bac_phai_trung_chau": {
+      "4": { "loc": "Tham Lang", "quyen": "Thái Âm", "khoa": "Thái Dương", "ky": "Thiên Cơ" },
+      "6": { "loc": "Thái Dương", "quyen": "Vũ Khúc", "khoa": "Thiên Phủ", "ky": "Thái Âm" },
+      "8": { "loc": "Thiên Lương", "quyen": "Tử Vi", "khoa": "Thiên Phủ", "ky": "Vũ Khúc" }
+    },
+    "meaning": {
+      "loc": { "polarity": "positive", "score_delta": 25, "summary": "Tài lộc, hanh thông, cơ hội, thuận lợi tự nhiên" },
+      "quyen": { "polarity": "mixed_positive", "score_delta": 18, "summary": "Quyền chủ động, bứt phá, nắm quyền kiểm soát, cạnh tranh" },
+      "khoa": { "polarity": "positive", "score_delta": 20, "summary": "Danh tiếng, quý nhân, học thuật, hóa giải rủi ro" },
+      "ky": { "polarity": "negative", "score_delta": -28, "summary": "Áp lực, trắc trở, cố chấp, thị phi hoặc bài học cần giải quyết" }
+    }
+  },
+  "forecast_cycles": {
+    "dai_han": {
+      "start_age_nominal": "bureau_number",
+      "step_years": 10,
+      "direction_clockwise": ["male_yang_year", "female_yin_year"],
+      "direction_counterclockwise": ["male_yin_year", "female_yang_year"]
+    },
+    "tieu_han_start_age_1": {
+      "2_6_10": 4,
+      "8_0_4": 10,
+      "5_9_1": 7,
+      "11_3_7": 1,
+      "male_direction": 1,
+      "female_direction": -1
+    },
+    "luu_nien_palace": "target_year_branch_idx",
+    "luu_nguyet_palace": "mod12(luu_nien_palace - (birth_lunar_month - 1) + birth_hour_branch + (target_lunar_month - 1))",
+    "luu_nhat_palace": "mod12(luu_nguyet_palace + (target_lunar_day - 1))"
+  }
+}

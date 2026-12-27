@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "name": "Unified Multi-Tradition Divination Schema & Taxonomy",
+    "schema_version": "1.0.0",
+    "created_date": "2026-12-27",
+    "language": "vi",
+    "license_and_provenance": {
+      "status": "original_synthesis_of_public_domain_classical_systems",
+      "description": "Tổng hợp độc lập các công thức toán học, lịch pháp thiên văn và nguyên lý huyền học cổ điển thuộc phạm vi công cộng (Public Domain). Không sao chép văn bản có bản quyền hiện đại và không giả mạo tuyên bố cấp phép từ bên thứ ba.",
+      "open_source_engines_recommended": [
+        { "name": "Hồ Ngọc Đức Vietnamese Lunar Algorithm", "license": "Public algorithm / MIT ports", "scope": "Vietnamese Lunar Calendar (UTC+7)" },
+        { "name": "6tail/lunar-javascript", "license": "MIT", "scope": "Solar Terms & BaZi" },
+        { "name": "SylarLong/iztro", "license": "MIT", "scope": "Zi Wei Dou Shu" },
+        { "name": "cosinekitty/astronomy (Astronomy Engine)", "license": "MIT", "scope": "Western Astrology planetary ephemeris" }
+      ]
+    }
+  },
+  "user_input_schema": {
+    "type": "object",
+    "required": ["birth_date_solar", "gender"],
+    "properties": {
+      "birth_date_solar": { "type": "string", "format": "YYYY-MM-DD", "description": "Ngày sinh Dương lịch" },
+      "birth_time_local": { "type": "string", "format": "HH:mm", "nullable": true, "description": "Giờ sinh địa phương (null nếu không nhớ)" },
+      "timezone": { "type": "string", "default": "Asia/Ho_Chi_Minh", "description": "IANA Timezone (VN mặc định UTC+7)" },
+      "birth_location": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+          "name": { "type": "string" },
+          "latitude": { "type": "number" },
+          "longitude": { "type": "number" }
+        }
+      },
+      "gender": { "type": "string", "enum": ["male", "female"] },
+      "full_name": { "type": "string", "nullable": true, "description": "Họ tên đầy đủ cho Thần Số Học" },
+      "target_reference_date": { "type": "string", "format": "YYYY-MM-DD", "description": "Mốc ngày hiện tại để tính Tuần tới / Tháng tới / Năm tới" },
+      "school_preferences": {
+        "type": "object",
+        "properties": {
+          "zi_hour_day_boundary": { "type": "string", "enum": ["23:00", "00:00"], "default": "23:00" },
+          "bazi_use_true_solar_time": { "type": "boolean", "default": true },
+          "tuvi_lunar_timezone": { "type": "string", "enum": ["UTC+7_VN", "UTC+8_CN"], "default": "UTC+7_VN" },
+          "tuvi_leap_month_policy": { "type": "string", "enum": ["split_day_15", "keep_current", "use_next"], "default": "split_day_15" },
+          "tuvi_sihua_school": { "type": "string", "enum": ["nam_phai_toan_thu", "bac_phai_trung_chau"], "default": "nam_phai_toan_thu" },
+          "astrology_zodiac": { "type": "string", "enum": ["tropical"], "default": "tropical" },
+          "astrology_house_system": { "type": "string", "enum": ["whole_sign", "placidus", "equal"], "default": "whole_sign" },
+          "numerology_life_path_method": { "type": "string", "enum": ["component_reduction", "straight_addition"], "default": "component_reduction" },
+          "numerology_personal_year_start": { "type": "string", "enum": ["january_1", "birthday"], "default": "january_1" },
+          "weighting_preset": { "type": "string", "enum": ["eastern_priority", "balanced_east_west"], "default": "eastern_priority" }
+        }
+      }
+    }
+  },
+  "unified_life_domains": [
+    {
+      "id": "career",
+      "name_vi": "Sự nghiệp & Công danh",
+      "bazi_signals": ["Chính Quan", "Thất Sát", "Chính Ấn", "Trụ Tháng"],
+      "tuvi_signals": ["Cung Quan Lộc", "Cung Mệnh", "Hóa Quyền", "Hóa Khoa"],
+      "astrology_signals": ["House 10", "House 6", "MC", "Saturn", "Sun"],
+      "numerology_signals": [1, 4, 8, 22]
+    },
+    {
+      "id": "finance",
+      "name_vi": "Tài chính & Tài sản",
+      "bazi_signals": ["Chính Tài", "Thiên Tài", "Thực Thần", "Thương Quan"],
+      "tuvi_signals": ["Cung Tài Bạch", "Cung Điền Trạch", "Lộc Tồn", "Hóa Lộc"],
+      "astrology_signals": ["House 2", "House 8", "Venus", "Jupiter"],
+      "numerology_signals": [4, 8, 22]
+    },
+    {
+      "id": "love_relationships",
+      "name_vi": "Tình cảm & Đối tác",
+      "bazi_signals": ["Tài tinh (Nam)", "Quan/Sát (Nữ)", "Chi Ngày (Cung Phu Thê)", "Đào Hoa"],
+      "tuvi_signals": ["Cung Phu Thê", "Đào Hoa", "Hồng Loan", "Thiên Hỷ", "Tham Lang"],
+      "astrology_signals": ["House 7", "House 5", "Venus", "Moon", "Mars"],
+      "numerology_signals": [2, 6, 33]
+    },
+    {
+      "id": "health_energy",
+      "name_vi": "Sức khỏe & Năng lượng",
+      "bazi_signals": ["Cân bằng Ngũ Hành", "Xung/Hình Nhật Chi", "Kỵ Thần khắc Nhật Chủ"],
+      "tuvi_signals": ["Cung Tật Ách", "Cung Mệnh", "Lục Sát Tinh", "Hóa Kỵ"],
+      "astrology_signals": ["House 6", "House 1", "House 12", "Mars", "Saturn"],
+      "numerology_signals": [4, 7, 9]
+    },
+    {
+      "id": "family_home",
+      "name_vi": "Gia đạo & Tổ ấm",
+      "bazi_signals": ["Trụ Năm", "Trụ Giờ", "Chính Ấn", "Thực/Thương"],
+      "tuvi_signals": ["Cung Phụ Mẫu", "Cung Điền Trạch", "Cung Tử Tức", "Cung Phúc Đức"],
+      "astrology_signals": ["House 4", "IC", "Moon", "Cancer"],
+      "numerology_signals": [2, 6]
+    },
+    {
+      "id": "learning_growth",
+      "name_vi": "Học vấn, Tư duy & Phát triển bản thân",
+      "bazi_signals": ["Chính Ấn", "Thiên Ấn", "Thực Thần", "Văn Xương Quý Nhân"],
+      "tuvi_signals": ["Cung Mệnh", "Cung Phúc Đức", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"],
+      "astrology_signals": ["House 9", "House 3", "Mercury", "Jupiter"],
+      "numerology_signals": [3, 7, 11]
+    },
+    {
+      "id": "change_travel",
+      "name_vi": "Dịch chuyển, Đột phá & Xã giao",
+      "bazi_signals": ["Dịch Mã", "Lục Xung", "Thương Quan"],
+      "tuvi_signals": ["Cung Thiên Di", "Cung Nô Bộc", "Thiên Mã", "Phá Quân", "Thất Sát"],
+      "astrology_signals": ["House 9", "House 3", "House 11", "Uranus", "Sagittarius"],
+      "numerology_signals": [5, 9]
+    }
+  ],
+  "forecast_timeframes": {
+    "next_week": {
+      "duration_days": 7,
+      "weights_eastern_priority_with_birth_time": {
+        "bazi": 0.35,
+        "tuvi": 0.20,
+        "trach_nhat": 0.15,
+        "mai_hoa": 0.10,
+        "western_astrology": 0.10,
+        "numerology": 0.10
+      },
+      "weights_eastern_priority_without_birth_time": {
+        "bazi": 0.40,
+        "tuvi": 0.00,
+        "trach_nhat": 0.20,
+        "mai_hoa": 0.15,
+        "western_astrology": 0.10,
+        "numerology": 0.15
+      },
+      "weights_with_birth_time": {
+        "bazi": 0.25,
+        "tuvi": 0.15,
+        "western_astrology": 0.35,
+        "numerology": 0.15,
+        "mai_hoa": 0.10
+      },
+      "weights_without_birth_time": {
+        "bazi": 0.30,
+        "tuvi": 0.00,
+        "western_astrology": 0.30,
+        "numerology": 0.30,
+        "mai_hoa": 0.10
+      },
+      "required_outputs": ["overview_summary", "opportunity_score", "volatility_index", "peak_days", "caution_days", "domain_details", "actionable_advice", "evidence_by_system"]
+    },
+    "next_month": {
+      "duration_days": 30,
+      "weights_eastern_priority_with_birth_time": {
+        "bazi": 0.40,
+        "tuvi": 0.30,
+        "trach_nhat": 0.10,
+        "mai_hoa": 0.05,
+        "western_astrology": 0.10,
+        "numerology": 0.05
+      },
+      "weights_eastern_priority_without_birth_time": {
+        "bazi": 0.50,
+        "tuvi": 0.00,
+        "trach_nhat": 0.15,
+        "mai_hoa": 0.10,
+        "western_astrology": 0.10,
+        "numerology": 0.15
+      },
+      "weights_with_birth_time": {
+        "bazi": 0.30,
+        "tuvi": 0.25,
+        "western_astrology": 0.25,
+        "numerology": 0.15,
+        "mai_hoa": 0.05
+      },
+      "weights_without_birth_time": {
+        "bazi": 0.35,
+        "tuvi": 0.00,
+        "western_astrology": 0.25,
+        "numerology": 0.35,
+        "mai_hoa": 0.05
+      },
+      "required_outputs": ["overview_summary", "opportunity_score", "volatility_index", "key_turning_dates", "domain_details", "actionable_advice", "evidence_by_system"]
+    },
+    "next_year": {
+      "duration_days": 365,
+      "weights_eastern_priority_with_birth_time": {
+        "bazi": 0.40,
+        "tuvi": 0.40,
+        "trach_nhat": 0.00,
+        "mai_hoa": 0.05,
+        "western_astrology": 0.10,
+        "numerology": 0.05
+      },
+      "weights_eastern_priority_without_birth_time": {
+        "bazi": 0.60,
+        "tuvi": 0.00,
+        "trach_nhat": 0.00,
+        "mai_hoa": 0.10,
+        "western_astrology": 0.15,
+        "numerology": 0.15
+      },
+      "weights_with_birth_time": {
+        "bazi": 0.30,
+        "tuvi": 0.30,
+        "western_astrology": 0.25,
+        "numerology": 0.15,
+        "mai_hoa": 0.00
+      },
+      "weights_without_birth_time": {
+        "bazi": 0.35,
+        "tuvi": 0.00,
+        "western_astrology": 0.30,
+        "numerology": 0.35,
+        "mai_hoa": 0.00
+      },
+      "required_outputs": ["overview_summary", "yearly_theme", "opportunity_score", "volatility_index", "quarterly_milestones", "domain_details", "actionable_advice", "evidence_by_system"]
+    }
+  },
+  "dual_axis_scoring_model": {
+    "opportunity_score_range": [-100, 100],
+    "volatility_index_range": [0, 100],
+    "interpretation_quadrants": [
+      { "condition": "opportunity >= 25 && volatility < 45", "label": "Thuận Buồm Xuôi Gió", "strategy": "Tăng tốc mở rộng, chủ động ký kết và triển khai mục tiêu mới." },
+      { "condition": "opportunity >= 25 && volatility >= 45", "label": "Đột Phá Trong Biến Động", "strategy": "Nắm bắt cơ hội lớn nhưng phải có phương án quản trị rủi ro đi kèm." },
+      { "condition": "opportunity < -20 && volatility < 45", "label": "Tích Lũy & Tĩnh Dưỡng", "strategy": "Thu gọn đầu tư, ưu tiên củng cố nền tảng, học tập và chăm sóc sức khỏe." },
+      { "condition": "opportunity < -20 && volatility >= 45", "label": "Phòng Thủ & Cảnh Giác", "strategy": "Tránh quyết định bốc đồng, rà soát hợp đồng, đề phòng xung đột và áp lực đột ngột." },
+      { "condition": "opportunity > -20 && opportunity < 25", "label": "Cân Bằng & Chuyển Tiếp", "strategy": "Duy trì tiến độ ổn định, quan sát kỹ tín hiệu chi tiết theo từng lĩnh vực." }
+    ]
+  }
+}

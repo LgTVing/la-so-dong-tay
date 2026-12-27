@@ -1,0 +1,97 @@
+# nhat_chu
+giap|Nhật Chủ Giáp Mộc ví như cây lớn: thẳng, muốn vươn, coi trọng nguyên tắc và khó uốn theo ý người khác
+at|Nhật Chủ Ất Mộc ví như dây leo, hoa cỏ: mềm mà dai, biết nương theo hoàn cảnh để đi lên
+binh|Nhật Chủ Bính Hỏa ví như mặt trời: ấm, rộng, thích chia sẻ và khó giấu cảm xúc
+dinh|Nhật Chủ Đinh Hỏa ví như ngọn đèn: tinh tế, để ý người bên cạnh, cháy bền khi có chỗ nương
+mau|Nhật Chủ Mậu Thổ ví như núi: vững, giữ lời, chậm đổi và khiến người khác yên tâm
+ky|Nhật Chủ Kỷ Thổ ví như ruộng vườn: chịu khó, bao dung, giỏi nuôi việc nhỏ thành lớn
+canh|Nhật Chủ Canh Kim ví như quặng, rìu: cứng cỏi, trọng nghĩa, càng qua rèn giũa càng sáng
+tan|Nhật Chủ Tân Kim ví như châu ngọc: tinh, có gu, để ý chi tiết và dễ chạnh lòng
+nham|Nhật Chủ Nhâm Thủy ví như sông lớn: rộng, nhanh, nhiều ý tưởng, ghét bị giữ một chỗ
+quy|Nhật Chủ Quý Thủy ví như mưa sương: lặng, nhạy, hiểu người qua điều không nói
+# mua
+0|Sinh đúng mùa của mình nên gốc khỏe, tự tin làm theo ý mình
+1|Sinh vào mùa mình phải cho đi, nên hay tỏa ra ngoài: nói, làm, sáng tạo, và cũng dễ cạn sức
+2|Sinh vào mùa mình phải gánh vác để có được, nên thực tế, giỏi xoay xở và dễ mệt vì lo việc
+3|Sinh vào mùa chịu áp lực, nên sớm biết kỷ luật và chịu đựng, cần người hoặc kiến thức nâng đỡ
+4|Sinh vào mùa được nuôi dưỡng, nên có chỗ dựa về học hành, người trên, đổi lại dễ chờ đợi
+# hanh_thieu
+Mộc|Mộc mỏng: dễ thiếu kế hoạch dài hơi hoặc ngại bắt đầu
+Hỏa|Hỏa mỏng: dễ kín, ít bộc lộ, thiếu lửa vào lúc cần
+Thổ|Thổ mỏng: dễ thấy chưa có chỗ đứng chắc, thay đổi nhiều
+Kim|Kim mỏng: dễ khó dứt khoát, ngại cắt bỏ
+Thủy|Thủy mỏng: dễ cứng, ít thời gian nghĩ và nghỉ
+# hanh_thua
+Mộc|Mộc dày: nhiều ý định, dễ ôm nhiều hướng cùng lúc
+Hỏa|Hỏa dày: nhiệt và nhanh, dễ nóng ruột
+Thổ|Thổ dày: chắc chắn, dễ chậm và giữ nếp cũ
+Kim|Kim dày: rạch ròi, dễ cứng hoặc khắt khe
+Thủy|Thủy dày: linh hoạt, dễ nghĩ nhiều và trôi theo cảm xúc
+# hanh_nen
+Mộc|việc học, trồng cây, viết lách, giáo dục, thiết kế, y dược cây cỏ|màu xanh lá|hướng Đông|mùa xuân và buổi sáng sớm
+Hỏa|việc cần ánh sáng và con người: truyền thông, nhà hàng, công nghệ, biểu diễn|màu đỏ, cam, tím|hướng Nam|mùa hạ và buổi trưa
+Thổ|việc cần sự bền: nhà đất, xây dựng, nông sản, quản lý, nhân sự|màu vàng, nâu|vùng trung tâm và nơi quen thuộc|các tháng giao mùa
+Kim|việc cần sự chính xác: tài chính, kỹ thuật, luật, cơ khí, kiểm tra chất lượng|màu trắng, bạc|hướng Tây|mùa thu và buổi chiều
+Thủy|việc cần sự lưu động: vận chuyển, du lịch, thương mại, nghiên cứu, ngoại ngữ|màu đen, xanh dương|hướng Bắc|mùa đông và buổi tối
+# hanh_giu
+Mộc|mở quá nhiều việc cùng lúc, hứa trước khi tính sức
+Hỏa|quyết lúc đang bốc, thức khuya, phô trương
+Thổ|ôm việc của người khác, chần chừ, giữ mãi điều đã cũ
+Kim|lời sắc, cắt đứt vội, cứng nhắc vì nguyên tắc
+Thủy|nghĩ mãi không làm, buông theo cảm xúc, chi tiêu thất thường
+# nhom_manh
+ty|Nhóm Tỷ Kiếp dày: tự lập, trọng bạn bè, có chính kiến. Chỗ cần để ý là tiền dễ chia ra và khó nghe ý khác
+thuc|Nhóm Thực Thương dày: nhiều ý, thích thể hiện, có tài riêng. Chỗ cần để ý là dễ chán khuôn phép và nói thẳng quá
+tai|Nhóm Tài dày: thực tế, nhìn ra cơ hội, chăm lo cho người thân. Chỗ cần để ý là lo tiền nhiều và ôm việc
+quan|Nhóm Quan Sát dày: có kỷ luật, chịu áp lực tốt, biết trách nhiệm. Chỗ cần để ý là tự ép mình
+an|Nhóm Ấn dày: ham học, suy nghĩ sâu, hay được giúp. Chỗ cần để ý là nghĩ nhiều hơn làm
+# nhom_vang
+ty|Tỷ Kiếp vắng: ít người ngang vai để dựa, nên chủ động tìm đồng đội
+thuc|Thực Thương vắng: ý hay mà ít nói ra, nên tập trình bày
+tai|Tài vắng: không đặt nặng tiền bạc, nên có người hoặc công cụ giúp quản tiền
+quan|Quan Sát vắng: thích tự do, nên tự đặt kỷ luật cho mình
+an|Ấn vắng: tự học là chính, nên tìm thầy hoặc người đi trước
+# than_van
+ty_kien|có thêm bạn đồng hành, tự tin làm việc của mình|dễ phải chia phần, cạnh tranh ngang hàng|bắt tay với người cùng nghề|góp vốn hoặc cho vay khi chưa rõ ràng
+kiep_tai|mở rộng giao du, có người cùng gánh|chi tiêu dễ vượt dự tính, dễ mất lòng vì tiền|đặt hạn mức chi tiêu, ghi lại thỏa thuận|đứng tên hộ, bảo lãnh, đầu tư theo lời rủ
+thuc_than|sáng tạo thuận, đời sống dễ chịu, việc làm ra sản phẩm|dễ thoải mái quá mà chậm việc|làm và chia sẻ thứ mình giỏi|trì hoãn, ăn uống thất thường
+thuong_quan|bứt ra bằng tài năng, dám nói khác|dễ va với quy định, người trên|đưa ý mới kèm phương án cụ thể|cãi hơn thua, ký giấy tờ lúc bực
+chinh_tai|thu nhập đều, việc làm có kết quả thấy được|bận vì lo toan, tiền vào ra theo trách nhiệm|sắp lại ngân sách, chăm người thân|ôm thêm nợ hoặc việc ngoài sức
+thien_tai|có dịp về tiền ngoài lương, giao tế mở|tiền đến nhanh đi nhanh|thử cơ hội ở mức nhỏ|dồn hết vào một chỗ, tin lời hứa lãi lớn
+chinh_quan|được giao vai trò rõ, có tiếng tốt|bị khuôn phép và trách nhiệm đè|làm đúng quy trình, nhận việc có tên tuổi|né trách nhiệm, đi đường tắt
+that_sat|dám nhận thử thách, lên nhờ áp lực|áp lực dồn, dễ căng và mệt|chia nhỏ việc khó, tìm người đỡ|đối đầu trực tiếp, làm quá sức
+chinh_an|có người dạy, giấy tờ và học hành thuận|dễ chờ đợi, dựa dẫm|học thêm, làm hồ sơ, gần người lớn|để người khác quyết thay mãi
+thien_an|trực giác tốt, vào sâu một chuyên môn|dễ nghĩ quẩn quanh, muốn một mình|nghiên cứu, học kỹ năng lạ|khép kín, đổi kế hoạch vì hoang mang
+# to_hop
+thuc_che_sat|Thực Thần chế Sát|Áp lực (Thất Sát) có tài năng và sự bình tĩnh (Thực Thần) kìm lại. Sách coi đây là cách biến việc khó thành chỗ đứng
+an_hoa_sat|Sát Ấn tương sinh|Áp lực (Thất Sát) được chuyển thành kiến thức và sự nâng đỡ (Ấn). Gặp việc khó thì học được nhiều
+quan_an|Quan Ấn tương sinh|Vai trò (Quan) đi cùng học vấn (Ấn). Hợp con đường có bằng cấp, tổ chức, thăng tiến từng bậc
+thuc_sinh_tai|Thực Thương sinh Tài|Tài năng và lời nói (Thực Thương) dẫn ra tiền (Tài). Hợp làm nghề bằng tay nghề, sáng tạo, buôn bán
+tai_sinh_quan|Tài sinh Quan|Nguồn lực (Tài) nuôi vị trí (Quan). Hợp quản lý, làm việc có ngân sách và trách nhiệm
+thuong_quan_kien_quan|Thương Quan gặp Quan|Muốn khác biệt (Thương Quan) mà cũng cần khuôn phép (Chính Quan). Dễ va với người trên, cần chọn lúc và cách nói
+tai_pha_an|Tài phá Ấn|Chuyện tiền (Tài) lấn chuyện học và sự yên (Ấn). Dễ bỏ dở việc học vì mưu sinh, hoặc bận quá mà quên nghỉ
+ty_doat_tai|Tỷ Kiếp tranh Tài|Bạn bè và sự hào phóng (Tỷ Kiếp) dễ làm tiền (Tài) tản ra. Tiền bạc với người thân nên rõ ràng
+kieu_doat_thuc|Kiêu đoạt Thực|Nghĩ quá nhiều (Thiên Ấn) làm nghẹn sự thoải mái và sáng tạo (Thực Thần). Nên làm trước rồi chỉnh sau
+# tru
+year|gốc gác, ông bà và những năm đầu đời|gốc gác gia đình
+month|cha mẹ, anh em và môi trường làm việc|cha mẹ, công việc
+day|chính bạn và đời sống riêng|bản thân
+hour|con cái, dự định riêng và nửa sau cuộc đời|con cái, dự định
+# quan_he
+ngu_hop|gắn kết, dễ thỏa hiệp|có khi vì nể mà bị giữ chân
+can_xung|va ý kiến|rõ ràng quan điểm thì lại dễ giải
+luc_hop|gần gũi, đỡ nhau|có khi ràng buộc
+luc_xung|chuyển động, thay đổi|nên chủ động đổi trước khi bị đổi
+tam_hop|cùng hướng, có trợ lực|cần đủ người đủ việc mới phát huy
+tuong_hinh|cọ xát, phải chỉnh sửa|nên rõ quy tắc với nhau
+luc_hai|hiểu lầm ngầm|nên hỏi thẳng thay vì đoán
+luc_pha|rạn nhỏ|sửa sớm thì nhẹ
+# nam_dac_biet
+truc_thai_tue|Năm này có chi trùng với chi năm sinh, dân gian gọi là năm tuổi. Người xưa hay khuyên giữ nhịp cũ và kỹ hơn một chút
+xung_thai_tue|Chi của năm xung với chi năm sinh, thường ứng với dịch chuyển, đổi chỗ, đổi người quanh mình
+xung_ngay|Chi của năm xung với chi ngày sinh, chuyện riêng tư và nếp sống dễ có thay đổi
+hop_ngay|Chi của năm hợp với chi ngày sinh, chuyện tình cảm và người thân dễ gần lại
+phuc_ngam|Can Chi của năm trùng y một trụ trong lá số, chuyện cũ ở phần đó dễ quay lại để giải quyết cho xong
+thien_khac_dia_xung|Cả can lẫn chi của năm đều đối với một trụ trong lá số. Sách coi là năm nhiều chuyển động ở phần đó, nên chừa khoảng đệm
+hinh_ngay|Chi của năm hình với chi ngày sinh, dễ cọ xát với người gần, giấy tờ nên kỹ
+hop_cuc|Chi của năm ghép đủ một bộ tam hợp với lá số, hành {hanh} mạnh lên rõ
