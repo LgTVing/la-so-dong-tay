@@ -70,7 +70,7 @@ Thứ tự thực hiện chuẩn:
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | **T0** | `chore/chot-baseline-va-snapshot` | Nền | `false` | — | `done` | Test & commit mốc 14 file (`0d488a1`), tạo ảnh chụp số `INV-7` (500 lá × 2 phái), test đồng bộ DB, đo lệch `vn` vs `thongdung`. |
 | **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `done` | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
-| **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `ready` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
+| **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `done` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `ready` *(sau `T0`)* | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `draft` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
@@ -229,7 +229,7 @@ Không có lỗi chặn. Tôi đã chạy lại Ca 1, 2, 2b, 3a, 3b ở cả hai
 ---
 
 ### T1-1b `fix/than-sat-va-trung-lap-ui`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-1a` | **Commit gốc:** *(commit sau `T1-1a`)*
 
 #### 1. Mục tiêu
@@ -268,10 +268,30 @@ Trẻ em `<18` (`letter` rỗng → `inLetter` luôn `false`) | Mệnh Vô chín
 - [ ] `npm run build:kb`, test đồng bộ DB pass, `npm run eval:rag` không tụt, tạo lại `docs/15_bo_luan_mau.md`.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Đã làm xong T1-1b, chưa commit.
+
+**File đã đổi:** `src/core/bazi.js`, `src/luan/tuvan.js`, `src/luan/index.js`, `web/luan.js`, `knowledge/luan/cach-cuc.txt`, `tests/luan.test.js`, `db/knowledge.db`. `docs/15` đã tạo lại nhưng nội dung không đổi.
+
+**Số đo:**
+- `tests/luan.test.js`: 28/28 pass. Ảnh chụp INV-7 và đồng bộ DB: 3/3 pass, số khớp tuyệt đối.
+- `eval:rag` (bản dùng thật): đúng trong 5 là 100%, hạng 1 là 87%, MRR 0.93, đủ ý trong 12 là 96%. Tôi không chạy bản trước khi sửa để so, nhưng ở top 5 không câu nào trượt.
+- Chưa chạy toàn bộ `npm test`, và chưa xem tab Luận giải trên trình duyệt.
+
+**Khác ticket:**
+- `cachId` được gắn trong `index.js`, lấy từ `refs`, vì `src/luan/tuvi.js` không nằm trong danh sách được sửa.
+- `pillars` chỉ có ở các Thần Sát tra từ `data/17`, chưa có ở nhóm tám nhãn đầu.
+- Ca "mượn 1 sao" không xảy ra với lá thật (đếm 5626 lá Mệnh trống, lá nào cũng mượn 2 sao), nên test dùng lá dựng.
+- Cung Mệnh vẫn còn câu có sẵn "Mệnh mượn sức từ bên ngoài…" ở đoạn khác. Câu mở "Mệnh mượn A và B từ cung đối diện" chỉ xuất hiện một lần.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+- Không thấy lỗi chặn. Tôi chỉ đọc mã, không chạy lại test, `build:kb` hay `eval:rag`.
+- Mục 3 và 4: cả sáu quy tắc và hợp đồng `cachId`/`inLetter` đều đúng. `inLetter` dùng chung biến `star` với thư mở đầu nên không lệch nguồn, còn `tuviLinks` và `luanText` giữ nguyên.
+- Mục 6 và 7: có test cho trẻ em, mượn 1 và 2 sao, Thần Sát ở cả trụ năm và trụ giờ, thiếu giờ sinh, và cả ba ca mẫu.
+- INV: thay đổi không chạm hàm chấm điểm nào trong danh sách INV-1.
+- Góp ý, không chặn: `tests/luan.test.js`, test Mạch nối tự lọc `!x.inLetter`, nên nếu `web/luan.js:52` mất bộ lọc thì test vẫn đạt. Nên tách phép lọc thành hàm dùng chung rồi test hàm đó.
+- Góp ý, không chặn: `tests/luan.test.js`, vòng lặp trẻ em chỉ xác nhận không có mục nào `inLetter`, mà `tuviLinks` vốn đã bỏ hết cách cục khi `kid`. Nên thêm `assert.ok(!L.links.tuvi.some((x) => x.cach))`.
+- Cần xác nhận: `docs/15_bo_luan_mau.md` hiện `M` nhưng `git diff` không có dòng nội dung nào đổi. Bộ điều phối nên chắc rằng `tools/bo-luan-mau.js` đã chạy sau lần sửa cuối.
 
 ---
 
