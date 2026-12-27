@@ -1,7 +1,8 @@
 // Kỳ Môn: bảng cục, trực phù, trực sử so với ví dụ trong cổ thư (phạm vi công cộng).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { board, kyMon, RING, MON8 } from '../src/core/kymon.js';
+import { board, kyMon, hourRange, hourPillar, RING, MON8 } from '../src/core/kymon.js';
+import { readKyMon } from '../src/luan/ky-mon.js';
 import { CAN, CHI, pillar60 } from '../src/core/util.js';
 
 const G = (s) => { const [c, b] = s.split(' '); return { can: CAN.indexOf(c), chi: CHI.indexOf(b) }; };
@@ -30,4 +31,9 @@ test('định cục: đổi theo tiết khí và phù đầu, nêu rõ khi cách
 test('định cục khớp các ngày có ghi trong Nguyên Linh Kinh và Thống Tông', async () => {
   const { D09B } = await import('../src/core/util.js'), R = D09B.ky_mon_don_giap.yang_yin_dun_cycle_rules, of = (term, day) => ({ ...R.yang_dun_solar_terms, ...R.yin_dun_solar_terms })[term][Math.floor(pillar60(G(day)) / 5) % 3];
   for (const [term, day, cuc] of [['Mang Chủng', 'Quý Hợi', 9], ['Sương Giáng', 'Giáp Dần', 8], ['Đại Hàn', 'Bính Thân', 3], ['Hàn Lộ', 'Quý Mùi', 6]]) assert.equal(of(term, day), cuc, term + day);
+});
+test('mười hai canh giờ: Tý từ 23 đến 1 giờ, nối liền nhau, 23 giờ tính sang ngày sau', () => {
+  assert.equal(hourRange(0), '23 đến 1 giờ'); assert.equal(hourRange(1), '1 đến 3 giờ'); assert.equal(hourRange(11), '21 đến 23 giờ');
+  for (let h = 0; h < 24; h++) { const { chi } = hourPillar({ y: 2026, m: 12, d: 28 }, h).hour, [a, b] = hourRange(chi).match(/\d+/g).map(Number); assert.ok(a < b ? h >= a && h < b : h >= a || h < b, `${h} giờ, canh ${CHI[chi]}`); }
+  assert.deepEqual(hourPillar({ y: 2026, m: 12, d: 28 }, 23), hourPillar({ y: 2026, m: 12, d: 29 }, 0)); const r = readKyMon({ y: 2026, m: 12, d: 28 }, 'gap_go', { chi: 0 }); assert.equal(r.open.range, '23 đến 1 giờ'); assert.match(r.open.paras[0].text, /23 giờ đêm 27\/12/);
 });

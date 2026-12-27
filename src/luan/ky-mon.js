@@ -1,6 +1,6 @@
 // Luận Kỳ Môn: chọn giờ và hướng cho một việc. Điểm của từng dấu hiệu do app tự đặt, sách không cho con số.
 import { CAN, CHI, slug } from '../core/util.js';
-import { isoDate } from '../core/time.js';
+import { isoDate, jdn, fromJdn } from '../core/time.js';
 import { board, kyMon, hourRange } from '../core/kymon.js';
 import { KM, LEAN, leanOf, say, join, cap } from './content.js';
 
@@ -34,10 +34,10 @@ function cellText(x, p) {
 /** Cả một ngày cho một việc. now: {iso, h} để bỏ các giờ đã qua. chi: canh giờ đang mở. */
 export function readKyMon(date, purpose, { chi = null, now = null } = {}) {
   const p = PUR[purpose] || VIEC[0], iso = isoDate(date), hours = CHI.map((name, i) => {
-    const k = kyMon(date, i * 2), S = scan(k, p).sort((a, b) => b.v - a.v), gone = now?.iso === iso && now.h >= i * 2 + 1; return { chi: i, name, range: i === 0 ? '0 đến 1 giờ' : hourRange(i), pillar: `${CAN[k.hour.can]} ${name}`, off: k.off, still: k.still, gone, night: i < 3, level: leanOf(S[0].v, cutsOf(p).hour), best: { n: S[0].c.n, dir: S[0].c.dir, door: S[0].c.door, level: S[0].level, v: S[0].v, fit: S[0].fit }, k, S };
+    const k = kyMon(date, i * 2), S = scan(k, p).sort((a, b) => b.v - a.v), gone = now?.iso === iso && now.h >= i * 2 + 1; return { chi: i, name, range: hourRange(i), pillar: `${CAN[k.hour.can]} ${name}`, off: k.off, still: k.still, gone, night: i < 3, level: leanOf(S[0].v, cutsOf(p).hour), best: { n: S[0].c.n, dir: S[0].c.dir, door: S[0].c.door, level: S[0].level, v: S[0].v, fit: S[0].fit }, k, S };
   });
   const live = hours.filter((h) => !h.gone && !h.night), picks = [...live].filter((h) => h.best.level >= 3 && h.level >= 2 && h.best.fit && !h.off && (!h.still || p.id === 'tap_trung')).sort((a, b) => b.best.v - a.best.v).slice(0, 3).sort((a, b) => a.chi - b.chi), open = hours[chi ?? (picks[0] || live[0] || hours[6]).chi], { k, S } = open, T = k.truc, top = S[0], low1 = S.at(-1);
-  const lines = [say(`Giờ ${open.pillar}, ${open.range}. Bàn này thuộc ${k.cucName}, tiết ${k.term}, ${k.yuan} nguyên. Trực phù là sao ${T.phu}, cho không khí chung ${KM.sao[T.phu][0]}. Trực sử là cửa ${T.su}, ${KM.mon[T.su][0]}, chỉ kiểu việc hợp nhịp của cả canh giờ.`, [`Ngày ${CAN[k.day.can]} ${CHI[k.day.chi]}, giờ thuộc tuần ${T.tuan}`], ['km.dinh_cuc', 'km.truc_phu', 'km.truc_su']),
+  const eve = fromJdn(jdn(date.y, date.m, date.d) - 1), lines = [say(`Giờ ${open.pillar}, ${open.range}.${open.chi === 0 ? ` Canh Tý mở đầu ngày mới, nên bắt đầu từ 23 giờ đêm ${eve.d}/${eve.m}.` : ''} Bàn này thuộc ${k.cucName}, tiết ${k.term}, ${k.yuan} nguyên. Trực phù là sao ${T.phu}, cho không khí chung ${KM.sao[T.phu][0]}. Trực sử là cửa ${T.su}, ${KM.mon[T.su][0]}, chỉ kiểu việc hợp nhịp của cả canh giờ.`, [`Ngày ${CAN[k.day.can]} ${CHI[k.day.chi]}, giờ thuộc tuần ${T.tuan}`], ['km.dinh_cuc', 'km.truc_phu', 'km.truc_su']),
     say(`${p.name} cần ${p.need}, nên tôi tìm cửa ${p.main} trước, rồi tới ${join(p.side)}. ${top.fit ? `Trong giờ này, hướng ${top.c.dir} hợp nhất.` : `Trong giờ này các cửa hợp với việc ấy đều kém thế, hướng ${top.c.dir} đỡ hơn cả nhưng chưa thật đúng việc.`} Hướng ${low1.c.dir} thì nên tránh hẹn nếu có thể chọn.`, S.slice(0, 3).map((x) => `${x.c.dir}: cửa ${x.c.door}, ${LEAN[x.level].toLowerCase()}`), ['km.mon_' + slug(p.main), 'method.ky_mon'])];
   if (k.off) lines.push(say(KM.chung.off[0] + '.', [`Can giờ ${CAN[k.hour.can]} khắc can ngày ${CAN[k.day.can]}`], ['km.ngu_bat_ngo'])); if (k.still) lines.push(say(KM.chung.still[0] + '.', ['Sao và can trời trùng với chỗ gốc'], ['km.phuc_ngam']));
   if (k.alt) lines.push(say(`Các phái định cục khác nhau ở ngày này. App theo tiết khí thật nên ra ${k.cucName}. Cách đặt nhuận coi ngày này thuộc tiết ${k.alt.term}, ra ${k.alt.name}, khi đó các hướng sẽ khác.`, ['Hai cách cùng tồn tại trong sách'], ['km.dinh_cuc']));
