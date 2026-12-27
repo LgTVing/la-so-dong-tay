@@ -1,39 +1,19 @@
 // Luận Bát Tự: vượng suy có xét lệnh tháng và hợp trói, hướng Dụng Thần, tổ hợp Thập Thần, đại vận, từng năm.
 import { D01, D07, CAN, CHI, HANH, canHanh, chiHanh, mod, slug, pillarName, canRef, chiRef, chiKey } from '../core/util.js';
-import { tenGod, branchRelations, stemRelation, yearMonthPillars } from '../core/bazi.js';
+import { tenGod, branchRelations, stemRelation, yearMonthPillars, commander, elementPower } from '../core/bazi.js';
 import { BT, D08B, say, join, low, leanOf } from './content.js';
 
-const DEEP = D08B.bazi_deep_logic, W = { month_branch: 36, day_branch: 14, month_stem: 10, hour_stem: 10, hour_branch: 10, year_branch: 8, year_stem: 6, day_stem: 6 };
+const DEEP = D08B.bazi_deep_logic;
 const TRU = { year: 'năm', month: 'tháng', day: 'ngày', hour: 'giờ' }, ORDER = ['year', 'month', 'day', 'hour'];
 const GROUP = { ty: 'Tỷ Kiếp', thuc: 'Thực Thương', tai: 'Tài', quan: 'Quan Sát', an: 'Ấn' };
 const GREF = { ty: ['than.ty_kien', 'than.kiep_tai'], thuc: ['than.thuc_than', 'than.thuong_quan'], tai: ['than.chinh_tai', 'than.thien_tai'], quan: ['than.chinh_quan', 'than.that_sat'], an: ['than.chinh_an', 'than.thien_an'] };
-const hr = (h) => 'hanh.' + slug(h), HOA_KHI = Object.fromEntries(D01.stem_interactions.combinations.map((x) => [x.stems.join(), x.transforms_to]));
-
-/** Can đang cầm lệnh vào ngày sinh, theo Nhân Nguyên Tư Lệnh. */
-export function commander(bz, utc) {
-  const days = (utc - bz.solar.prev.at) / 864e5; let acc = 0;
-  for (const x of DEEP.nhan_nguyen_tu_lenh_30_days.months_by_branch_index[bz.P.month.chi]) { acc += x.days; if (days < acc) return { can: CAN.indexOf(x.stem), days }; }
-  return { can: CAN.indexOf(DEEP.nhan_nguyen_tu_lenh_30_days.months_by_branch_index[bz.P.month.chi].at(-1).stem), days };
-}
+const hr = (h) => 'hanh.' + slug(h);
 
 export function analyzeBazi(bz, birth) {
   const P = bz.P, names = ORDER.filter((n) => P[n]), dm = P.day.can, me = canHanh(dm), i0 = HANH.indexOf(me), at = (k) => HANH[mod(i0 + k, 5)], el = { ty: me, thuc: at(1), tai: at(2), quan: at(3), an: at(4) }, groupOf = (h) => Object.keys(el).find((g) => el[g] === h);
-  const cmd = commander(bz, birth.utc), notes = [], stemEl = {}, stemMul = Object.fromEntries(names.map((n) => [n, 1]));
-  names.forEach((n) => { stemEl[n] = canHanh(P[n].can); });
-  // Hợp can liền kề: đủ điều kiện thì hóa, không đủ thì trói, giảm lực
-  for (let i = 0; i + 1 < names.length; i++) {
-    const [a, b] = [names[i], names[i + 1]], key = [P[a].can, P[b].can].sort((x, y) => x - y).join(), hoa = HOA_KHI[key]; if (!hoa) continue;
-    const mb = chiHanh(P.month.chi), support = mb === hoa || HANH[mod(HANH.indexOf(mb) + 1, 5)] === hoa, foe = HANH[mod(HANH.indexOf(hoa) - 2, 5)], blocked = [names[i - 1], names[i + 2]].some((n) => n && canHanh(P[n].can) === foe), withDm = a === 'day' || b === 'day';
-    if (support && !blocked && !withDm) { stemEl[a] = stemEl[b] = hoa; notes.push(say(`${CAN[P[a].can]} ở trụ ${TRU[a]} hợp ${CAN[P[b].can]} ở trụ ${TRU[b]} và gặp tháng nâng đỡ, nên nghiêng về hóa thành ${hoa}`, ['Hai can liền kề, tháng sinh thuộc hoặc sinh cho hành hóa, không có can bên cạnh khắc'], ['quanhe.ngu_hop', hr(hoa)])); }
-    else { const m = DEEP.transformation_vs_binding_rules.binding_effect_if_not_transformed.effective_power_multiplier; if (a !== 'day') stemMul[a] = m; if (b !== 'day') stemMul[b] = m; notes.push(say(`${CAN[P[a].can]} ở trụ ${TRU[a]} và ${CAN[P[b].can]} ở trụ ${TRU[b]} hợp nhau mà chưa hóa, giống hai người mải giữ nhau nên mỗi bên bớt phần sức`, [`Hợp mà ${withDm ? 'có Nhật Chủ tham gia' : support ? 'có can bên cạnh cản' : 'tháng sinh không nâng hành hóa'}, tính còn 60% lực`], ['quanhe.ngu_hop'])); }
-  }
-  const E = Object.fromEntries(HANH.map((h) => [h, 0])), god = {}; let total = 0;
-  const add = (h, w, can) => { E[h] += w; total += w; if (can != null) { const g = tenGod(dm, can).id; god[g] = (god[g] || 0) + w; } };
-  for (const n of names) {
-    add(stemEl[n], W[n + '_stem'] * stemMul[n], n === 'day' ? null : P[n].can);
-    const hid = D01.earthly_branches[P[n].chi].hidden_stems.map((h) => ({ c: h.stem_index, w: h.weight * (n === 'month' && h.stem_index === cmd.can ? 1.2 : 1) })), s = hid.reduce((a, x) => a + x.w, 0); for (const h of hid) add(canHanh(h.c), (W[n + '_branch'] * h.w) / s, h.c);
-  }
-  for (const h of HANH) E[h] *= 100 / total; for (const g in god) god[g] *= 100 / total;
+  const cmd = commander(bz, birth.utc), { E, gods: god, binds } = elementPower(P, names, cmd);
+  const notes = binds.map(({ a, b, hoa, support, withDm, done }) => (done ? say(`${CAN[P[a].can]} ở trụ ${TRU[a]} hợp ${CAN[P[b].can]} ở trụ ${TRU[b]} và gặp tháng nâng đỡ, nên nghiêng về hóa thành ${hoa}`, ['Hai can liền kề, tháng sinh thuộc hoặc sinh cho hành hóa, không có can bên cạnh khắc'], ['quanhe.ngu_hop', hr(hoa)])
+    : say(`${CAN[P[a].can]} ở trụ ${TRU[a]} và ${CAN[P[b].can]} ở trụ ${TRU[b]} hợp nhau mà chưa hóa, giống hai người mải giữ nhau nên mỗi bên bớt phần sức`, [`Hợp mà ${withDm ? 'có Nhật Chủ tham gia' : support ? 'có can bên cạnh cản' : 'tháng sinh không nâng hành hóa'}, tính còn 60% lực`], ['quanhe.ngu_hop'])));
   const share = Object.fromEntries(Object.entries(el).map(([g, h]) => [g, E[h]])), support = share.ty + share.an, G = (id) => god[id] || 0;
   const root = names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === me)), monthRel = mod(HANH.indexOf(chiHanh(P.month.chi)) - i0, 5);
   const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, commanderShown: names.some((n) => n !== 'day' && P[n].can === cmd.can), notes, birth };
@@ -88,7 +68,7 @@ export function baziYear(a, bz, y) { const p = yearPillarOf(y), e = pillarEffect
 const goodWord = (v) => (v > 0.35 ? 'là hành lá số đang cần' : v > 0.1 ? 'có phần giúp cho lá số' : v < -0.35 ? 'là hành lá số đã nhiều' : v < -0.1 ? 'không hẳn hợp với lá số' : 'ở mức trung tính với lá số');
 /** Lời cho một thần đi vào vận hoặc năm, nghiêng theo việc hành đó giúp hay làm nặng lá số. */
 export function godLine(g, v) { const [ok, no, nen, giu] = BT.than_van[g.id]; return { text: v > 0.12 ? `${ok}. Mặt cần để ý là ${no}` : v < -0.12 ? `${no}. Mặt được là ${ok}` : `${ok}, đi kèm ${no}`, nen, giu }; }
-export { goodWord, GROUP, GREF, TRU, hr };
+export { commander, goodWord, GROUP, GREF, TRU, hr };
 
 export function baziPortrait(a, bz) {
   const out = [], u = a.use, H = [...HANH].sort((x, y) => a.E[y] - a.E[x]), pct = (h) => `${h} ${a.E[h].toFixed(0)}%`;
@@ -130,11 +110,11 @@ export function baziDomain(a, id) {
     if (!map.length) out.push(say('Chưa có giới tính nên chưa xét được sao chỉ người phối ngẫu theo cách cổ điển.', [], ['tru.day']));
   }
   if (id === 'travel') { const ma = a.names.filter((n) => [2, 5, 8, 11].includes(a.P[n].chi)), hit = a.names.flatMap((n, i) => a.names.slice(i + 1).filter((m) => branchRelations(a.P[n].chi, a.P[m].chi).some((r) => r.id === 'luc_xung')).map((m) => [n, m])); out.push(say(`${ma.length >= 2 ? 'Bát Tự có nhiều chi thuộc nhóm Dần, Thân, Tỵ, Hợi, vốn được gắn với đi lại, nên bạn dễ hợp với sự dịch chuyển' : ma.length ? 'Bát Tự có một chi thuộc nhóm Dần, Thân, Tỵ, Hợi, gắn với đi lại ở mức vừa' : 'Bát Tự không có chi nào thuộc nhóm Dần, Thân, Tỵ, Hợi, nên thường hợp ở nơi quen hơn là đổi chỗ liên tục'}${hit.length ? `. Trụ ${TRU[hit[0][0]]} và trụ ${TRU[hit[0][1]]} xung nhau, cũng là nét hay có thay đổi chỗ ở hoặc môi trường` : ''}.`, a.names.map((n) => `Trụ ${TRU[n]}: ${CHI[a.P[n].chi]}`).join(', '), ['thansat.dich_ma', hit.length && 'quanhe.luc_xung'])); used.push(ma.length * 0.2 - 0.25 * hit.length); }
-  if (id === 'health') { const H = [...HANH].sort((x, y) => a.E[y] - a.E[x]), gap = a.E[H[0]] - a.E[H[4]]; out.push(say(`${gap > 35 ? `Năm hành khá lệch: ${H[0]} dày, ${H[4]} mỏng. Người xưa hay khuyên giữ nếp sống đều để bù lại` : 'Năm hành không quá lệch, nên nhịp sống đều đặn thường là đủ'}. Chỗ nên bớt: ${low(BT.hanh_giu[H[0]][0])}.`, [`Chênh lệch giữa hành dày nhất và mỏng nhất là ${gap.toFixed(0)} điểm phần trăm`], [hr(H[0]), hr(H[4])])); used.push(gap > 45 ? -0.5 : gap > 35 ? -0.2 : 0.15); }
+  if (id === 'health') { const H = [...HANH].sort((x, y) => a.E[y] - a.E[x]), gap = a.E[H[0]] - a.E[H[4]]; out.push(say(`${gap > 35 ? `Năm hành khá lệch: ${H[0]} dày, ${H[4]} mỏng. Người xưa hay khuyên giữ nếp sống đều để bù lại` : 'Năm hành không quá lệch, nên nhịp sống đều đặn thường là đủ'}.${a.use.val[H[0]] > 0.1 ? '' : ` Chỗ nên bớt: ${low(BT.hanh_giu[H[0]][0])}.`}`, [`Chênh lệch giữa hành dày nhất và mỏng nhất là ${gap.toFixed(0)} điểm phần trăm`], [hr(H[0]), hr(H[4])])); used.push(gap > 45 ? -0.5 : gap > 35 ? -0.2 : 0.15); }
   return { paras: out, v: used.length ? used.reduce((x, y) => x + y, 0) / used.length : 0 };
 }
 export function baziAdvice(a) {
-  const u = a.use, [viec, mau, huong, mua] = BT.hanh_nen[u.top], hop = CHI.filter((_, b) => branchRelations(a.P.day.chi, b).some((r) => r.id === 'luc_hop') || branchRelations(a.P.year.chi, b).some((r) => ['luc_hop', 'tam_hop'].includes(r.id) && b !== a.P.year.chi)), xung = CHI.filter((_, b) => branchRelations(a.P.year.chi, b).some((r) => r.id === 'luc_xung'));
-  return { nen: [say(`Hành ${u.top} được xem là hợp để bồi thêm, nên có thể nghiêng về ${viec}.`, [`Hướng Dụng Thần nghiêng về ${u.top}, độ chắc ${u.conf}`], [hr(u.top), 'bt.dung_than']), say(`Theo tục lệ, hành ${u.top} gắn với ${mau}, ${huong}, ${mua}. Đây là gợi ý nhỏ cho không khí chung, không phải điều kiện để thành việc.`, [], [hr(u.top)])], giu: (u.avoid.length ? u.avoid : [HANH.reduce((x, y) => (a.E[y] > a.E[x] ? y : x))]).slice(0, 2).map((h) => say(`Khi ${h} dày thêm, dễ sinh ra chuyện ${low(BT.hanh_giu[h][0])}. Nên để ý những lúc này.`, [`${h} chiếm ${a.E[h].toFixed(0)}% và không phải phần lá số cần thêm`], [hr(h)])), nguoi: say(`Theo quan hệ địa chi, bạn dễ bắt nhịp với người tuổi ${join(hop)}. Với tuổi ${join(xung)}, hai bên thường khác nhịp, nói rõ từ đầu thì vẫn cộng tác tốt.`, [`Xét chi năm ${CHI[a.P.year.chi]} và chi ngày ${CHI[a.P.day.chi]}`], ['quanhe.tam_hop', 'quanhe.luc_hop', 'quanhe.luc_xung']) };
+  const u = a.use, [viec, mau, huong, mua] = BT.hanh_nen[u.top], xung = CHI.filter((_, b) => branchRelations(a.P.year.chi, b).some((r) => r.id === 'luc_xung')), hop = CHI.filter((_, b) => branchRelations(a.P.day.chi, b).some((r) => r.id === 'luc_hop') || branchRelations(a.P.year.chi, b).some((r) => ['luc_hop', 'tam_hop'].includes(r.id) && b !== a.P.year.chi)).filter((c) => !xung.includes(c));
+  return { nen: [say(`Hành ${u.top} được xem là hợp để bồi thêm, nên có thể nghiêng về ${viec}.`, [`Hướng Dụng Thần nghiêng về ${u.top}, độ chắc ${u.conf}`], [hr(u.top), 'bt.dung_than']), say(`Theo tục lệ, hành ${u.top} gắn với ${mau}, ${huong}, ${mua}. Đây là gợi ý nhỏ cho không khí chung, không phải điều kiện để thành việc.`, [], [hr(u.top)])], giu: (u.avoid.length ? u.avoid : HANH.filter((h) => u.val[h] <= 0.1).sort((x, y) => a.E[y] - a.E[x]).slice(0, 1)).slice(0, 2).map((h) => say(`Khi ${h} dày thêm, dễ sinh ra chuyện ${low(BT.hanh_giu[h][0])}. Nên để ý những lúc này.`, [`${h} chiếm ${a.E[h].toFixed(0)}% và không phải phần lá số cần thêm`], [hr(h)])), nguoi: say(`Theo quan hệ địa chi, bạn dễ bắt nhịp với người tuổi ${join(hop)}. Với tuổi ${join(xung)}, hai bên thường khác nhịp, nói rõ từ đầu thì vẫn cộng tác tốt.`, [`Xét chi năm ${CHI[a.P.year.chi]} và chi ngày ${CHI[a.P.day.chi]}`], ['quanhe.tam_hop', 'quanhe.luc_hop', 'quanhe.luc_xung']) };
 }
 void D07; void leanOf;

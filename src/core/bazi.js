@@ -1,5 +1,5 @@
 // Bát Tự (Tứ Trụ). Chỉ tính và trình bày, không kết luận tốt xấu.
-import { D01, D02, D07, D08, D17, CAN, CHI, HANH, canHanh, chiHanh, mod, m12, pillar, pillarName, napAm, byGroup, slug, item, pad, canRef, chiRef, chiKey } from './util.js';
+import { D01, D02, D07, D08, D17, CAN, CHI, HANH, canHanh, chiHanh, mod, m12, pillar, pillarName, napAm, byGroup, slug, item, loadJson, pad, canRef, chiRef, chiKey } from './util.js';
 import { jdn, solarMonth, solarTermTime, wall, isoDate } from './time.js';
 
 const TRU = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
@@ -102,15 +102,29 @@ function shenSha(P, names) {
 }
 
 // ---------- Vượng suy và ba góc nhìn Dụng Thần ----------
-function strength(P, names) {
-  const W = D02.strength_scoring_model.position_weights_total_100, score = Object.fromEntries(HANH.map((h) => [h, 0]));
-  let total = 0;
-  for (const n of names) {
-    score[canHanh(P[n].can)] += W[n + '_stem']; total += W[n + '_stem'] + W[n + '_branch'];
-    for (const h of D01.earthly_branches[P[n].chi].hidden_stems) score[canHanh(h.stem_index)] += W[n + '_branch'] * h.weight;
+const DEEP = loadJson('data/08_bazi_tuvi_deep_classical_tables.json').bazi_deep_logic, HOA_KHI = Object.fromEntries(D01.stem_interactions.combinations.map((x) => [x.stems.join(), x.transforms_to]));
+/** Can đang cầm lệnh vào ngày sinh, theo Nhân Nguyên Tư Lệnh. */
+export function commander(bz, utc) {
+  const days = (utc - bz.solar.prev.at) / 864e5, L = DEEP.nhan_nguyen_tu_lenh_30_days.months_by_branch_index[bz.P.month.chi]; let acc = 0;
+  for (const x of L) { acc += x.days; if (days < acc) return { can: CAN.indexOf(x.stem), days }; }
+  return { can: CAN.indexOf(L.at(-1).stem), days };
+}
+/** Sức của năm hành và mười thần: trọng số vị trí, cộng 20% cho can cầm lệnh, can hợp mà không hóa còn 60%. Bảng hiển thị và phần luận cùng dùng số này. */
+export function elementPower(P, names, cmd) {
+  const W = D02.strength_scoring_model.position_weights_total_100, dm = P.day.can, el = {}, mul = Object.fromEntries(names.map((n) => [n, 1])), binds = [], E = Object.fromEntries(HANH.map((h) => [h, 0])), gods = {}; let total = 0;
+  names.forEach((n) => { el[n] = canHanh(P[n].can); });
+  // Hợp can liền kề: đủ điều kiện thì hóa, không đủ thì trói, giảm lực
+  for (let i = 0; i + 1 < names.length; i++) {
+    const [a, b] = [names[i], names[i + 1]], hoa = HOA_KHI[[P[a].can, P[b].can].sort((x, y) => x - y).join()]; if (!hoa) continue;
+    const mb = chiHanh(P.month.chi), support = mb === hoa || HANH[mod(HANH.indexOf(mb) + 1, 5)] === hoa, foe = HANH[mod(HANH.indexOf(hoa) - 2, 5)], blocked = [names[i - 1], names[i + 2]].some((n) => n && canHanh(P[n].can) === foe), withDm = a === 'day' || b === 'day', done = support && !blocked && !withDm;
+    if (done) el[a] = el[b] = hoa; else { const m = DEEP.transformation_vs_binding_rules.binding_effect_if_not_transformed.effective_power_multiplier; if (a !== 'day') mul[a] = m; if (b !== 'day') mul[b] = m; } binds.push({ a, b, hoa, support, withDm, done });
   }
-  for (const h of HANH) score[h] = (100 * score[h]) / total;
-  const me = canHanh(P.day.can), i = HANH.indexOf(me), mother = HANH[mod(i - 1, 5)];
+  const add = (h, w, can) => { E[h] += w; total += w; if (can != null) { const g = tenGod(dm, can).id; gods[g] = (gods[g] || 0) + w; } };
+  for (const n of names) { add(el[n], W[n + '_stem'] * mul[n], n === 'day' ? null : P[n].can); const hid = D01.earthly_branches[P[n].chi].hidden_stems.map((h) => ({ c: h.stem_index, w: h.weight * (n === 'month' && h.stem_index === cmd.can ? 1.2 : 1) })), t = hid.reduce((x, h) => x + h.w, 0); for (const h of hid) add(canHanh(h.c), (W[n + '_branch'] * h.w) / t, h.c); }
+  for (const h of HANH) E[h] *= 100 / total; for (const g in gods) gods[g] *= 100 / total; return { E, gods, binds };
+}
+function strength(P, names, cmd) {
+  const { E: score } = elementPower(P, names, cmd), me = canHanh(P.day.can), i = HANH.indexOf(me), mother = HANH[mod(i - 1, 5)];
   return { score, support: score[me] + score[mother], me, mother, output: HANH[mod(i + 1, 5)], wealth: HANH[mod(i + 2, 5)], officer: HANH[mod(i + 3, 5)] };
 }
 function threeViews(P, st, names) {
@@ -175,12 +189,12 @@ export function calcBazi(birth, opt = {}) {
       refs: ['tru.' + n, canRef(p.can), chiRef(p.chi), g ? godRef(g) : 'bt.nhat_chu', 'truongsinh.' + slug(lifeStage(dm, p.chi)), 'napam.' + slug(na.nayin_vi)],
     };
   });
-  const st = strength(P, names), views = threeViews(P, st, names), luck = luckCycles(P, birth, ym.solar);
+  const st = strength(P, names, commander({ P, solar: ym.solar }, birth.utc)), views = threeViews(P, st, names), luck = luckCycles(P, birth, ym.solar);
   const list = names.map((n, i) => ({ name: TRU[i], p: P[n] }));
 
   const sections = [
     { id: 'bt_tru', title: 'Bốn trụ', note: known ? '' : 'Chưa có giờ sinh nên chỉ lập được ba trụ.', items: pillars.map((x) => item(x.name, `${x.pillar} · ${x.god} · ${x.stage} · ${x.nayin}`, x.how, x.refs)) },
-    { id: 'bt_hanh', title: 'Phân bố năm hành', note: 'Tỷ lệ phần trăm theo trọng số vị trí, không phải điểm tốt xấu.', items: HANH.map((h) => item(h, st.score[h].toFixed(1) + '%', 'Cộng trọng số Thiên Can và Tàng Can của mỗi trụ', 'hanh.' + slug(h))) },
+    { id: 'bt_hanh', title: 'Phân bố năm hành', note: 'Tỷ lệ phần trăm theo trọng số vị trí, có tính can cầm lệnh của tháng và can hợp nhau. Không phải điểm tốt xấu.', items: HANH.map((h) => item(h, st.score[h].toFixed(1) + '%', 'Cộng trọng số Thiên Can và Tàng Can của mỗi trụ. Can cầm lệnh được thêm 20%, can hợp mà không hóa còn 60%', 'hanh.' + slug(h))) },
     { id: 'bt_goc', title: 'Ba góc nhìn Dụng Thần', note: 'Ba phương pháp cổ điển đặt cạnh nhau. Chúng có thể khác nhau, app không chọn thay bạn.', items: views.items },
     { id: 'bt_quanhe', title: 'Quan hệ giữa các trụ', note: '', items: relationsAmong(list) },
     { id: 'bt_thansat', title: 'Thần Sát', note: 'Nhãn phụ để tham khảo. Tám nhãn đầu luôn hiện, các nhãn bổ sung chỉ hiện khi có trong lá số.', items: shenSha(P, names) },

@@ -2,13 +2,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildReport, buildTiming } from '../src/core/report.js';
-import { interpret, luanText } from '../src/luan/index.js';
+import { interpret, luanText, measure } from '../src/luan/index.js';
 import { interpretDay } from '../src/luan/ngay.js';
-import { matchPair } from '../src/luan/duyen.js';
+import { strengthLevel } from '../src/luan/tuvan.js';
+import { matchPair, pairEast, pairWest } from '../src/luan/duyen.js';
 import { westEssay } from '../src/luan/tay.js';
 import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
+import { analyzeTuVi, rankPalaces, starNote } from '../src/luan/tuvi.js';
 import { commander } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -107,3 +109,22 @@ test('Thần Sát bổ sung tra đúng', () => {
   const L = f('1995-11-05', '08:35'); assert.ok(L.includes('thien_duc@trụ tháng') && L.includes('nguyet_duc@trụ tháng') && L.includes('hong_loan@trụ giờ')); // tháng Tuất: Thiên Đức và Nguyệt Đức đều là Bính; năm Hợi: Hồng Loan ở Thìn
 });
 test('người dưới 18 tuổi không nhận lời cách cục, tình cảm hay vận nghề nghiệp', () => { for (let i = 0; i < 60; i++) { const L = interpret(buildReport(person(2012, 2022), {}), NOW), s = strings(L).join(' '); assert.equal(L.tuvi.cach.length, 0); for (const v of Object.values(CACH)) assert.ok(!s.includes(v[1])); for (const v of Object.values(SAO_MENH)) assert.ok(!s.includes(v[2]) && !s.includes(v[3])); assert.ok(!/bạn đời|dễ rung động/.test(L.bazi.bt_thansat.flatMap((b) => b.paras).map((p) => p.text).join())); } });
+
+test('cung khỏe phải có chính tinh, cung có sao sáng nhất luôn được nhắc, Phụ Mẫu xét Nhật Nguyệt', () => {
+  let note = 0, dark = 0; for (let i = 0; i < 300; i++) {
+    const rep = buildReport(person(1950, 2005), {}), L = interpret(rep, NOW), c = rep.east.systems[1].data, t = analyzeTuVi(c), K = rankPalaces(t), n = starNote(t, 3); assert.equal(L.strong.length, 3); for (const p of K.hi) assert.ok(p.stars.some((s) => s.kind === 'chinh'));
+    assert.ok(K.hi.slice(0, 3).includes(K.star) || n); if (n) { note++; assert.ok(L.overview.some((x) => x.text === n.text)); }
+    const g = (x) => c.byB[c.pos[x]].stars.find((s) => s.name === x).bright, d = ['Hãm', 'Bất đắc'], pm = L.tuvi.palaces.find((p) => p.id === 'phu_mau').paras.map((p) => p.text).join(' '); if (d.includes(g('Thái Dương')) && d.includes(g('Thái Âm'))) { dark++; assert.match(pm, /cả hai sao đều mờ/); } assert.doesNotMatch(pm, /mất cha|mất mẹ|đoản/);
+  } assert.ok(note > 20 && dark > 10, `${note} ${dark}`);
+});
+
+test('không tự mâu thuẫn: bảng khớp lời, mức chung nằm giữa hai môn, gợi ý không chọi nhau', () => {
+  const chi = /Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi/g; for (let i = 0; i < 300; i++) {
+    const p = person(1945, 2005), rep = buildReport(p, {}), L = interpret(rep, NOW), { a, t, bz } = measure(rep), tag = JSON.stringify(p); for (const h in a.E) assert.ok(Math.abs(a.E[h] - bz.strength.score[h]) < 1e-9, tag);
+    const b = bz.strength.support, lv = strengthLevel(a); assert.equal(b < 38 ? -1 : b >= 48 ? 1 : 0, Math.sign(lv - 2), tag); // góc Phù ức và lời về sức cùng một mốc
+    for (const x of [...L.years, ...L.decades, ...L.domains]) { const q = [x.parts.bazi?.level, x.parts.tuvi?.level].filter((n) => n != null); assert.ok(x.lean.level >= Math.min(...q) && x.lean.level <= Math.max(...q), tag); assert.ok(!x.nen.some((n) => x.giu.includes('tránh ' + n)), tag); }
+    const [ok, no] = L.advice.nguoi.text.split('. Với tuổi '); assert.ok(!(ok.match(chi) || []).some((c) => no.split(',')[0].includes(c)), tag); assert.ok(!L.advice.giu.some((g) => g.text.startsWith(`Khi ${a.use.top} `)), tag); assert.equal(L.decades.filter((d) => d.now).length, 1, tag);
+    const K = rankPalaces(t), e = (q) => L.tuvi.palaces.find((x) => x.id === q.id).form, ax = (q, w) => L.tuvi.axes.some((x) => x.why[0].includes(`${q.name.replace(' (Giao Hữu)', '')} ${w}`)); for (const q of K.hi.slice(0, 2)) assert.ok(e(q) !== 'cần tự gỡ' && !ax(q, 'mỏng'), tag + q.name); for (const q of K.lo) assert.ok(L.palaces.find((x) => x.id === q.id).lean.level < 3 && !ax(q, 'khỏe'), tag + q.name); // "mỏng" là so trong chính lá số, nên lá số rất khỏe vẫn có thể ở dạng thuận
+  }
+});
+test('xem duyên đổi chỗ hai người thì số đo không đổi', () => { const f = (o) => Object.values(o).map((x) => x.toFixed(6)).join(); for (let i = 0; i < 60; i++) { const [a, b] = [person(1960, 2000), person(1960, 2000)].map((p) => buildReport(p, {})); assert.equal(f(pairEast(a, b).v), f(pairEast(b, a).v)); assert.equal(f(pairWest(a, b).v), f(pairWest(b, a).v)); } });

@@ -33,8 +33,8 @@ function lifeChart(ds) {
   return [root, out];
 }
 function summary(L) {
-  const s = [...L.palaces].sort((a, b) => b.v - a.v), names = (l) => l.map((p) => p.name).join(', '), cur = L.decades.find((d) => d.now), row = (k, v) => v && h('div', {}, h('dt', {}, k), h('dd', {}, v));
-  return h('dl', { class: 'facts' }, cur && row('Vận hiện tại', [`${cur.from} đến ${cur.to}`, meter(cur.lean)]), s.length ? row('Cung được nâng đỡ', names(s.slice(0, 3))) : '', s.length ? row('Cung cần chăm hơn', names(s.slice(-2))) : '', L.highlights.good.length ? row('Năm nghiêng thuận', L.highlights.good.join(', ')) : '', L.highlights.slow.length ? row('Năm nên giữ nhịp', L.highlights.slow.join(', ')) : '');
+  const cur = L.decades.find((d) => d.now), row = (k, v) => v && h('div', {}, h('dt', {}, k), h('dd', {}, v));
+  return h('dl', { class: 'facts' }, cur && row('Vận hiện tại', [`${cur.from} đến ${cur.to}`, meter(cur.lean)]), L.strong?.length ? row('Cung khỏe hơn cả', L.strong.join(', ')) : '', L.weak?.length ? row('Cung cần chăm hơn', L.weak.join(', ')) : '', L.highlights.good.length ? row('Năm nghiêng thuận', L.highlights.good.join(', ')) : '', L.highlights.slow.length ? row('Năm nên giữ nhịp', L.highlights.slow.join(', ')) : '');
 }
 /** Bài giải nghĩa một ngày, dùng cho Xem theo ngày ở cả hai trường phái. */
 export function drawDay(x, date) {

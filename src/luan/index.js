@@ -1,7 +1,7 @@
 // Bộ luận giải Phương Đông. Mỗi câu đều kèm căn cứ và mã chú giải. Không quyết định thay người xem.
 import { CAN, CHI, HANH, slug, canHanh, chiHanh, pillarName, loadJson, canRef, chiRef } from '../core/util.js';
 import { analyzeBazi, baziPortrait, baziLinks, baziDomain, baziAdvice, baziYear, pillarEffect, godLine, goodWord, luckAt, GROUP, GREF, hr } from './batu.js';
-import { analyzeTuVi, readPalace, tuviLinks, cachPara, isHeavy, daiHanReading, yearTuVi, whyPalace, nameOf, cungRef, mainsOf, HK } from './tuvi.js';
+import { analyzeTuVi, rankPalaces, starNote, readPalace, tuviLinks, cachPara, isHeavy, daiHanReading, yearTuVi, whyPalace, nameOf, cungRef, mainsOf, HK } from './tuvi.js';
 import { tuviEssay, baziEssay, domainEssay, crossEssay, vanCung, seasonPara, decadeWord, monthsOf, sentence, cls } from './tuvan.js';
 import { TV, once, BT, NOI, SAO, HOA_CUNG, CUNG_VAN, CUNG_NGAN, LEAN, leanOf, join, low, cap, say } from './content.js';
 
@@ -11,6 +11,8 @@ const leanBy = (m) => (k, v) => leanOf(m.adj(k, v), M(k).cuts), zBy = (m) => (k,
 const STAR_KIND = { 'Thất Sát': 'hanh_dong', 'Phá Quân': 'hanh_dong', 'Tham Lang': 'hanh_dong', 'Vũ Khúc': 'hanh_dong', 'Liêm Trinh': 'hanh_dong', 'Tử Vi': 'vung', 'Thiên Phủ': 'vung', 'Thiên Tướng': 'vung', 'Thiên Lương': 'vung', 'Thái Dương': 'vung', 'Thiên Cơ': 'nghi', 'Thái Âm': 'nghi', 'Cự Môn': 'nghi', 'Thiên Đồng': 'nghi' };
 /** Cung Tử Vi ứng với nhóm Thập Thần, để tìm chỗ hai môn cùng nói một chuyện. */
 export const TOUCH = (g, gender) => ({ ty: ['huynh_de', 'no_boc'], thuc: ['tu_tuc'], tai: ['tai_bach', ...(gender === 'male' ? ['phu_the'] : [])], quan: ['quan_loc', ...(gender === 'female' ? ['phu_the'] : [])], an: ['phu_mau', 'phuc_duc'] })[g];
+/** Mức chung của hai môn không vượt ra ngoài mức của từng môn. */
+const within = (n, ...l) => { const q = l.filter((x) => x != null); return Math.max(Math.min(...q), Math.min(Math.max(...q), n)); };
 const lv = (n) => ({ level: n, text: LEAN[n] }), vn = (d) => d.split('-').reverse().join('/');
 const agree = (b, t) => (b >= 3 && t >= 3 ? 'thuan' : b <= 1 && t <= 1 ? 'nang' : b >= 3 && b >= t + 2 ? 'bt_hon' : t >= 3 && t >= b + 2 ? 'tv_hon' : b === 2 && t === 2 ? 'giua' : null);
 const agreeText = (b, t) => { const k = agree(b, t); return k ? NOI.dong_thuan[k][0] : `Hai môn ${Math.abs(b - t) > 1 ? 'nhìn hơi khác nhau' : 'không lệch nhau nhiều'}: Bát Tự ở mức ${low(LEAN[b])}, Tử Vi ở mức ${low(LEAN[t])}`; };
@@ -45,7 +47,7 @@ export function interpret(rep, today = { y: new Date().getFullYear() }, opt = {}
   const isKid = (l) => ageAt(+l.to.slice(0, 4)) < 18, luckText = ({ e, l }) => say(`Bát Tự ở vận ${l.pillar}, từ ${vn(l.from)}. Can vận là ${e.stem.name_vi}: ${isKid(l) ? `ở tuổi này thường đọc thành ${NOI.nhom_tre[a.groupOf(canHanh(l.p.can))][0]}` : godLine(e.stem, e.stemGood).text}. Chi vận mang ${e.main.name_vi}, ${goodWord(e.branchGood)}, thường thấy rõ hơn ở nửa sau của vận.`, [`Can ${CAN[l.p.can]} (${canHanh(l.p.can)}) ${goodWord(e.stemGood)}`, `Chi ${CHI[l.p.chi]} (${chiHanh(l.p.chi)}) ${goodWord(e.branchGood)}`], ['bt.dai_van', 'than.' + e.stem.id, 'than.' + e.main.id, canRef(l.p.can), chiRef(l.p.chi)]), evs = (e, k = 2) => e.events.filter((x) => Math.abs(x.d) >= 0.03).slice(0, k).map((x) => say(x.text + '.', [], x.refs));
   if (t && gender) for (const p of [...t.c.palaces].filter((x) => x.daiHan).sort((x, y) => x.daiHan[0] - y.daiHan[0]).slice(0, 9)) {
     const [f, to] = p.daiHan, y0 = born + f - 1, y1 = born + to - 1, r = daiHanReading(t, p), n = lean('tvDecade', r.v), mains = mainsOf(t, p.b), mid = luckAt(bz, y0 + 5) || luckAt(bz, y1), lk = mid && luckRow(mid), y18 = to < 18, V = CUNG_VAN[p.id], good = n >= 2;
-    const comb = lk ? lean('decade', (z('tvDecade', r.v) + z('bzLuck', lk.e.v)) / 2) : n, hits = r.ev.filter((x) => x.n >= 0.35), paras = [
+    const comb = lk ? within(lean('decade', (z('tvDecade', r.v) + z('bzLuck', lk.e.v)) / 2), n, lk.n) : n, hits = r.ev.filter((x) => x.n >= 0.35), paras = [
       say(`Tử Vi vào cung ${nameOf(p)}: ${V[0]}. ${y18 ? V[3] : V[1]}. ${mains.from ? 'Cung này mượn' : 'Ở đây có'} ${join(mains.list.map((s) => s.name))}, gợi quãng ${join(mains.list.map((s) => SAO[s.name][good ? 'van_thuan' : 'van_kho']))}.`, whyPalace(t, p.b), ['tv.dai_han', cungRef(p), ...mains.list.map((s) => s.ref)]),
       ...hits.map((x) => say(`${x.k === 'ky' ? `Hóa Kỵ của vận rơi vào ${nameOf(x.p)}, nên phần ${CUNG_NGAN[x.p.id]} dễ bận lòng hơn` : `${cap({ loc: 'Hóa Lộc', quyen: 'Hóa Quyền', khoa: 'Hóa Khoa' }[x.k])} của vận rơi vào ${nameOf(x.p)}, ${{ loc: 'thường mở thêm dịp thuận ở phần', quyen: 'thường cho thêm quyền chủ động ở phần', khoa: 'thường cho thêm tiếng tốt, người giúp ở phần' }[x.k]} ${CUNG_NGAN[x.p.id]}`}.`, [`Can cung ${p.can} làm ${x.star} hóa ${{ loc: 'Lộc', quyen: 'Quyền', khoa: 'Khoa', ky: 'Kỵ' }[x.k]}`], ['hoa.' + x.k, cungRef(x.p), 'tv.dai_han'])),
       ...(lk ? [luckText(lk), ...evs(lk.e), say(agreeText(lk.n, n) + '.', [`Bát Tự: ${LEAN[lk.n]}. Tử Vi: ${LEAN[n]}`], ['bt.dai_van', 'tv.dai_han'])] : [])];
@@ -56,7 +58,7 @@ export function interpret(rep, today = { y: new Date().getFullYear() }, opt = {}
   // Từng năm
   const from = Math.max(opt.from ?? now - 2, birth.clock.y + 1), to = Math.min(from + (opt.count ?? 12) - 1, 2100), years = []; for (let y = from; y <= to; y++) years.push(yearLuan(y));
   function yearLuan(y) {
-    const { b, t: v } = m.yearOf(y), nb = lean('bzYear', b.v), nt = v ? lean('tvYear', v.v) : null, score = v ? (z('bzYear', b.v) + z('tvYear', v.v)) / 2 : z('bzYear', b.v), n = v ? lean('year', score) : nb, kid = ageAt(y) < 18, g = godLine(b.e.stem, b.e.stemGood), grp = a.groupOf(canHanh(b.p.can)), paras = [], touch = new Map(), mark = (id, w) => touch.set(id, [...(touch.get(id) || []), w]);
+    const { b, t: v } = m.yearOf(y), nb = lean('bzYear', b.v), nt = v ? lean('tvYear', v.v) : null, score = v ? (z('bzYear', b.v) + z('tvYear', v.v)) / 2 : z('bzYear', b.v), n = v ? within(lean('year', score), nb, nt) : nb, kid = ageAt(y) < 18, g = godLine(b.e.stem, b.e.stemGood), grp = a.groupOf(canHanh(b.p.can)), paras = [], touch = new Map(), mark = (id, w) => touch.set(id, [...(touch.get(id) || []), w]);
     paras.push(say(`Năm ${pillarName(b.p)}. Với Nhật Chủ ${CAN[a.dm]}, can năm là ${b.e.stem.name_vi}: ${kid ? `ở tuổi này thường đọc thành ${NOI.nhom_tre[grp][0]}` : g.text}. Chi năm mang ${b.e.main.name_vi}, ${goodWord(b.e.branchGood)}${b.luck ? `. Năm này nằm trong vận ${b.luck.pillar}` : ''}.`, [`${canHanh(b.p.can)} ${goodWord(b.e.stemGood)}`, `${CHI[b.p.chi]}: ${goodWord(b.e.branchGood)}`], ['bt.luu_nien', 'than.' + b.e.stem.id, 'than.' + b.e.main.id])); for (const id of TOUCH(grp, gender)) mark(id, `can năm là ${b.e.stem.name_vi}`);
     paras.push(...evs(b.e, 3));
     if (v) {
@@ -81,9 +83,9 @@ export function interpret(rep, today = { y: new Date().getFullYear() }, opt = {}
     paras.push(say(`Gợi ý để cân nhắc: ${low([lo, lo, mid, hi, hi][n])}.`)); return { id, title, lean: lv(n), parts: { bazi: nb == null ? null : lv(nb), tuvi: nt == null ? null : lv(nt) }, paras, nen: t ? palace[ids[0]].nen : [], giu: t ? palace[ids[0]].giu : [] };
   }).filter(Boolean);
 
-  const cur = decades.find((d) => d.now), sorted = palace ? Object.values(palace).sort((x, y) => y.v - x.v) : [], adv = baziAdvice(a), bestD = decades.filter((d) => !d.past && !d.now && d.lean.level >= 3 && ageAt(d.from) < 80)[0];
+  const cur = decades.find((d) => d.now), RK = t && rankPalaces(t), strong = RK ? RK.hi.map((p) => palace[p.id]) : [], weak = RK ? [...RK.lo].reverse().map((p) => palace[p.id]) : [], sNote = t && starNote(t, 3), adv = baziAdvice(a), bestD = decades.filter((d) => !d.past && !d.now && d.lean.level >= 3 && ageAt(d.from) < 80)[0];
   const overview = [say(`${BT.nhat_chu[slug(CAN[a.dm])][0]}.${t ? ` Cung Mệnh có ${join(mainsOf(t, t.P.menh.b).list.map((s) => s.name))}, gợi người ${SAO[mainsOf(t, t.P.menh.b).list[0].name].loi}.` : ''}`, [], ['bt.nhat_chu', t && 'cung.menh']),
-    ...(sorted.length ? [say(`Trong mười hai cung, ${join(sorted.slice(0, 3).map((p) => p.name))} đang được nâng đỡ nhiều nhất. ${join(sorted.slice(-2).map((p) => p.name))} là nơi cần chăm hơn.`, ['So lực các cung theo tam phương tứ chính'], [...sorted.slice(0, 3), ...sorted.slice(-2)].map((p) => 'cung.' + p.id))] : []),
+    ...(strong.length ? [say(`Trong mười hai cung của bạn, ${join(strong.map((p) => p.name))} đang khỏe hơn cả. ${join(weak.map((p) => p.name))} là nơi cần chăm hơn.${strong.some((p) => p.id === 'tat_ach') ? ' Tật Ách khỏe nghĩa là nền sức và khả năng gỡ rối tốt, không phải nhiều bệnh.' : ''}`, ['So sức của chính cung và sức từ tam phương tứ chính, mỗi bên một nửa', 'Cung không có chính tinh không được xếp vào nhóm khỏe'], [...strong, ...weak].map((p) => 'cung.' + p.id)), ...(sNote ? [sNote] : [])] : []),
     ...(cur ? [say(`Hiện bạn ở quãng ${cur.from} đến ${cur.to}, chủ đề là ${cur.theme}. So với các quãng khác của bạn và mặt bằng chung, đây là ${NOI.sac_thai[cur.lean.level][0]}.${bestD ? ` Về sau, quãng ${bestD.from} đến ${bestD.to} có nhiều nét thuận.` : ''}`, cur.paras[0].why, ['tv.dai_han', 'bt.dai_van'].slice(t ? 0 : 1))] : []),
     ...(good.length || slow.length ? [say(`${good.length ? `Trong khoảng ${ahead[0].year} đến ${ahead.at(-1).year}, các năm nghiêng thuận hơn là ${join(good.map((y) => String(y.year)))}` : `Trong khoảng ${ahead[0].year} đến ${ahead.at(-1).year}, chưa có năm nào nghiêng hẳn về phía thuận`}${slow.length ? `. Các năm nên giữ nhịp là ${join(slow.map((y) => String(y.year)))}` : ''}.`, [...good, ...slow].map((y) => `${y.year}: ${y.lean.text}`), ['bt.luu_nien', t && 'tv.luu_nien'])] : [])];
   // Lời tư vấn: thư mở đầu, bài cho từng cung, từng mục Bát Tự, và phần thêm cho lĩnh vực, vận, năm
@@ -105,7 +107,7 @@ export function interpret(rep, today = { y: new Date().getFullYear() }, opt = {}
   ];
   void cls;
   const missing = [!t && 'Chưa có giờ sinh nên phần luận chỉ dựa vào Bát Tự ba trụ, chưa có Tử Vi.', !gender && 'Chưa có giới tính nên chưa luận được đại vận.'].filter(Boolean);
-  return { overview, portrait, links: { tuvi: t ? tuviLinks(t, kid) : [], bazi: baziLinks(a) }, domains, palaces: palace ? t.c.palaces.map((p) => palace[p.id]) : [], decades, years, highlights: { good: good.map((y) => y.year), slow: slow.map((y) => y.year) }, advice: adv, missing, letter, tuvi: te && { cach: kid ? [] : t.c.patterns.map((x, i) => cachPara(t, x, !i)), all: te.all, axes: te.axes, palaces: te.palaces }, bazi: be.sections };
+  return { overview, strong: strong.map((p) => p.name), weak: weak.map((p) => p.name), portrait, links: { tuvi: t ? tuviLinks(t, kid) : [], bazi: baziLinks(a) }, domains, palaces: palace ? t.c.palaces.map((p) => palace[p.id]) : [], decades, years, highlights: { good: good.map((y) => y.year), slow: slow.map((y) => y.year) }, advice: adv, missing, letter, tuvi: te && { cach: kid ? [] : t.c.patterns.map((x, i) => cachPara(t, x, !i)), all: te.all, axes: te.axes, palaces: te.palaces }, bazi: be.sections };
 }
 /** Bản rút gọn dạng chữ cho chatbot. */
 export function luanText(L, w) {

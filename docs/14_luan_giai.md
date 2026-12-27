@@ -24,10 +24,15 @@ flowchart TD
 4. **Vận và năm.** Can 40%, chi 60%, cộng tác động của xung, hợp, hình, phục ngâm, tam hợp với từng trụ. Chi đang có hợp thì xung nhẹ còn một nửa.
 5. **Tổ hợp Thập Thần.** Chín tổ hợp, ví dụ Sát Ấn tương sinh, Thương Quan gặp Quan.
 
+6. **Một nguồn số duy nhất.** Bảng Phân bố năm hành, góc Phù ức và lời luận cùng dùng `elementPower` trong `src/core/bazi.js`. Mốc vượng, nhược là 38 và 48.
+
 ## 3. Tử Vi
 
 1. **Sức của một cung:** 50% bản cung, 25% cung đối, 10% mỗi cung tam hợp, 5% hai cung giáp. Cung không có chính tinh thì mượn 70% cung đối.
+   Cung mượn chính tinh thì không tính chính tinh của cung đối thêm lần nữa.
 2. **Tuần, Triệt:** phần thuận còn 60%, phần khó còn 50%.
+   **Cung Phụ Mẫu** xét thêm Thái Dương (cha) và Thái Âm (mẹ), theo Tử Vi Đẩu Số Toàn Thư. Phần đoán tuổi thọ cha mẹ trong sách không được dùng.
+   **Cung khỏe hơn cả** xếp theo một nửa sức của chính cung, một nửa sức từ tam phương tứ chính, và chỉ chọn cung có chính tinh. Cung có chính tinh sáng nhất mà không nằm trong nhóm này thì app nêu riêng, kèm lý do.
 3. **Mười hai cung:** sao ở cung đó, độ sáng, bộ sao, Tứ Hóa, sao đi cùng, cung đối, can cung hóa sang đâu.
 4. **Mạch nối:** Mệnh và Thân, thế Mệnh Tài Quan, dòng từ Lộc tới Kỵ, điều hay để tâm, nơi sát tinh tụ.
 5. **Năm:** lưu niên đại hạn, tiểu hạn, cung có chi của năm, Tứ Hóa của năm, Lộc hoặc Kỵ trùng với lúc sinh.
@@ -38,6 +43,7 @@ Năm mức: **Khá thuận, Thuận nhẹ, Pha trộn, Nên giữ nhịp, Nên t
 
 - Ngưỡng lấy từ 4.000 lá số ngẫu nhiên, lưu ở `data/14_nguong_luan.json`.
 - Mức của vận và năm so một phần với mặt bằng chung, một phần với chính người đó. Nhờ vậy không ai bị xếp mọi năm vào nhóm khó.
+- Mức chung của Bát Tự và Tử Vi không vượt ra ngoài mức của từng môn.
 - Mức nghiêng chỉ nói sức nặng của các dấu hiệu theo sách. Nó không phải xác suất.
 
 **Phần do app tự đặt:** trọng số từng trụ, cách cộng điểm cho phụ tinh, lực của xung hợp, tỷ lệ bỏ phiếu ba góc nhìn. Sách xưa không cho con số. Người trong nghề nên xem lại các số này trong `src/luan/batu.js` và `src/luan/tuvi.js`.

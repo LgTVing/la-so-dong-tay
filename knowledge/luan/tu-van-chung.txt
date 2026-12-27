@@ -59,3 +59,10 @@ huynh_de_no_boc.mm|Người thân và người ngoài đều có người đỡ 
 huynh_de_no_boc.my|Người trong nhà, bạn thân thì tin được, còn quan hệ công việc hay phiền. Nên làm ăn với ít người, chọn kỹ
 huynh_de_no_boc.ym|Bạn bè, đồng nghiệp giúp bạn nhiều hơn anh chị em. Đừng áy náy vì điều đó, gia đình cũng có thể là những người mình chọn
 huynh_de_no_boc.yy|Bạn hay thấy mình tự xoay một mình. Bắt đầu lại từ một mối quan hệ nhỏ, có việc làm chung, sẽ dễ hơn tìm một người bạn hoàn hảo
+# nhat_nguyet
+# Cung Phụ Mẫu: Toàn Thư lấy Thái Dương chỉ cha, Thái Âm chỉ mẹ. Lời viết lại cho nhẹ, bỏ phần đoán tuổi thọ cha mẹ
+toi|Sách xưa nhìn Thái Dương để nói về cha và Thái Âm để nói về mẹ. Trong lá số này cả hai sao đều mờ, nên nhiều nơi gọi là khắc với cha mẹ. Tôi đọc nhẹ hơn: hai bên thương nhau mà khó nói hết, dễ xa cách, hoặc bạn tự lập sớm
+sang|Sách xưa nhìn Thái Dương để nói về cha và Thái Âm để nói về mẹ. Cả hai sao ở đây đều sáng, nên tình thân với cha mẹ là một chỗ dựa thật
+duong_toi|Sách xưa nhìn Thái Dương để nói về cha. Sao này ở đây mờ, nên với cha hoặc người đàn ông lớn trong nhà dễ có khoảng cách. Chủ động hỏi chuyện nhỏ thường gần lại hơn nói chuyện lớn
+am_toi|Sách xưa nhìn Thái Âm để nói về mẹ. Sao này ở đây mờ, nên với mẹ hoặc người phụ nữ lớn trong nhà dễ có điều chưa nói. Chủ động hỏi chuyện nhỏ thường gần lại hơn nói chuyện lớn
+ky|Sao ấy lại hóa Kỵ, nên lo cho nhau nhiều mà dễ thành càm ràm hoặc hiểu lầm

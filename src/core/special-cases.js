@@ -32,9 +32,9 @@ export function detectCases({ birth, bazi, tuvi, buildBirth }) {
   }
   // 2. Giờ mặt trời và giờ đồng hồ cho hai canh khác nhau
   if (known && birth.solarClock) {
-    const b2 = calcBazi(birth, { useSolar: false });
-    if (!samePillar(b2.P.hour, bazi.P.hour) || !samePillar(b2.P.day, bazi.P.day)) out.push(mk('gio_mat_troi', `Giờ mặt trời thật là ${HM(birth.solarClock)}, đồng hồ là ${H}`, ['bazi'], `Nơi sinh lệch kinh tuyến múi giờ và phương trình thời gian cộng lại ${birth.solarShift.toFixed(0)} phút`, [
-      { label: `Giờ mặt trời ${HM(birth.solarClock)}`, result: bzText(bazi), used: true }, { label: `Giờ đồng hồ ${H}`, result: bzText(b2) }]));
+    const b2 = calcBazi(birth, { useSolar: false }), hs = Math.floor(((birth.solarClock.h + 1) % 24) / 2), t3 = hs !== birth.hourBranch && calcTuVi({ ...tvInput(birth), h: hs });
+    if (!samePillar(b2.P.hour, bazi.P.hour) || !samePillar(b2.P.day, bazi.P.day)) out.push(mk('gio_mat_troi', `Giờ mặt trời thật là ${HM(birth.solarClock)}, đồng hồ là ${H}`, t3 ? ['bazi', 'tuvi'] : ['bazi'], `Nơi sinh lệch kinh tuyến múi giờ và phương trình thời gian cộng lại ${birth.solarShift.toFixed(0)} phút${t3 ? '. Bát Tự trong app theo giờ mặt trời, còn Tử Vi theo giờ đồng hồ như phần lớn app, nên hai môn đang dùng hai canh giờ khác nhau' : ''}`, [
+      { label: `Giờ mặt trời ${HM(birth.solarClock)}`, result: bzText(bazi), used: true }, { label: `Giờ đồng hồ ${H}`, result: bzText(b2) }, ...(t3 ? [{ label: `Tử Vi theo giờ đồng hồ ${H}`, result: tvText(tuvi), used: true }, { label: `Tử Vi theo giờ mặt trời ${HM(birth.solarClock)}`, result: tvText(t3) }] : [])]));
   }
   // 3. Sinh 23:00-23:59
   if (known) {

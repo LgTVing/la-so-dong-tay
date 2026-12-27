@@ -52,27 +52,27 @@ Quãng 2018 đến 2027 có chủ đề là con cái, sáng tạo, người tr�
 
 Nhìn cả mười hai cung, lá số này nhiều chỗ vừa được vừa hao. Người có lá số như vậy ít sống nhạt: thăng trầm rõ, bài học nhiều, và thường khá lên sau mỗi lần xáo trộn. Điều đáng tập là nhịp nghỉ giữa hai đợt sóng.
 
-**Cung Nô Bộc, dạng lặng**
+**Cung Phúc Đức, dạng vừa được vừa hao**
 
-Phần này xin bạn đọc chậm: nó yếu hơn các cung khác, nhưng cũng là chỗ thay đổi được nhiều nhất nếu để tâm. Bạn quen nhiều mà thân ít. Mối quan hệ công việc dừng ở công việc.
+Ở đây bạn dễ thấy mình kém người khác, trong khi thật ra chỉ là xuất phát sau. Đời sống bên trong phong phú mà cũng nhiều sóng. Lúc hứng khởi thì rất cao, lúc chùng thì muốn bỏ hết.
 
-Bạn bè nhiều tầng lớp, nên phân biệt thân và quen. Bạn bè thay đổi theo từng giai đoạn. Muốn phá để dựng lại. Bản lĩnh, nhiều thay đổi, nên có người khuyên can. Liêm Trinh mờ nên dễ mâu thuẫn trong lòng, vướng chuyện giấy tờ hoặc lời qua tiếng lại. Phá Quân mờ nên hao sức hao của vì đổi nhiều.
+Cung này không có chính tinh nên mượn Thiên Đồng và Thái Âm từ cung Tài Bạch, tính chất vì vậy dễ theo môi trường hơn. Đây là chỗ Thiên Đồng rất hợp, bạn biết tìm niềm vui trong chuyện nhỏ. Bạn cần khoảng yên, hợp nghệ thuật, thiên nhiên. Hiền gặp dịu. Tình cảm phong phú, hợp nghệ thuật, chăm sóc, cần thêm chút quyết. Thiên Đồng sáng nên gặp khó thường có người đỡ, tâm tính dễ chịu. Thái Âm sáng nên cảm nhận tốt, tích lũy âm thầm mà bền.
 
-Nô Bộc mượn sức từ bên ngoài. Chọn đúng nơi và đúng người thì nhẹ đi hẳn, chọn sai thì cố mấy cũng ì. Hai sao cùng tính ngồi chung nên kéo mạnh về một phía, dễ tạo đà nhanh mà ít có lực hãm tự nhiên để nhắc mình dừng lại. Bạn bè của bạn hay là người bận rộn, thích làm, ít nói chuyện tình cảm.
+Cả bản thân cung lẫn các cung chiếu về đều chưa đỡ được nhiều. Tôi đọc đây là phần cần xây từ từ, và không nên đặt cược lớn vào nó sớm. Cung trống chính tinh thường bị hiểu là thiếu. Tôi đọc là chỗ còn để ngỏ, ai vào ở thì nó mang màu người đó. Hai chính tinh cùng chất nên nét này đậm gấp đôi, được thì rõ mà quá đà cũng rõ. Gặp Tuần hoặc Triệt, chuyện ở đây hay đổi hình dạng giữa đường: muốn thế này, thành thế kia, mà cái thành ra lại dùng được. Bạn lấy lại sức khi được ở một mình với sách, nhạc hoặc một câu chuyện sâu.
 
-Đi cùng có Văn Khúc (cảm hứng thất thường), nên cần để ý mặt này.
+Đi cùng có Đào Hoa (thêm duyên với người). Bên cạnh đó có Địa Không (dễ hụt, kế hoạch bay bổng), nên cần để ý mặt này.
 
-Chọn hai ba người đáng tin rồi chủ động giữ liên lạc. Với dạng này, chất hơn lượng. Chỗ đỡ được cho phần này là cung Phụ Mẫu, vì nó cho bạn người chỉ đường và nền học vấn.
+Đừng quyết việc lớn ở hai đầu của cảm xúc. Viết ra, để qua vài hôm rồi đọc lại, bạn sẽ thấy điều nào là thật. Chỗ đỡ được cho phần này là cung Tài Bạch, vì nó cho bạn khoảng thở để chọn việc mình muốn.
 
-*Trong năm người gặp nhiều nhất, ai làm bạn thấy mình khá hơn?*
+*Lần gần nhất bạn thấy mình thật sự yên là khi nào, và lúc đó bạn đang làm gì?*
 
 **Cung Tử Tức, dạng thuận**
 
-So với các cung khác của chính bạn, phần này đứng ở nhóm trên. Chuyện con cái, hoặc những thứ bạn gây dựng, thường cho lại niềm vui xứng với công bỏ ra.
+Nếu ví lá số là một ngôi nhà, đây là một trong những cây cột. Chuyện con cái, hoặc những thứ bạn gây dựng, thường cho lại niềm vui xứng với công bỏ ra.
 
 Dạy con thiên về kỷ luật, nên thêm lời khen. Con cái năng khiếu, thích tự do. Chịu khó đi cùng tham vọng. Thường khá lên về sau hơn là sớm. Vũ Khúc sáng nên giỏi xoay xở và giữ được thành quả. Tham Lang sáng nên mở được nhiều cửa, biến sở thích thành nghề.
 
-Với con trẻ hay người dưới, bạn dạy bằng cách cho làm thử.
+Ở Tử Tức, cái bạn có và cái hoàn cảnh đưa tới gặp nhau. Dấu hiệu dễ nhận là việc thuộc phần này thường xong mà ít cần cố. Với con trẻ hay người dưới, bạn dạy bằng cách cho làm thử.
 
 Dành thời gian đều hơn là dành thật nhiều một lúc. Thứ lớn lên được nhờ sự có mặt của bạn, không chỉ nhờ công sức. Phần này đang đủ sức để đỡ cho cung Nô Bộc, nơi bạn cần ranh giới rõ về việc và tiền.
 
@@ -134,7 +134,7 @@ Nhìn cả tam phương thì đây là một trong những chỗ khỏe của l�
 
 Bạn đời hay là người tinh tế, cần được lắng nghe. Thái Âm sáng nên cảm nhận tốt, tích lũy âm thầm mà bền.
 
-Cung Phu Thê có lực từ bên trong mà bên ngoài chưa kịp tiếp sức. Kết quả ở phần này thường đến muộn hơn công bỏ ra, nên giữ sức bền sẽ có lợi hơn là bung hết một lần. Thái Âm sáng, sao đi cùng lại thuận, nên phần này ít cần giải thích: người khác nhìn việc bạn làm là hiểu. Bạn bị hút bởi người tinh tế, nói chuyện hợp, hiểu điều bạn chưa nói.
+Bên trong đã vững, bên ngoài lại thuận theo. Tôi coi đây là chỗ có thể dựa vào khi các phần khác chưa ổn. Thái Âm sáng, sao đi cùng lại thuận, nên phần này ít cần giải thích: người khác nhìn việc bạn làm là hiểu. Bạn bị hút bởi người tinh tế, nói chuyện hợp, hiểu điều bạn chưa nói.
 
 Đi cùng có Thiên Khôi (có người trên nâng đỡ).
 
@@ -172,7 +172,7 @@ Lá số cần Tỷ Kiếp, nói theo đời thường là cần đồng đội 
 
 **Bạn đang ở khúc nào**
 
-Quãng 2021 đến 2030 có chủ đề là kiếm tiền và quản tiền. Tuổi này vận nặng thường đòi buông bớt: một chức danh, một thói quen, một cách nghĩ. Buông có chọn lựa thì nhẹ hơn bị lấy đi. Vận đi lên so với mười năm trước. Những thứ từng làm mãi không xong có thể tìm lại để làm. Tiền vào ra thất thường. Giữ nợ thấp, giữ quỹ dự phòng, và nói không với lời rủ đòi quyết nhanh. Quãng kế tiếp, 2031 đến 2040, chuyển sang giữ sức và nếp sống, ở mức pha trộn. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
+Quãng 2021 đến 2030 có chủ đề là kiếm tiền và quản tiền. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Vận đi lên so với mười năm trước. Những thứ từng làm mãi không xong có thể tìm lại để làm. Mười năm học làm chủ đồng tiền. Hệ thống đơn giản, đều đặn sẽ thắng những cú đánh lớn. Quãng kế tiếp, 2031 đến 2040, chuyển sang giữ sức và nếp sống, ở mức pha trộn. Hai quãng không chênh nhau nhiều, nên có thể tính kế hoạch dài hơn mười năm.
 
 **Nhìn mười hai cung**
 
@@ -256,19 +256,19 @@ Lúc thuận, bạn đổi mới, dám bỏ cái cũ, truyền cho người khá
 
 *Nếu không cần làm vừa lòng ai trong một năm, bạn sẽ thay đổi điều gì trước?*
 
-**Cung Điền Trạch, dạng thuận**
+**Cung Tật Ách, dạng thuận**
 
-Đây là phần tôi sẽ dựa vào đầu tiên nếu tư vấn cho bạn. Chuyện nhà cửa có khuynh hướng yên: có chỗ về, biết gom góp, đồ đạc và tài sản dễ giữ lại được.
+Phần này đỡ được cho các phần khác, nên tôi đọc nó trước. Bạn có nền sức khá và biết dừng đúng lúc. Gặp áp lực thì mệt nhưng hồi nhanh.
 
-Đây là chỗ Thái Âm rất hợp, có duyên với nhà đất và sự ấm cúng. Thái Âm sáng nên cảm nhận tốt, tích lũy âm thầm mà bền.
+Chỗ cần giữ là sức, vì hay làm quá giờ. Thiên Lương được coi là đỡ cho cung này, gặp mệt thì hồi tốt. Rộng lòng đi cùng che chở. Hợp giáo dục, y tế, việc công, coi trọng danh hơn lợi. Thái Dương sáng nên sự rộng rãi của bạn được đáp lại, tiếng tốt đi trước. Thiên Lương sáng nên gặp khó thường gỡ được, được người lớn tuổi quý.
 
-Sức của cung này có cả ở trong lẫn ở ngoài: bản thân Điền Trạch đứng được, các cung chiếu về cũng đỡ. Khi trong ngoài cùng hướng, kết quả thường đến đều chứ không nhờ một lần may. Thái Âm sáng, sao đi cùng lại thuận, nên phần này ít cần giải thích: người khác nhìn việc bạn làm là hiểu. Bạn coi nhà là nơi trú, cần yên và đúng gu hơn là cần rộng.
+Ở Tật Ách, cái bạn có và cái hoàn cảnh đưa tới gặp nhau. Dấu hiệu dễ nhận là việc thuộc phần này thường xong mà ít cần cố. Thái Dương vừa sáng vừa có người đỡ. Phần này thường bộc lộ sớm và người quanh bạn cũng thấy. Hai sao cùng tính ngồi chung nên kéo mạnh về một phía, dễ tạo đà nhanh mà ít có lực hãm tự nhiên để nhắc mình dừng lại. Gặp Tuần hoặc Triệt, chuyện ở đây hay đổi hình dạng giữa đường: muốn thế này, thành thế kia, mà cái thành ra lại dùng được. Mệt của bạn thường đến từ trách nhiệm giữ trong lòng.
 
-Hóa Khoa ở Điền Trạch gợi nhà có nếp, giấy tờ rõ. Ở đây do Thái Âm hóa ra, nên màu sắc của sao này (tinh tế, kín đáo và chăm chút cho nhà cửa, người thân) càng rõ. Đi cùng có Hữu Bật (có người đỡ phía sau).
+Hóa Lộc ở Tật Ách gợi sức hồi khá, để ý chuyện ăn uống sung túc. Ở đây do Thái Dương hóa ra, nên màu sắc của sao này (thẳng, hay cho đi và coi trọng tiếng tăm) càng rõ. Đi cùng có Tả Phụ (có người giúp ra mặt).
 
-Tài sản tích được nên để nó đỡ cho việc bạn muốn làm, đừng để việc giữ của chiếm hết đầu óc. Phần này đang đủ sức để đỡ cho cung Huynh Đệ, nơi bạn cần sự sòng phẳng nhẹ nhàng.
+Người khỏe dễ chủ quan. Khám định kỳ và ngủ đủ vẫn nên là thói quen, để sức này dùng được lâu. Phần này đang đủ sức để đỡ cho cung Huynh Đệ, nơi bạn cần sự sòng phẳng nhẹ nhàng.
 
-*Ngôi nhà bạn muốn có trông thế nào, và ai đang ở trong đó?*
+*Dấu hiệu nào báo trước rằng bạn sắp quá sức, và bạn thường bỏ qua nó ở bước nào?*
 
 ## Dòng sức bị nghẽn
 
@@ -304,7 +304,7 @@ Quãng 2018 đến 2027 có chủ đề là tình cảm, hôn nhân, đối tác
 
 **Nhìn mười hai cung**
 
-Nhìn cả mười hai cung, lá số này nhiều chỗ thuận. Thuận ở đây nghĩa là ít bị cản, không có nghĩa là tự có kết quả. Người ở dạng này cần một mục tiêu đủ khó để sức sẵn có không trôi đi.
+Nhìn cả mười hai cung, lá số này pha nhiều dạng, chỗ sáng chỗ tối xen nhau. Cách dùng tốt là đem chỗ mạnh đỡ cho chỗ yếu, thay vì cố san cho đều.
 
 **Cung Mệnh, dạng cần tự gỡ**
 
@@ -322,19 +322,19 @@ Lúc thuận, bạn công bằng, chỉn chu, đứng giữa mà không ai mất
 
 *Nếu không cần làm vừa lòng ai trong một năm, bạn sẽ thay đổi điều gì trước?*
 
-**Cung Tật Ách, dạng thuận**
+**Cung Nô Bộc, dạng thuận**
 
-Nhìn cả tam phương thì đây là một trong những chỗ khỏe của lá số. Bạn có nền sức khá và biết dừng đúng lúc. Gặp áp lực thì mệt nhưng hồi nhanh.
+Đây là phần tôi sẽ dựa vào đầu tiên nếu tư vấn cho bạn. Bạn có người đi cùng: bạn bè, đồng nghiệp, người dưới quyền thường chịu giúp khi bạn mở lời.
 
-Cung này không có chính tinh nên mượn Thiên Đồng và Thiên Lương từ cung Phụ Mẫu, tính chất vì vậy dễ theo môi trường hơn. Sức khỏe nhìn chung hợp nếp sống điều độ, tránh thả lỏng quá. Thiên Lương được coi là đỡ cho cung này, gặp mệt thì hồi tốt. Hưởng đi cùng che chở. Sống có nghĩa, hợp dịch vụ, tư vấn, dễ thiếu lửa. Thiên Đồng sáng nên gặp khó thường có người đỡ, tâm tính dễ chịu. Thiên Lương sáng nên gặp khó thường gỡ được, được người lớn tuổi quý.
+Bạn bè nhiều kiểu, đến rồi đi, giữ được ít mà chất. Thiên Cơ sáng nên đầu óc linh hoạt, tính toán có lớp lang.
 
-Cung Tật Ách vừa có gốc vừa có người đẩy. Vì hai nguồn cùng chiều nên phần này ít lên xuống theo hoàn cảnh. Cung không có chính tinh nên giống căn phòng nhận ánh sáng từ cửa sổ đối diện. Cung Phụ Mẫu tốt lên thì chỗ này cũng sáng theo. Ở đây có hai chính tinh khác chất, một bên Thiên Đồng thiên về suy nghĩ, một bên Thiên Lương cần sự vững vàng. Vì vậy ở phần này bạn dễ thấy hai nhịp đi song song. Cách dùng ổn là chia vai cho từng chất: lúc cần xoay chuyển thì dùng nét chủ động, lúc cần ổn định thì dùng nét điềm tĩnh. Tuần hoặc Triệt đóng ở đây làm mọi thứ chậm lại một nhịp. Tôi thường đọc là lần đầu hay trượt, lần thứ hai mới thành, nên đừng kết luận sớm từ lần đầu. Mệt của bạn thường đến từ suy nghĩ và giấc ngủ.
+Nô Bộc tự đứng được, còn xung quanh thì chưa giúp gì nhiều. Vì vậy kết quả đến chậm hơn sức thật của bạn, và dễ khiến bạn nghĩ mình chưa đủ giỏi. Bạn bè của bạn hay là người nói chuyện được, chia sẻ ý nghĩ hơn là tiệc tùng.
 
-Đi cùng có Văn Xương (chữ nghĩa có mà hay sót chi tiết giấy tờ), nên cần để ý mặt này.
+Hóa Khoa ở Nô Bộc gợi quen người có học, giúp bằng lời khuyên. Ở đây do Thiên Cơ hóa ra, nên màu sắc của sao này (suy tính nhanh, thích tìm cách khác và hay đổi hướng) càng rõ. Đi cùng có Văn Khúc (cảm hứng thất thường), nên cần để ý mặt này.
 
-Người khỏe dễ chủ quan. Khám định kỳ và ngủ đủ vẫn nên là thói quen, để sức này dùng được lâu. Phần này đang đủ sức để đỡ cho cung Điền Trạch, nơi bạn cần sự rõ ràng giữa của chung và của riêng.
+Đừng để lòng tốt chỉ đi một chiều. Ghi nhớ ai đã giúp gì và đáp lại đúng lúc, mạng lưới này sẽ theo bạn rất lâu. Phần này cho bạn người cùng gánh và thông tin, đổi lại nó cần ranh giới rõ về việc và tiền.
 
-*Dấu hiệu nào báo trước rằng bạn sắp quá sức, và bạn thường bỏ qua nó ở bước nào?*
+*Trong năm người gặp nhiều nhất, ai làm bạn thấy mình khá hơn?*
 
 ## Gánh nhiều hơn nguồn lực
 
@@ -366,25 +366,25 @@ Lá số cần Tài, nói theo đời thường là cần mục tiêu cụ thể
 
 **Bạn đang ở khúc nào**
 
-Quãng 2018 đến 2027 có chủ đề là con cái, sáng tạo, người trẻ. Đây là tuổi nhiều vai cùng lúc mà vận lại nhắc chậm. Chọn hai vai quan trọng nhất và cho phép các vai khác ở mức tạm được. Vận chùng xuống so với mười năm trước. Tôi khuyên giữ thành quả trước, rồi mới tính mở thêm. Con cái, học trò hoặc dự án làm bạn lo nhiều. Bớt kỳ vọng vào kết quả, thêm thời gian ở cạnh. Quãng kế tiếp, 2028 đến 2037, chuyển sang kiếm tiền và quản tiền, ở mức pha trộn. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
+Quãng 2018 đến 2027 có chủ đề là con cái, sáng tạo, người trẻ. Đây là tuổi nhiều vai cùng lúc mà vận lại nhắc chậm. Chọn hai vai quan trọng nhất và cho phép các vai khác ở mức tạm được. Vận chùng xuống so với mười năm trước. Tôi khuyên giữ thành quả trước, rồi mới tính mở thêm. Con cái, học trò hoặc dự án làm bạn lo nhiều. Bớt kỳ vọng vào kết quả, thêm thời gian ở cạnh. Quãng kế tiếp, 2028 đến 2037, chuyển sang kiếm tiền và quản tiền, ở mức thuận nhẹ. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
 
 **Nhìn mười hai cung**
 
 Nhìn cả mười hai cung, lá số này có nhiều chỗ cần tự gỡ. Tôi không coi đó là lá số kém. Nó tả người phải tự xây nhiều thứ mà người khác có sẵn, nên đi chậm hơn lúc đầu và vững hơn về sau.
 
-**Cung Điền Trạch, dạng cần tự gỡ**
+**Cung Phụ Mẫu, dạng cần tự gỡ**
 
-Đây là phần cần chăm hơn trong lá số, và biết sớm thì có lợi. Chuyện nhà dễ hao tâm: không khí trong nhà, việc chung sống, hoặc phải tự gây dựng từ đầu.
+Ở đây bạn dễ thấy mình kém người khác, trong khi thật ra chỉ là xuất phát sau. Bạn có thể sớm phải tự lo, hoặc khác suy nghĩ với người lớn trong nhà. Với cấp trên, việc được hiểu đúng thường cần thêm thời gian.
 
-Nhà cửa đến dần dần, thường phải tự gây rồi mới yên. Thiên Đồng mờ nên dễ chần chừ, đổi ý hoặc buông sớm.
+Có duyên được cha mẹ, người lớn che chở. Thiên Lương sáng nên gặp khó thường gỡ được, được người lớn tuổi quý.
 
-Điền Trạch là phần ít được tiếp sức. Vì vậy thành quả nhỏ ở đây đáng quý hơn thành quả lớn ở chỗ khác, và nên được bạn công nhận. Thiên Đồng ở chỗ yếu, bên cạnh có thêm sao gây xáo trộn. Vì thế nên làm chậm và chia nhỏ, đừng để dồn thành một lần. Gặp Tuần hoặc Triệt, chuyện ở đây hay đổi hình dạng giữa đường: muốn thế này, thành thế kia, mà cái thành ra lại dùng được. Bạn coi nhà là nơi trú, cần yên và đúng gu hơn là cần rộng.
+Cả bản thân cung lẫn các cung chiếu về đều chưa đỡ được nhiều. Tôi đọc đây là phần cần xây từ từ, và không nên đặt cược lớn vào nó sớm. Sao chủ Thiên Lương khỏe và có phụ tá. Cái khó duy nhất của thế này là quen được thuận rồi ngại thử điều mới. Người trên của bạn thường coi trọng nề nếp, thành tích, danh dự gia đình.
 
-Đi cùng có Địa Kiếp (dễ hao, được rồi mất), nên cần để ý mặt này.
+Sách xưa nhìn Thái Dương để nói về cha và Thái Âm để nói về mẹ. Trong lá số này cả hai sao đều mờ, nên nhiều nơi gọi là khắc với cha mẹ. Tôi đọc nhẹ hơn: hai bên thương nhau mà khó nói hết, dễ xa cách, hoặc bạn tự lập sớm. Thái Dương lại hóa Kỵ, nên lo cho nhau nhiều mà dễ thành càm ràm hoặc hiểu lầm. Đi cùng có Thiên Việt (có quý nhân kín đáo).
 
-Nên tách tiền nhà khỏi tiền sống hằng ngày. Chuyện gì chung với người thân thì ghi ra giấy từ lúc còn vui. Phần này cho bạn một chỗ để lùi về và phần của để dành, đổi lại nó cần sự rõ ràng giữa của chung và của riêng.
+Giấy tờ nên kiểm hai lần, lời hứa miệng nên ghi lại. Với cha mẹ, hỏi chuyện đời của họ thường mở lòng nhanh hơn tranh luận đúng sai. Phần này cho bạn người chỉ đường và nền học vấn, đổi lại nó cần được giải thích thay vì chỉ được dặn dò.
 
-*Ngôi nhà bạn muốn có trông thế nào, và ai đang ở trong đó?*
+*Điều gì bạn vẫn đang làm chỉ vì sợ người lớn thất vọng?*
 
 **Cung Tài Bạch, dạng thuận**
 
@@ -430,7 +430,7 @@ Lá số cần Ấn, nói theo đời thường là cần được nâng đỡ v
 
 **Bạn đang ở khúc nào**
 
-Quãng 2022 đến 2031 có chủ đề là giữ sức và nếp sống. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Quãng này nhẹ hơn quãng trước. Khi vừa qua đoạn khó, người ta hay giữ thói quen phòng thủ, nên nhớ thả lỏng dần để dùng được phần thuận. Mười năm học lại cách sống: ăn, ngủ, vận động. Nhỏ mà quyết định các quãng sau. Quãng kế tiếp, 2032 đến 2041, chuyển sang ra ngoài, đi xa, đổi môi trường, ở mức khá thuận. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
+Quãng 2022 đến 2031 có chủ đề là giữ sức và nếp sống. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Vận giữ nhịp so với mười năm trước. Người ở thế này dễ sống theo quán tính, nên tự đặt một mốc để nhìn lại. Mười năm học lại cách sống: ăn, ngủ, vận động. Nhỏ mà quyết định các quãng sau. Quãng kế tiếp, 2032 đến 2041, chuyển sang ra ngoài, đi xa, đổi môi trường, ở mức thuận nhẹ. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
 
 **Nhìn mười hai cung**
 
@@ -448,19 +448,19 @@ Giao việc kèm hạn và cách kiểm. Tin người bằng việc nhỏ trư�
 
 *Trong năm người gặp nhiều nhất, ai làm bạn thấy mình khá hơn?*
 
-**Cung Phụ Mẫu, dạng thuận**
+**Cung Tử Tức, dạng thuận**
 
-Nhìn cả tam phương thì đây là một trong những chỗ khỏe của lá số. Bạn có chỗ dựa từ lớp người đi trước: cha mẹ, thầy cô hoặc cấp trên thường chịu mở đường. Giấy tờ, thi cử cũng ít trắc trở hơn các mặt khác.
+Phần này đỡ được cho các phần khác, nên tôi đọc nó trước. Chuyện con cái, hoặc những thứ bạn gây dựng, thường cho lại niềm vui xứng với công bỏ ra.
 
-Cha mẹ hoặc người trên hay đặt kỳ vọng cao, cũng thường là chỗ dựa có tiếng nói. Sớm tự lập, xa thì thương gần thì dễ cãi. Uy đi cùng sức mạnh. Quyết đoán, hợp cầm quân, cần mềm khi dùng người. Tử Vi sáng nên khí chất đĩnh đạc, người khác dễ tin và giao việc lớn. Thất Sát sáng nên bản lĩnh, chịu được áp lực lớn.
+Dạy con thiên về kỷ luật, nên thêm lời khen. Con cái năng khiếu, thích tự do. Chịu khó đi cùng tham vọng. Thường khá lên về sau hơn là sớm. Vũ Khúc sáng nên giỏi xoay xở và giữ được thành quả. Tham Lang sáng nên mở được nhiều cửa, biến sở thích thành nghề.
 
-Ở Phụ Mẫu, cái bạn có và cái hoàn cảnh đưa tới gặp nhau. Dấu hiệu dễ nhận là việc thuộc phần này thường xong mà ít cần cố. Tử Vi sáng và có sao trợ giúp đi cùng, nên mặt tốt của sao dễ thành việc cụ thể. Ở đây có hai chính tinh khác chất, một bên Tử Vi cần sự vững vàng, một bên Thất Sát thích hành động. Vì vậy ở phần này bạn dễ thấy hai nhịp đi song song. Cách dùng ổn là chia vai cho từng chất: lúc cần xoay chuyển thì dùng nét chủ động, lúc cần ổn định thì dùng nét điềm tĩnh. Người trên của bạn thường coi trọng nề nếp, thành tích, danh dự gia đình.
+Bên trong đã vững, bên ngoài lại thuận theo. Tôi coi đây là chỗ có thể dựa vào khi các phần khác chưa ổn. Vũ Khúc vừa sáng vừa có người đỡ. Phần này thường bộc lộ sớm và người quanh bạn cũng thấy. Có Tuần hoặc Triệt nên cái dễ thì bớt dễ, cái khó cũng bớt khó. Kết quả cuối cùng thường nằm ở khoảng giữa điều bạn mong và điều bạn sợ. Với con trẻ hay người dưới, bạn dạy bằng cách cho làm thử.
 
-Đi cùng có Lộc Tồn (thêm khả năng giữ của, tính cẩn thận).
+Hóa Lộc ở Tử Tức gợi niềm vui từ con cái hoặc từ thứ mình tạo ra. Ở đây do Tham Lang hóa ra, nên màu sắc của sao này (ham sống, nhiều tài lẻ và giao thiệp rộng) càng rõ. Đi cùng có Thiên Khôi (có người trên nâng đỡ).
 
-Được đỡ nhiều thì dễ quen hỏi ý trước khi tự nghĩ. Nên xin lời khuyên về cách làm, còn chọn làm gì thì giữ cho mình. Phần này đang đủ sức để đỡ cho cung Nô Bộc, nơi bạn cần ranh giới rõ về việc và tiền.
+Dành thời gian đều hơn là dành thật nhiều một lúc. Thứ lớn lên được nhờ sự có mặt của bạn, không chỉ nhờ công sức. Phần này đang đủ sức để đỡ cho cung Nô Bộc, nơi bạn cần ranh giới rõ về việc và tiền.
 
-*Điều gì bạn vẫn đang làm chỉ vì sợ người lớn thất vọng?*
+*Điều gì bạn muốn để lại mà không cần ai nhớ tên mình?*
 
 ## Nét hiếm
 
@@ -496,19 +496,17 @@ Quãng 2023 đến 2032 có chủ đề là con cái, sáng tạo, người tr�
 
 Nhìn cả mười hai cung, lá số này nhiều chỗ thuận. Thuận ở đây nghĩa là ít bị cản, không có nghĩa là tự có kết quả. Người ở dạng này cần một mục tiêu đủ khó để sức sẵn có không trôi đi.
 
-**Cung Phụ Mẫu, dạng cần tự gỡ**
+**Cung Tật Ách, dạng lặng**
 
-Chỗ này nên được bạn đối xử nhẹ tay. Bạn có thể sớm phải tự lo, hoặc khác suy nghĩ với người lớn trong nhà. Với cấp trên, việc được hiểu đúng thường cần thêm thời gian.
+Đây là phần cần chăm hơn trong lá số, và biết sớm thì có lợi. Sức ở mức đều, ít chuyện nổi bật. Thói quen hằng ngày ảnh hưởng nhiều hơn thể chất trời cho.
 
-Cha mẹ có phần chiều hoặc nhẹ tay, quan hệ khá êm. Thiên Đồng sáng nên gặp khó thường có người đỡ, tâm tính dễ chịu.
+Thiên Lương được coi là đỡ cho cung này, gặp mệt thì hồi tốt. Thiên Lương mờ nên dễ lo chuyện người mà bỏ chuyện mình.
 
-Trong ngoài đều mỏng, nên đi từng bước nhỏ sẽ thật hơn một kế hoạch lớn. Sao chủ Thiên Đồng khỏe và có phụ tá. Cái khó duy nhất của thế này là quen được thuận rồi ngại thử điều mới. Người trên của bạn hay lo xa, thương mà nói vòng, nên bạn cần đọc ý sau lời.
+Gốc hơi mỏng mà gió lại thuận. Ở thế này, biết nhờ đúng lúc là một kỹ năng, không phải điểm yếu. Có Tuần hoặc Triệt nên cái dễ thì bớt dễ, cái khó cũng bớt khó. Kết quả cuối cùng thường nằm ở khoảng giữa điều bạn mong và điều bạn sợ. Mệt của bạn thường đến từ trách nhiệm giữ trong lòng.
 
-Hóa Kỵ ở Phụ Mẫu gợi điều chưa nói được với cha mẹ, hoặc giấy tờ hay trục trặc. Ở đây do Thiên Đồng hóa ra, nên màu sắc của sao này (hiền, dễ thích nghi và muốn sống nhẹ nhõm) càng rõ. Đi cùng có Văn Khúc (thêm tài ăn nói, nghệ thuật).
+Giữ ba thứ cho đều là đủ: giờ ngủ, bữa ăn, vận động nhẹ. Chỗ đỡ được cho phần này là cung Điền Trạch, vì nó cho bạn một chỗ để lùi về và phần của để dành.
 
-Giấy tờ nên kiểm hai lần, lời hứa miệng nên ghi lại. Với cha mẹ, hỏi chuyện đời của họ thường mở lòng nhanh hơn tranh luận đúng sai. Chỗ đỡ được cho phần này là cung Nô Bộc, vì nó cho bạn người cùng gánh và thông tin.
-
-*Điều gì bạn vẫn đang làm chỉ vì sợ người lớn thất vọng?*
+*Dấu hiệu nào báo trước rằng bạn sắp quá sức, và bạn thường bỏ qua nó ở bước nào?*
 
 **Cung Nô Bộc, dạng vừa được vừa hao**
 
@@ -520,7 +518,7 @@ Bên trong đã vững, bên ngoài lại thuận theo. Tôi coi đây là chỗ
 
 Đi cùng có Văn Xương (chữ nghĩa có mà hay sót chi tiết giấy tờ) và Kình Dương (dễ va chạm, nóng vội), nên cần để ý mặt này.
 
-Phân vai sớm: ai để vui, ai để làm việc, ai để tâm sự. Rắc rối thường sinh ra khi giao việc cho người vốn chỉ hợp để vui. Phần này đang đủ sức để đỡ cho cung Phụ Mẫu, nơi bạn cần được giải thích thay vì chỉ được dặn dò.
+Phân vai sớm: ai để vui, ai để làm việc, ai để tâm sự. Rắc rối thường sinh ra khi giao việc cho người vốn chỉ hợp để vui. Phần này cho bạn người cùng gánh và thông tin, đổi lại nó cần ranh giới rõ về việc và tiền.
 
 *Trong năm người gặp nhiều nhất, ai làm bạn thấy mình khá hơn?*
 
@@ -556,7 +554,7 @@ Quãng 2017 đến 2026 có chủ đề là ra ngoài, đi xa, đổi môi trư�
 
 **Nhìn mười hai cung**
 
-Nhìn cả mười hai cung, lá số này pha nhiều dạng, chỗ sáng chỗ tối xen nhau. Cách dùng tốt là đem chỗ mạnh đỡ cho chỗ yếu, thay vì cố san cho đều.
+Nhìn cả mười hai cung, lá số này nhiều chỗ vừa được vừa hao. Người có lá số như vậy ít sống nhạt: thăng trầm rõ, bài học nhiều, và thường khá lên sau mỗi lần xáo trộn. Điều đáng tập là nhịp nghỉ giữa hai đợt sóng.
 
 **Cung Tử Tức, dạng lặng**
 
@@ -568,7 +566,7 @@ Tử Tức giống cây trồng ở đất tốt: tự nó chưa khỏe, nhưng 
 
 Đi cùng có Tả Phụ (có người giúp ra mặt).
 
-Không cần so mốc với ai. Nuôi một thứ của riêng mình, một cây, một dự án, một lớp học trò, cũng thuộc về cung này. Chỗ đỡ được cho phần này là cung Nô Bộc, vì nó cho bạn người cùng gánh và thông tin.
+Không cần so mốc với ai. Nuôi một thứ của riêng mình, một cây, một dự án, một lớp học trò, cũng thuộc về cung này. Chỗ đỡ được cho phần này là cung Phụ Mẫu, vì nó cho bạn người chỉ đường và nền học vấn.
 
 *Điều gì bạn muốn để lại mà không cần ai nhớ tên mình?*
 
@@ -660,6 +658,8 @@ Cha mẹ trọng lễ nghĩa, sẵn lòng hỗ trợ. Thiên Tướng mờ nên 
 
 Phụ Mẫu là phần ít được tiếp sức. Vì vậy thành quả nhỏ ở đây đáng quý hơn thành quả lớn ở chỗ khác, và nên được bạn công nhận.
 
+Sách xưa nhìn Thái Dương để nói về cha và Thái Âm để nói về mẹ. Cả hai sao ở đây đều sáng, nên tình thân với cha mẹ là một chỗ dựa thật.
+
 Ở tuổi này, chuyện học và sự gần gũi cha mẹ là chính.
 
 **Bốn trụ**
@@ -726,7 +726,7 @@ Bạn không mang đúng sao ở cung Phu Thê của người kia, nhưng cùng 
 
 **Thời điểm của hai người**
 
-Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2031. Đó là lúc bớt quyết định lớn và nương nhau hơn.
+Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2030 và 2031. Đó là lúc bớt quyết định lớn và nương nhau hơn.
 
 **Phương Tây: Đáng tin mà hơi nghiêm**
 
@@ -750,7 +750,7 @@ Thu hút: 2/5, Hiểu nhau: 4/5, Sống cùng: 2/5, Nâng nhau: 4/5.
 
 Hai Nhật Chủ cùng hành, như hai người nói cùng giọng. Hiểu nhau nhanh vì phản ứng giống nhau, và cũng cãi nhau nhanh vì chẳng ai muốn thua. Hợp nhất khi mỗi người có một mảng riêng để làm chủ.
 
-Sức của hai người không chênh nhiều, nên quan hệ khá ngang hàng.
+Một người vững hơn, một người mềm hơn. Thế này dễ vào vai, miễn là vai không bị đóng cứng: người vững cũng có ngày cần dựa.
 
 Một người làm rồi mới nghĩ, một người nghĩ kỹ mới làm. Khi mỗi người làm đúng phần mình thì rất ăn ý. Khi giận, người này muốn nói ngay còn người kia cần thời gian, nên hẹn giờ nói lại.
 
@@ -844,7 +844,7 @@ Bạn khác với hình mẫu trong cung Phu Thê của người kia. Điều n�
 
 **Thời điểm của hai người**
 
-Những năm cả hai cùng dễ thở: 2028 và 2030. Việc chung cần nhiều sức nên hướng vào các năm này. Những năm cả hai cùng nên giữ nhịp: 2026. Đó là lúc bớt quyết định lớn và nương nhau hơn.
+Những năm cả hai cùng dễ thở: 2028 và 2030. Việc chung cần nhiều sức nên hướng vào các năm này. Những năm cả hai cùng nên giữ nhịp: 2026 và 2027. Đó là lúc bớt quyết định lớn và nương nhau hơn.
 
 **Phương Tây: Mạnh ở phần dịu dàng, không mặt nào yếu hẳn**
 
@@ -946,7 +946,7 @@ Hóa Kỵ của người kia rơi vào cung Tử Tức của bạn: chỗ hay ph
 
 **Thời điểm của hai người**
 
-Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2030 và 2031. Đó là lúc bớt quyết định lớn và nương nhau hơn.
+Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2029, 2030 và 2031. Đó là lúc bớt quyết định lớn và nương nhau hơn.
 
 **Phương Tây: Mạnh ở phần bền, không mặt nào yếu hẳn**
 
@@ -962,25 +962,25 @@ Sao Thổ của người kia căng với Mặt Trăng của bạn: lúc bạn bu
 
 Mặt Trời của người kia gặp Sao Kim của bạn: bạn thấy ở người kia điều mình vốn yêu thích.
 
-## Mạnh ở phần hiểu nhau, không mặt nào yếu hẳn
+## Hợp nhịp, chưa hợp lời
 
-Người thứ nhất sinh 05/03/1978 15:46, người thứ hai sinh 05/10/1981 13:45. Loại quan hệ: làm việc chung.
+Người thứ nhất sinh 24/07/1970 19:22, người thứ hai sinh 18/06/1970 20:17. Loại quan hệ: làm việc chung.
 
-Dễ hiểu ý nhau, ít phải giải thích. Các mặt còn lại từ mức vừa trở lên, nên mối này ít có chỗ kéo xuống. Việc của hai người là giữ cho điều đang tốt khỏi thành điều hiển nhiên.
+Làm cạnh nhau thì trôi, tới lúc bàn chuyện khó thì ngại. Nên có buổi nói thẳng định kỳ, ngắn thôi.
 
-Hiểu nhau: 4/5, Sống cùng: 3/5, Nâng nhau: 3/5.
+Hiểu nhau: 1/5, Sống cùng: 4/5, Nâng nhau: 2/5.
 
 **Hai con người gặp nhau**
 
-Hai Nhật Chủ cùng hành, như hai người nói cùng giọng. Hiểu nhau nhanh vì phản ứng giống nhau, và cũng cãi nhau nhanh vì chẳng ai muốn thua. Hợp nhất khi mỗi người có một mảng riêng để làm chủ.
+Hành của bạn chế hành của người kia. Bạn dễ là người dẫn, người nhắc, người quyết. Khéo thì họ thấy có chỗ dựa, vội thì họ thấy bị quản.
 
-Sức của hai người không chênh nhiều, nên quan hệ khá ngang hàng.
+Một người vững hơn, một người mềm hơn. Thế này dễ vào vai, miễn là vai không bị đóng cứng: người vững cũng có ngày cần dựa.
 
 Hai người đều coi trọng sự ổn định và thể diện. Bền là chỗ mạnh. Chỗ yếu là có chuyện thì giữ trong lòng để khỏi mất hòa khí.
 
 **Sống cạnh nhau mỗi ngày**
 
-Chi ngày của hai người không hợp cũng không xung. Nhịp sống chung vì vậy do hai người tự đặt ra, không bị kéo về phía nào.
+Hai người cùng chi ngày, nếp sống rất giống. Giống ở cái hay, và giống cả ở tật. Nên có một người chịu làm khác đi.
 
 Tuổi của hai người không hợp cũng không xung theo cách xem dân gian, nên phần này không thêm cũng không bớt.
 
@@ -988,24 +988,24 @@ Hai cung Mệnh ở hai thế khác nhau, mỗi người có một đường ri�
 
 **Cho và nhận**
 
-Mỗi người mang nhiều đúng hành mà người kia đang cần. Đây là nét tôi đánh giá cao: ở cạnh nhau, cả hai dễ thấy mình đầy hơn lúc một mình.
+Hành mà mỗi người cần không nằm nhiều ở người kia. Điều này không cản duyên, chỉ có nghĩa là mỗi người nên có nguồn nạp sức riêng.
 
-Hóa Lộc của bạn rơi vào Mệnh của người kia: bạn dễ thấy thích người kia một cách tự nhiên, và người kia thấy mình được trân trọng.
+Hóa Lộc của bạn rơi vào cung Tử Tức của người kia: cái duyên bạn đem tới nằm ở chuyện con cái và việc sáng tạo.
 
-Hóa Kỵ của bạn rơi vào cung Huynh Đệ của người kia: chỗ hay phải bàn đi bàn lại nằm ở chuyện anh chị em.
+Hóa Lộc của người kia rơi vào Mệnh của bạn: người kia dễ thấy thích bạn một cách tự nhiên, và bạn thấy mình được trân trọng.
 
-Hóa Kỵ của người kia rơi vào Tài Bạch của bạn: tiền bạc giữa hai người nên rõ ràng từ đầu.
+Hóa Kỵ của bạn rơi vào cung Tật Ách của người kia: chỗ hay phải bàn đi bàn lại nằm ở chuyện sức và nếp sống.
 
 **Thời điểm của hai người**
 
-Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng.
+Những năm cả hai cùng dễ thở: 2032. Việc chung cần nhiều sức nên hướng vào các năm này. Những năm cả hai cùng nên giữ nhịp: 2027. Đó là lúc bớt quyết định lớn và nương nhau hơn.
 
-**Phương Tây: Các mặt khá đều nhau**
+**Phương Tây: Cần vun thêm ở phần bền**
 
-Không có mặt nào nổi hẳn, cũng không có mặt nào đáng ngại. Mối quan hệ kiểu này thành ra thế nào là do hai người vun, nên những thói quen nhỏ như hỏi han, giữ lời, cùng ngồi lại một bữa có sức nặng hơn mọi con số ở đây.
-
-Mặt Trăng của bạn thuận với Sao Kim của người kia, dễ chăm nhau đúng cách.
-
-Sao Thổ của bạn thuận với Mặt Trăng của người kia: người kia thấy có chỗ dựa.
+Chưa có mặt nào nổi hẳn, còn chỗ đáng để tâm trước là bền. Sự bền cần được xây bằng thói quen chung. Biết trước chỗ này thì hai người đỡ tự hỏi vì sao cứ vấp mãi một chuyện.
 
 Mặt Trăng của người kia căng với Sao Kim của bạn: cách thể hiện tình thương khác nhau, cần nói mình thích được thương thế nào.
+
+Mặt Trời của bạn gặp Sao Kim của người kia: người kia thấy ở bạn điều mình vốn yêu thích.
+
+Hai Mặt Trăng thuận nhau, nhịp cảm xúc dễ hòa.

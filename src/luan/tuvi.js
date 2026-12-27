@@ -1,7 +1,7 @@
 // Luận Tử Vi: đánh giá từng cung theo tam phương tứ chính, đọc 12 cung, mạch nối giữa các cung, đại hạn, từng năm.
 import { CAN, m12, slug } from '../core/util.js';
 import { CUNG, starRef, sihuaOf, yearOverlay, HOA, luuNienDaiHan } from '../core/tuvi.js';
-import { CACH, SAO, BO, HOA_CUNG, PHU, CUNG_NGAN, D08B, say, join, low, cap } from './content.js';
+import { TV, CACH, SAO, BO, HOA_CUNG, PHU, CUNG_NGAN, D08B, say, join, low, cap } from './content.js';
 
 const K = D08B.tuvi_deep_logic, PW = K.palace_evaluation_weights, BR = Object.fromEntries(Object.entries({ Miếu: 'M', Vượng: 'V', Đắc: 'D', Bình: 'B', Lợi: 'B', 'Bất đắc': 'H', Hãm: 'H' }).map(([a, b]) => [a, K.brightness_multipliers[b].multiplier]));
 const VOID = K.tuan_and_triet_voids.effect_rules.bright_star_hit_by_void_multiplier, SAT = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp'], CAT = ['Tả Phụ', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Văn Xương', 'Văn Khúc'];
@@ -19,13 +19,17 @@ function selfPower(c, b) {
     else if (SAT.includes(s.name)) add(bright(s) ? -0.2 : -0.8, s.name + (s.bright ? ` (${s.bright})` : ''), s.ref); else if (['Hồng Loan', 'Thiên Hỷ', 'Đào Hoa'].includes(s.name) && NICE[p.id]) add(0.3, s.name, s.ref); else if (['Cô Thần', 'Quả Tú'].includes(s.name) && ['phu_the', 'phuc_duc'].includes(p.id)) add(-0.3, s.name, s.ref); else if (s.name === 'Thiên Hình') add(-0.2, s.name, s.ref);
     if (s.hoa) { const k = HK[s.hoa], mild = k === 'ky' && [1, 4, 7, 10].includes(b); add({ loc: 1, quyen: 0.7, khoa: 0.7, ky: mild ? -0.5 : -1 }[k], `${s.name} ${s.hoa}`, 'hoa.' + k); }
   }
+  // Cung Phụ Mẫu: Toàn Thư xét thêm Thái Dương (cha) và Thái Âm (mẹ), dù hai sao ấy đóng ở cung nào
+  if (p.id === 'phu_mau') for (const [n, who] of [['Thái Dương', 'cha'], ['Thái Âm', 'mẹ']]) { const s = c.byB[c.pos[n]].stars.find((x) => x.name === n); if (c.pos[n] === b) continue; if (dark(s)) add(-0.5, `${n} (${s.bright}), sao chỉ ${who}`, s.ref); else if (bright(s)) add(0.3, `${n} (${s.bright}), sao chỉ ${who}`, s.ref); if (s.hoa === 'Hóa Kỵ') add(-0.4, `${n} hóa Kỵ`, 'hoa.ky'); }
   let v = pos + neg; if (v0) { v = pos * VOID + neg * 0.5; F.push({ d: v - pos - neg, t: `${[p.tuan && 'Tuần', p.triet && 'Triệt'].filter(Boolean).join(', ')}: sao thuận bớt thuận, sao khó bớt khó`, ref: p.tuan ? 'sao.tuan' : 'sao.triet' }); }
-  return { v, F };
+  return { v, F, empty: !main.length, main: main.reduce((x, s) => x + 2 * (BR[s.bright] ?? 0.75) - 1, 0) };
 }
 export function analyzeTuVi(c) {
   const S = {}, T = {}; for (let b = 0; b < 12; b++) S[b] = selfPower(c, b);
-  for (let b = 0; b < 12; b++) T[b] = PW.self_palace * S[b].v + PW.opposite_palace_plus_6 * S[m12(b + 6)].v + PW.trine_palace_plus_4 * S[m12(b + 4)].v + PW.trine_palace_plus_8 * S[m12(b + 8)].v + (PW.flanking_palaces_minus1_plus1 * (S[m12(b - 1)].v + S[m12(b + 1)].v)) / 2;
-  return { c, S, T, P: Object.fromEntries(c.palaces.map((p) => [p.id, p])), kyB: c.pos[c.sihua.ky], locB: c.pos[c.sihua.loc] };
+  for (let b = 0; b < 12; b++) T[b] = PW.self_palace * S[b].v + PW.opposite_palace_plus_6 * (S[m12(b + 6)].v - (S[b].empty ? S[m12(b + 6)].main : 0)) + // cung trống đã mượn chính tinh cung đối, không tính hai lần
+     PW.trine_palace_plus_4 * S[m12(b + 4)].v + PW.trine_palace_plus_8 * S[m12(b + 8)].v + (PW.flanking_palaces_minus1_plus1 * (S[m12(b - 1)].v + S[m12(b + 1)].v)) / 2;
+  const R = Object.fromEntries(Object.keys(T).map((b) => [b, 0.5 * S[b].v + 0.5 * T[b]]));
+  return { c, S, T, R, P: Object.fromEntries(c.palaces.map((p) => [p.id, p])), kyB: c.pos[c.sihua.ky], locB: c.pos[c.sihua.loc] };
 }
 export const whyPalace = (a, b) => { const f = [...a.S[b].F].sort((x, y) => Math.abs(y.d) - Math.abs(x.d)), up = f.filter((x) => x.d > 0.25).slice(0, 5).map((x) => x.t), dn = f.filter((x) => x.d < -0.15).slice(0, 5).map((x) => x.t), o = a.c.byB[m12(b + 6)]; return [up.length ? `Nâng: ${up.join(', ')}` : null, dn.length ? `Làm nặng: ${dn.join(', ')}` : null, `Cung đối ${nameOf(o)} ${a.S[m12(b + 6)].v > 0.6 ? 'chiếu về thuận' : a.S[m12(b + 6)].v < -0.2 ? 'chiếu về nặng' : 'chiếu về vừa phải'}`].filter(Boolean); };
 
@@ -43,14 +47,25 @@ export function readPalace(a, id) {
   out.push(say(`${from ? `Cung này không có chính tinh nên mượn ${join(list.map((s) => s.name))} từ cung ${nameOf(from)}, tính chất vì vậy dễ theo môi trường hơn. ` : ''}${list.map((s) => SAO[s.name][id]).join('. ')}.`, [`${from ? 'Vô chính diệu, xét cung đối: ' : 'Chính tinh: '}${list.map((s) => `${s.name}${s.bright ? ` (${s.bright})` : ''}`).join(', ')}`], [cungRef(p), ...R(list), from && 'tv.vo_chinh_dieu', ...list.map((s) => `luan.${slug(s.name)}.${id}`)]));
   out.push(say(`${combo ? combo + '. ' : ''}${list.map(spark).join('. ')}.`, list.map((s) => `${s.name}: ${s.bright || 'không xét độ sáng'}`).join(', '), [...R(list), 'tv.do_sang']));
   for (const s of p.stars.filter((x) => x.hoa)) out.push(say(`${HOA_CUNG[HK[s.hoa] + '.' + id]}. Ở đây do ${s.name} hóa ra, nên màu sắc của sao này (${SAO[s.name]?.loi || PHU[s.name]?.[0] || 'phụ trợ'}) càng rõ.`, [`Can năm ${CAN[a.c.yc]} làm ${s.name} thành ${s.hoa}`], ['hoa.' + HK[s.hoa], s.ref, 'tv.tu_hoa']));
+  if (id === 'phu_mau') { const g = (n) => a.c.byB[a.c.pos[n]].stars.find((s) => s.name === n), D = g('Thái Dương'), M = g('Thái Âm'), k = dark(D) && dark(M) ? 'toi' : bright(D) && bright(M) ? 'sang' : dark(D) ? 'duong_toi' : dark(M) ? 'am_toi' : null, ky = (dark(D) && D.hoa === 'Hóa Kỵ') || (dark(M) && M.hoa === 'Hóa Kỵ'), N = TV.chung.nhat_nguyet; if (k) out.push(say(`${N[k][0]}.${ky ? ` ${k === 'toi' ? `${D.hoa === 'Hóa Kỵ' ? 'Thái Dương' : 'Thái Âm'} lại hóa Kỵ${N.ky[0].slice('Sao ấy lại hóa Kỵ'.length)}` : N.ky[0]}.` : ''}`, [`Thái Dương ${D.bright || 'không xét'}${D.hoa ? `, ${low(D.hoa)}` : ''}`, `Thái Âm ${M.bright || 'không xét'}${M.hoa ? `, ${low(M.hoa)}` : ''}`, 'Theo Tử Vi Đẩu Số Toàn Thư, phần xem cha mẹ'], ['sao.thai_duong', 'sao.thai_am', cungRef(p)])); }
   if (cp.text) out.push(say(cp.text + '.', [], cp.refs));
   if (p.tuan || p.triet) { const n = [p.tuan && 'Tuần', p.triet && 'Triệt'].filter(Boolean).join(' và '); out.push(say(`${n} đóng ở đây. ${from ? 'Với cung không có chính tinh, sách thường coi là giúp yên hơn, bớt bị khuấy động' : list.every(dark) ? 'Sao đang tối mà gặp Tuần Triệt thì sách hay đọc là bớt khó, có khi lại chuyển thành nét riêng' : 'Phần thuận vì vậy thường đến chậm hoặc phải đi vòng một chút'}${p.triet ? ', rõ hơn ở nửa đầu đời' : ''}.`, [], [p.tuan && 'sao.tuan', p.triet && 'sao.triet'])); }
   if (!from) out.push(say(`Đứng đối diện là cung ${nameOf(o)} với ${join(om.map((s) => s.name))}. Hai cung này soi nhau: ${CUNG_NGAN[o.id]} ${a.S[o.b].v > 0.6 ? 'thuận thì chuyện ở đây cũng được đỡ' : a.S[o.b].v < -0.2 ? 'mà rối thì chuyện ở đây cũng dễ bị kéo theo' : 'ổn hay không cũng ảnh hưởng tới chuyện ở đây'}.`, whyPalace(a, b), [cungRef(o), 'tv.tam_phuong']));
   const fly = sihuaOf(CAN.indexOf(p.can)), to = (k) => a.c.byB[a.c.pos[fly[k]]], L = to('loc'), Q = to('ky');
   out.push(say(`${L.b === b ? 'Can của cung đưa Hóa Lộc về chính nó, gợi khả năng tự tìm được nguồn vui ở đây' : `Can của cung đưa Hóa Lộc sang ${nameOf(L)}, nên phần ${CUNG_NGAN[id]} thường mở lối cho phần ${CUNG_NGAN[L.id]}`}. ${Q.b === b ? 'Hóa Kỵ cũng quay về chính nó, nên dễ nghĩ nhiều quanh chuyện này' : `Hóa Kỵ sang ${nameOf(Q)}, nên khi lo chuyện ${CUNG_NGAN[id]} thì dễ bận lòng tới ${CUNG_NGAN[Q.id]}`}.`, [`Can ${p.can}: ${fly.loc} hóa Lộc, ${fly.ky} hóa Kỵ`], ['tv.phi_hoa', cungRef(L), cungRef(Q)]));
-  return { id, name: nameOf(p), b, v: a.T[b], paras: out, nen: [...new Set(list.map((s) => SAO[s.name].nen))], giu: [...new Set(list.map((s) => SAO[s.name].giu))], mains: list.map((s) => s.name) };
+  return { id, name: nameOf(p), b, v: a.T[b], r: a.R[b], paras: out, nen: [...new Set(list.map((s) => SAO[s.name].nen))], giu: [...new Set(list.map((s) => SAO[s.name].giu))], mains: list.map((s) => s.name) };
 }
 
+/** Cung khỏe, cung mỏng và cung có chính tinh sáng nhất. Cung khỏe phải có chính tinh của mình, không chỉ nhờ cung khác đỡ. */
+export function rankPalaces(a) {
+  const by = [...a.c.palaces].sort((x, y) => a.R[y.b] - a.R[x.b]), own = by.filter((p) => !a.S[p.b].empty), hoaOf = (p) => p.stars.filter((s) => s.kind === 'chinh' && s.hoa && s.hoa !== 'Hóa Kỵ').length * 0.7, star = [...own].sort((x, y) => a.S[y.b].main + hoaOf(y) - a.S[x.b].main - hoaOf(x))[0], hi = own.slice(0, 3); return { by, hi, lo: by.filter((p) => !hi.slice(0, 2).includes(p)).slice(-2).reverse(), star };
+}
+/** Vì sao cung có chính tinh sáng nhất lại không đứng đầu. */
+export function starNote(a, k) {
+  const { star: p, hi } = rankPalaces(a); if (hi.slice(0, k).includes(p)) return null; const ms = p.stars.filter((s) => s.kind === 'chinh'), voids = [p.tuan && 'Tuần', p.triet && 'Triệt'].filter(Boolean), sat = p.stars.filter((s) => SAT.includes(s.name) && !bright(s)).map((s) => s.name), n = nameOf(p);
+  const why = [voids.length && `gặp ${voids.join(' và ')}`, sat.length && `có ${join(sat)} đi cùng`].filter(Boolean);
+  return say(`Nếu chỉ nhìn chính tinh thì ${n} mới là cung nổi nhất, với ${join(ms.map((s) => `${s.name}${s.bright ? ` ở mức ${s.bright}` : ''}${s.hoa ? `, ${low(s.hoa)}` : ''}`))}. ${why.length ? `Cung này ${why.join(', lại ')}, nên tôi đọc là có sức thật mà đến chậm hoặc hay bị thử.` : 'Các cung chiếu về chưa đỡ nhiều, nên tôi xếp nó sau khi tính cả lá số.'}${voids.length ? ` Nơi nào không tính ${voids.join(', ')} thường xếp ${n} cao hơn.` : ''}`, [`Chính tinh: ${ms.map((s) => `${s.name} ${s.bright || ''}`.trim()).join(', ')}`, ...why.map(cap)], [cungRef(p), ...ms.map((s) => s.ref), p.tuan && 'sao.tuan', p.triet && 'sao.triet']);
+}
 /** Cách mà sách xưa nói nặng lời. */
 export const isHeavy = (x) => x.tone === 'nang_ganh' || ['hinh_tu_giap_an', 'ma_dau_doi_kiem'].includes(x.id);
 /** Lời cho một cách cục: nghĩa đời thường, mặt cần để ý, độ hiếm. */

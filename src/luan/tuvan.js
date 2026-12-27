@@ -2,7 +2,7 @@
 import { CAN, CHI, HANH, canHanh, chiHanh, mod, pillarName, canRef, chiRef, D01 } from '../core/util.js';
 import { tenGod, yearMonthPillars } from '../core/bazi.js';
 import { pillarEffect, godLine, goodWord, baziLinks, baziPortrait, GROUP, GREF, hr } from './batu.js';
-import { readPalace, whyPalace, mainsOf, nameOf, cungRef } from './tuvi.js';
+import { rankPalaces, starNote, readPalace, whyPalace, mainsOf, nameOf, cungRef } from './tuvi.js';
 import { slug } from '../core/util.js';
 import { TV, LIEN_CUNG, MUA, muaOf, SAO_MENH, VAN_CUNG, SAO, CUNG_NGAN, CUNG_VAN, NOI, BT, vary, once, say, join, low, cap } from './content.js';
 
@@ -11,7 +11,7 @@ const KIND_VI = { hanh: 'thích hành động', vung: 'cần sự vững vàng',
 const SAT = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp'], CAT = ['Tả Phụ', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Văn Xương', 'Văn Khúc', 'Lộc Tồn'];
 const bright = (s) => ['Miếu', 'Vượng', 'Đắc'].includes(s.bright), dark = (s) => ['Hãm', 'Bất đắc'].includes(s.bright), cls = (n) => (n <= 1 ? 0 : n === 2 ? 1 : 2), fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 /** Mốc giữa của phần nâng và phần làm nặng trong một cung, lấy từ 4.000 lá số ngẫu nhiên (tools/hieu-chinh-tu-van.js). */
-const MID = { pos: 1.8, neg: 0.7, self: 1.18, out: 0.64 };
+const MID = { pos: 1.8, neg: 0.7, self: 1.19, out: 0.58 };
 export function parts(t, b) { const F = t.S[b].F.filter((x) => !/^sao\.(tuan|triet)$/.test(x.ref)), pos = F.reduce((s, x) => s + Math.max(0, x.d), 0), neg = -F.reduce((s, x) => s + Math.min(0, x.d), 0); return { pos, neg, self: t.S[b].v, out: t.T[b] - 0.5 * t.S[b].v }; }
 
 /** Bốn dạng của một cung và nguồn sức của nó. */
@@ -45,19 +45,20 @@ function palaceEssay(t, id, forms, V, kid) {
 }
 /** Bài đọc riêng cho lá số Tử Vi. levels: mức nghiêng của từng cung. */
 export function tuviEssay(t, levels, seed, kid) {
-  const V = once(seed), forms = Object.fromEntries(t.c.palaces.map((p) => [p.id, { ...formOf(t, p.b, levels[p.id]), level: levels[p.id] }])), rank = [...t.c.palaces].sort((x, y) => t.T[y.b] - t.T[x.b]), cnt = {}; for (const f of Object.values(forms)) cnt[f.form] = (cnt[f.form] || 0) + 1;
-  const top = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0], shape = top[1] >= 5 ? top[0] : 'hop', hi = rank.slice(0, 2), lo = rank.slice(-2).reverse(), nm = (l) => join(l.map(nameOf)), Lc = t.c.byB[t.locB], Ky = t.c.byB[t.kyB];
+  const V = once(seed), forms = Object.fromEntries(t.c.palaces.map((p) => [p.id, { ...formOf(t, p.b, levels[p.id]), level: levels[p.id] }])), RK = rankPalaces(t), rank = RK.by, cnt = {}; for (const f of Object.values(forms)) cnt[f.form] = (cnt[f.form] || 0) + 1;
+  const top = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0], shape = top[1] >= 5 ? top[0] : 'hop', hi = RK.hi.slice(0, 2), lo = RK.lo, extra = starNote(t, 2), nm = (l) => join(l.map(nameOf)), Lc = t.c.byB[t.locB], Ky = t.c.byB[t.kyB];
   const all = [say(TV.chung.la_so[shape][0] + '.', [Object.entries(cnt).map(([k, n]) => `${n} cung ${FORM_VI[k]}`).join(', ')], ['tv.tam_phuong']),
-    ...(kid ? [say('Người này còn nhỏ, nên bài chỉ nói về tính nết, việc học và gia đình. Phần nghề nghiệp, tiền bạc và đôi lứa để dành khi trưởng thành hãy đọc.')] : [say(`Hai chỗ khỏe hơn cả là ${nm(hi)}. ${nameOf(hi[0])} cho bạn ${TV.cung[hi[0].id].cho[0]}. ${nameOf(hi[1])} cho bạn ${TV.cung[hi[1].id].cho[0]}. Hai chỗ mỏng hơn là ${nm(lo)}: ở ${nameOf(lo[0])}, điều bạn cần là ${TV.cung[lo[0].id].can[0]}; ở ${nameOf(lo[1])} là ${TV.cung[lo[1].id].can[0]}. Nếu chỉ nhớ một điều, tôi mong bạn nhớ điều này: khi lo chuyện ${CUNG_NGAN[lo[0].id]}, hãy bắt đầu từ chỗ bạn đang có nhiều nhất, là ${TV.cung[hi[0].id].cho[0]}.`, rank.map((p) => nameOf(p)).join(', '), [...hi, ...lo].map(cungRef)),
+    ...(kid ? [say('Người này còn nhỏ, nên bài chỉ nói về tính nết, việc học và gia đình. Phần nghề nghiệp, tiền bạc và đôi lứa để dành khi trưởng thành hãy đọc.')] : [say(`Trong mười hai cung của chính bạn, hai chỗ khỏe hơn cả là ${nm(hi)}. ${nameOf(hi[0])} cho bạn ${TV.cung[hi[0].id].cho[0]}. ${nameOf(hi[1])} cho bạn ${TV.cung[hi[1].id].cho[0]}. Hai chỗ mỏng hơn là ${nm(lo)}: ở ${nameOf(lo[0])}, điều bạn cần là ${TV.cung[lo[0].id].can[0]}; ở ${nameOf(lo[1])} là ${TV.cung[lo[1].id].can[0]}. Nếu chỉ nhớ một điều, tôi mong bạn nhớ điều này: khi lo chuyện ${CUNG_NGAN[lo[0].id]}, hãy bắt đầu từ chỗ bạn đang có nhiều nhất, là ${TV.cung[hi[0].id].cho[0]}.${hi.some((p) => p.id === 'tat_ach') ? ' Tật Ách khỏe nghĩa là nền sức và khả năng gỡ rối tốt, không phải nhiều bệnh.' : ''}`, rank.map((p) => nameOf(p)).join(', '), [...hi, ...lo].map(cungRef)),
+    ...(extra ? [extra] : []),
     ...(Lc.b === Ky.b ? [] : [say(fill(V(TV.chung.hoa.loc_ky, 'lk'), { a: nameOf(Lc), b: nameOf(Ky) }) + '.', [`Hóa Lộc ở ${nameOf(Lc)}, Hóa Kỵ ở ${nameOf(Ky)}`], ['hoa.loc', 'hoa.ky', cungRef(Lc), cungRef(Ky)])])])];
-  const up = (id) => { const F = forms[id]; return F.level >= 3 || (F.level === 2 && t.T[t.P[id].b] >= rank.reduce((s, p) => s + t.T[p.b], 0) / 12); };
+  const up = (id) => { const F = forms[id]; if (hi.some((p) => p.id === id)) return true; if (lo.some((p) => p.id === id)) return false; return F.level >= 3 || (F.level === 2 && t.T[t.P[id].b] >= rank.reduce((s, p) => s + t.T[p.b], 0) / 12); };
   const axes = kid ? [] : [['menh', 'thien_di'], ['phu_the', 'quan_loc'], ['tai_bach', 'phuc_duc'], ['dien_trach', 'tu_tuc'], ['phu_mau', 'tat_ach'], ['huynh_de', 'no_boc']].map(([x, y]) => ({ title: `${nameOf(t.P[x])} và ${nameOf(t.P[y])}`, ...say(TV.chung.truc[`${x}_${y}.${up(x) ? 'm' : 'y'}${up(y) ? 'm' : 'y'}`][0] + '.', [`${nameOf(t.P[x])} ${up(x) ? 'khỏe' : 'mỏng'} hơn, ${nameOf(t.P[y])} ${up(y) ? 'khỏe' : 'mỏng'} hơn, so với mặt bằng của chính bạn`], [cungRef(t.P[x]), cungRef(t.P[y]), 'tv.tam_phuong']) }));
   return { all, axes, forms, hi, lo, palaces: t.c.palaces.map((p) => palaceEssay(t, p.id, forms, V, kid)) };
 }
 
 // ---------- Bát Tự ----------
 const RING = ['an', 'ty', 'thuc', 'tai', 'quan'], TRU_VI = { year: 'năm', month: 'tháng', day: 'ngày', hour: 'giờ' }, NHOM_VI = { an: 'Ấn', ty: 'Tỷ Kiếp', thuc: 'Thực Thương', tai: 'Tài', quan: 'Quan Sát' };
-export const strengthLevel = (a) => [22, 34, 51, 65].filter((x) => a.support >= x).length;
+export const strengthLevel = (a) => [22, 38, 48, 65].filter((x) => a.support >= x).length;
 /** Dòng chảy năm nhóm: tìm chỗ tắc nhất và chỗ thông nhất. */
 export function flowOf(a) {
   const s = a.share, L = RING.map((g, i) => { const n = RING[(i + 1) % 5], x = s[g], y = s[n]; return { g, n, x, y, k: x >= 24 && y <= 11 ? 'nghen' : x <= 11 && y >= 24 ? 'hut' : x >= 14 && y >= 14 ? 'thong' : null }; });

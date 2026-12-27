@@ -135,3 +135,7 @@ void tenGod; void lifeStage; void dayPillarOf; void LunarUtil;
 test('sinh ở nơi dùng lịch Trung Quốc thì âm lịch tính theo UTC+8, ở Việt Nam thì UTC+7', () => {
   const f = (timezone) => makeBirth({ date: '1985-02-15', time: '12:00', timezone }).lunar; assert.deepEqual([f('Asia/Hong_Kong').month, f('Asia/Ho_Chi_Minh').month], [12, 1]); // Tết 1985: Việt Nam 21/1, Trung Quốc 20/2
 });
+
+test('giờ mặt trời rơi sang canh khác thì báo rõ cả Bát Tự lẫn Tử Vi', () => {
+  const r = buildReport({ date: '1995-11-05', time: '08:50', gender: 'female', lat: 21.03, lng: 105.85 }, {}), c = r.cases.find((x) => x.ref === 'case.gio_mat_troi'); assert.ok(c); assert.deepEqual(c.affects, ['bazi', 'tuvi']); assert.equal(c.options.length, 4); assert.notEqual(c.options[2].result, c.options[3].result);
+});
