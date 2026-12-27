@@ -74,7 +74,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
-| **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
+| **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `ready` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
@@ -534,7 +534,7 @@ Góp ý không chặn, đều ở `tests/luan.test.js`:
 ---
 
 ### T2-1 `feat/bazi-thanh-pha-cuu-ung`
-- **Trạng thái:** `draft` *(đã chốt **Q1**, chờ hoàn tất `T1-4` & `T1-3`)*
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-4`, `T1-3` | **Commit gốc:** *(commit sau `T1-3`)*
 
 #### 1. Mục tiêu
@@ -545,40 +545,59 @@ Bổ sung luận **Thành / Phá / Cứu Ứng** cho Cách cục Nguyệt Lệnh
 - **Cấm sửa:** `a.use.val` (`INV-1`).
 
 #### 3. Quy tắc tính
-- **Nguyên tắc chung:** Không dùng `%` của `E`/`gods` để xét có/không (tránh lỗi #5). Kỵ thần hoặc Cứu thần bắt buộc phải **lộ thiên can** (`year`, `month`, `hour`); chỉ tàng trong chi không đủ kết luận phá. Thần Cứu đang bị hợp (`a.binds`) thì không tính là cứu. Vượng/nhược dùng mốc `48 / 38`; dày/mỏng dùng `24 / 11` như `flowOf`.
+- **Nguyên tắc chung:** Không dùng `%` của `E`/`gods` để xét có/không (tránh lỗi #5). Kỵ thần hoặc Cứu thần bắt buộc phải **lộ thiên can** (`year`, `month`, `hour`); chỉ tàng trong chi không đủ kết luận phá. Thần Cứu đang nằm trong `a.binds` (kể cả `done: true` hợp hóa) thì không tính là cứu. Vượng/nhược dùng mốc `48 / 38`; dày/mỏng dùng `24 / 11` như `flowOf`.
+- **Định nghĩa kề, xung tháng, hợp giải xung:**
+  - **Kề:** hai trụ có chỉ số cách nhau đúng 1 trong `[year=0, month=1, day=2, hour=3]`; với can lộ (loại trụ ngày), cặp kề duy nhất là **năm–tháng**.
+  - **Xung chi tháng:** có bất kỳ chi nào trong 3 trụ còn lại (`year`, `day`, `hour`) tạo `luc_xung` với chi tháng.
+  - **Hợp giải xung:** có trụ khác tạo `luc_hop` hoặc `tam_hop` với chi tháng hoặc với chi đang xung chi tháng.
 - **Bỏ qua (trả `chua_dinh` / không kết luận):** khi `a.use.special` hoặc `cach.bien === true`.
-- **Bảng luật Thành / Phá / Cứu (đã đối chiếu *Tử Bình Chân Thuyên* ch. 9 & 39):**
+- **Bảng luật Thành / Phá / Cứu (đối chiếu nguyên văn *Tử Bình Chân Thuyên* ch. 9 & 39; mỗi Cứu chỉ giải đúng Phá tương ứng):**
 
-| Cách (`cach.id`) | Thành | Phá | Cứu |
+| Cách (`cach.id`) | Thành | Phá (liệt kê từng phá riêng) | Cứu tương ứng cho từng Phá |
 | :--- | :--- | :--- | :--- |
-| **Chính Quan** | Tài hoặc Ấn lộ, chi tháng không bị xung | Thương Quan lộ; chi tháng bị xung; Quan bị hợp | Ấn lộ (với Thương); chi hợp giải xung |
-| **Tài** *(Chính/Thiên)* | Quan lộ; Thực Thương lộ khi thân vượng; Ấn lộ không kề Tài | Tỷ Kiếp lộ khi Tài mỏng; Thất Sát lộ | Thực Thương hoặc Quan lộ (với Kiếp); Thực lộ hoặc hợp Sát (với Sát) |
-| **Ấn** *(Chính/Thiên)* | Quan Sát lộ khi Ấn không dày; Thực Thương lộ khi thân vượng | Tài lộ khi Ấn mỏng; Sát lộ khi thân vượng và Ấn dày | Tỷ Kiếp lộ; Tài bị hợp |
-| **Thực Thần** | Tài lộ; Sát + Ấn lộ (không Tài lộ) | Thiên Ấn lộ; Tài + Sát cùng lộ | Sát hoặc Tài lộ (với Kiêu) |
-| **Thất Sát — Nhánh Ấn** *(xét trước: trợ lực < 48 & Ấn lộ; nguồn ch. 39, mốc 48 app đặt)* | Ấn không bị Tài lộ kề *(Thực Thần lộ không tính phá)* | Tài lộ **kề** Ấn | Tỷ Kiếp lộ; Tài bị hợp |
-| **Thất Sát — Nhánh Thực** *(các ca còn lại)* | Thực Thần lộ, trợ lực ≥ 48 | Tài lộ mà không có Thực lộ; Thực + Ấn cùng lộ | Tài lộ khử Ấn |
-| **Thương Quan** | Tài lộ không Sát lộ; Ấn lộ có gốc khi Thương dày; Sát lộ không Tài lộ | Chính Quan lộ *(trừ Kim sinh tháng Hợi/Tý)*; Tài + Sát cùng lộ; Ấn lộ khi Thương mỏng và thân vượng | Sát bị hợp; Tài thông quan *(Tài lộ không hợp & Thương không lộ kề Quan)*; Ấn chế Thương *(Ấn lộ không hợp & không rơi ca Thương mỏng thân vượng)* |
-| **Dương Nhận** | Quan Sát lộ + (Tài hoặc Ấn lộ), không Thương lộ | Không có Quan Sát lộ | Ấn dày |
-| **Kiến Lộc / Nguyệt Kiếp** | Quan + Tài/Ấn; Tài + Thực Thương; Sát + Thực | Chỉ có Sát + Ấn | Thương hoặc Sát bị hợp |
+| **Chính Quan** | Tài hoặc Ấn lộ, chi tháng không bị xung | (a) Thương Quan lộ; (b) chi tháng bị xung; (c) Quan lộ bị hợp | (a) Ấn lộ; (b) hợp giải xung; (c) không có |
+| **Tài** *(Chính/Thiên)* | Quan lộ; Thực Thương lộ khi thân vượng; Ấn lộ không kề Tài | (a) Tỷ Kiếp lộ khi Tài mỏng; (b) Thất Sát lộ | (a) Thực Thương hoặc Quan lộ; (b) Thực Thần lộ hoặc Sát bị hợp |
+| **Ấn** *(Chính/Thiên)* | Quan Sát lộ khi Ấn không dày; Thực Thương lộ khi thân vượng | (a) Tài lộ khi Ấn mỏng; (b) Sát lộ khi thân vượng và Ấn dày | (a) Tỷ Kiếp lộ hoặc Tài bị hợp; (b) không có |
+| **Thực Thần** | Tài lộ; Sát + Ấn lộ (không Tài lộ) | (a) Thiên Ấn lộ; (b) Tài + Sát cùng lộ | (a) Thất Sát hoặc Tài lộ; (b) Sát bị hợp |
+| **Thất Sát — Nhánh Ấn** *(xét trước: trợ lực < 48 & Ấn lộ; nguồn ch. 39, mốc 48 app đặt)* | Ấn không bị Tài lộ kề *(Thực Thần lộ không tính phá)* | (a) Tài lộ **kề** Ấn | (a) Tỷ Kiếp lộ hoặc Tài bị hợp |
+| **Thất Sát — Nhánh Thực** *(các ca còn lại)* | Thực Thần lộ, trợ lực ≥ 48 | (a) Tài lộ mà không có Thực lộ; (b) Thực + Ấn cùng lộ | (a) không có; (b) Tài lộ khử Ấn |
+| **Thương Quan** | Tài lộ không Sát lộ; Ấn lộ có gốc khi Thương dày; Sát lộ không Tài lộ | (a) Chính Quan lộ *(trừ Kim sinh tháng Hợi/Tý)*; (b) Tài + Sát cùng lộ; (c) Ấn lộ khi Thương mỏng và thân vượng | (a) Tài thông quan *(Tài lộ không hợp & Thương không lộ kề Quan)* hoặc Ấn chế Thương *(Ấn lộ không hợp & không rơi ca Thương mỏng thân vượng)*; (b) Sát bị hợp; (c) không có |
+| **Dương Nhận** | Quan Sát lộ + (Tài hoặc Ấn lộ), không Thương lộ | (a) Không có Quan Sát lộ; (b) Quan Sát lộ gặp Thương/Thực lộ | (a) không có; (b) Ấn lộ và dày (`share.an >= 24`, không bị hợp) |
+| **Kiến Lộc / Nguyệt Kiếp** | Quan + Tài/Ấn; Tài + Thực Thương; Sát + Thực | (a) Không Tài/Quan mà lộ Sát + Ấn; (b) Quan lộ gặp Thương lộ; (c) Tài lộ gặp Sát lộ | (a) không có; (b) Thương bị hợp; (c) Sát bị hợp |
 
-- **Kết luận trạng thái:**
-  - Có Phá, không Cứu → `chua_tron` (*cách chưa trọn* — tránh dùng chữ *"bại"*).
-  - Có Phá và có Cứu → `tron_nho_cuu` (*cách trọn nhờ có cứu*).
-  - Không Phá và khớp Thành → `tron` (*cách trọn*).
+- **Kết luận trạng thái (Cứu khớp 1-1 từng Phá):**
+  - Có ít nhất 1 Phá và **còn ít nhất 1 Phá không có Cứu tương ứng** → `chua_tron` (*cách chưa trọn* — tránh dùng chữ *"bại"*).
+  - Có ít nhất 1 Phá và **mọi Phá đều có Cứu tương ứng** → `tron_nho_cuu` (*cách trọn nhờ có cứu*).
+  - Không có Phá nào và khớp Thành → `tron` (*cách trọn*).
   - Không khớp dòng nào → `chua_dinh`.
-- Đặt kết quả ở **đầu** `links.bazi` (vì `luanText` của chatbot chỉ lấy 6 mục đầu).
+- Đặt kết quả ở **đầu** `links.bazi` (vì `luanText` của chatbot chỉ lấy 6 mục đầu). Với trẻ `<18 tuổi`, vẫn tính `evaluateStructure(a)` nhưng ẩn khỏi `links.bazi` (giống cách cục Tử Vi).
 
 #### 4. Hợp đồng dữ liệu
-`evaluateStructure(a)` trả `{ cachId, state, cited: string[], title, text, why, refs }`.
+`evaluateStructure(a)` trả `{ cachId, state, cited: string[], title, text, why, refs }`. `cited` chứa danh sách mã `godId` cụ thể đã xuất hiện trong kết luận.
 
 #### 5. Chống chồng chéo (`INV-4`)
-Thực hiện triệt tiêu **bên trong `baziLinks(a)`**: trong 9 tổ hợp cũ, bất kỳ tổ hợp nào có **cả hai thần thành viên đều nằm trong `cited`** sẽ bị ẩn; tổ hợp khác giữ nguyên.
+Thực hiện triệt tiêu **bên trong `baziLinks(a)`**: với 9 tổ hợp cũ, định nghĩa rõ cặp 2 thành viên (cụ thể hoặc theo nhóm 5 hành Thập Thần: `thuc_che_sat` = `thuc_than`+`that_sat`, `an_hoa_sat` = `that_sat`+nhóm `an`, `quan_an` = `chinh_quan`+`chinh_an`, `thuc_sinh_tai` = nhóm `thuc`+nhóm `tai`, `tai_sinh_quan` = nhóm `tai`+`chinh_quan`, `thuong_quan_kien_quan` = `thuong_quan`+`chinh_quan`, `tai_pha_an` = nhóm `tai`+nhóm `an`, `ty_doat_tai` = nhóm `ty`+nhóm `tai`, `kieu_doat_thuc` = `thien_an`+`thuc_than`). Tổ hợp bị ẩn khi **cả hai thành viên** đều khớp với `cited` (thành viên nhóm khớp khi có bất kỳ `godId` nào trong `cited` thuộc nhóm đó).
 
 #### 6. Ca biên
 `use.special` | `cach.bien` | Thiếu giờ sinh (3 trụ) | `<18 tuổi` | Kim sinh tháng Hợi/Tý gặp Chính Quan | Thất Sát trợ lực 47 vs 49 | Thần Cứu đang bị hợp trói.
 
 #### 7. Ca mẫu tính tay
-*(Opus 5.6 med điền ≥ 5 ca: Quan gặp Thương có Ấn cứu, Sát Ấn gặp Tài kề, Kim Thủy Thương Quan, Dương Nhận vô Quan Sát, và 1 ca `bien`.)*
+Gọi `buildReport({ date, time, gender: 'male' })`, không nhập tọa độ; ca 11 bỏ `time`. Trụ, cách, can lộ, `a.binds`, `a.support` (trợ lực) đã kiểm bằng node; `state` suy tay từ mục 3. Trừ ca 2, không ca nào có can hợp. Không ca nào có chi tháng bị xung.
+
+| # | Đầu vào | Tứ trụ (năm, tháng, ngày, giờ) | Cách, trợ lực | Lý do | `state` |
+| :-- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 1989-07-11 10:00 | Kỷ Tỵ, Tân Mùi, Nhâm Thân, Ất Tỵ | Chính Quan, 34,0 | Phá: Ất (Thương) lộ giờ. Cứu: Tân (Chính Ấn) lộ tháng, không bị hợp | `tron_nho_cuu` |
+| 2 | 1957-02-26 12:00 | Đinh Dậu, Nhâm Dần, Kỷ Tỵ, Canh Ngọ | Chính Quan, 38,7 | Phá: Canh (Thương) lộ giờ. Đinh (Thiên Ấn) lộ năm nhưng hợp Nhâm ở tháng (có trong `a.binds`) nên không tính cứu | `chua_tron` |
+| 3 | 1983-04-21 02:00 | Quý Hợi, Bính Thìn, Kỷ Mão, Ất Sửu | Thất Sát, 45,1 | Nhánh Ấn. Phá: Quý (Tài) ở năm kề Bính (Ấn) ở tháng. Không Tỷ Kiếp lộ, Tài không bị hợp | `chua_tron` |
+| 4 | 1962-09-24 16:00 | Nhâm Dần, Kỷ Dậu, Ất Sửu, Giáp Thân | Thất Sát, 34,0 | Nhánh Ấn. Phá: Kỷ (Tài) ở tháng kề Nhâm (Ấn) ở năm. Cứu: Giáp (Kiếp Tài) lộ giờ, không bị hợp vì cách Kỷ một trụ | `tron_nho_cuu` |
+| 5 | 1993-12-25 02:00 | Quý Dậu, Giáp Tý, Canh Thìn, Đinh Sửu | Thương Quan, 29,4 | Kim sinh tháng Tý nên Đinh (Chính Quan) lộ không tính phá. Thành: Giáp (Tài) lộ, không Sát lộ | `tron` |
+| 6 | 1969-01-23 18:00 | Mậu Thân, Ất Sửu, Mậu Tuất, Tân Dậu | Thương Quan, 45,7 | Đối chứng ca 5, Nhật Chủ Thổ. Phá: Ất (Chính Quan) lộ. Không Tài, Ấn, Sát lộ nên không có cứu | `chua_tron` |
+| 7 | 1969-06-10 20:00 | Kỷ Dậu, Canh Ngọ, Bính Thìn, Mậu Tuất | Dương Nhận, 36,4 | Phá: không Quan Sát lộ. Ấn chỉ khoảng 4%, không lộ, nên không có cứu | `chua_tron` |
+| 8 | 2006-01-23 10:00 | Ất Dậu, Kỷ Sửu, Nhâm Tý, Ất Tỵ | Chính Quan, `bien`, 43,9 | Tỵ Dậu Sửu đủ cục Kim, khác bản khí Thổ của Sửu. Dừng trước bảng luật, dù Ất (Thương) lộ mà không có Ấn lộ | `chua_dinh` |
+| 9 | 1989-05-10 12:00 | Kỷ Tỵ, Kỷ Tỵ, Canh Ngọ, Nhâm Ngọ | Thất Sát, 47,2 | Dưới 48 và Kỷ (Ấn) lộ nên vào nhánh Ấn. Không Tài lộ; Nhâm (Thực) lộ không tính phá | `tron` |
+| 10 | 2006-01-14 16:00 | Ất Dậu, Kỷ Sửu, Quý Mão, Canh Thân | Thất Sát, 48,6 | Từ 48 trở lên nên vào nhánh Thực. Phá: Ất (Thực) và Canh (Ấn) cùng lộ. Không Tài lộ để khử Ấn | `chua_tron` |
+| 11 | 2001-06-16, thiếu giờ | Tân Tỵ, Giáp Ngọ, Canh Tuất | Chính Quan, 50,0 | Ba trụ. Thành: Giáp (Tài) lộ tháng. Không Thương lộ | `tron` |
+| 12 | 2007-03-18 12:00 | Đinh Hợi, Quý Mão, Tân Hợi, Giáp Ngọ | Thiên Tài, 9,0 | `use.special` loại `tong`, dừng trước bảng luật | `chua_dinh` |
 
 #### 8. Nghiệm thu
 - [ ] Đo phân bố 4 trạng thái (`tron`, `tron_nho_cuu`, `chua_tron`, `chua_dinh`) trên 20.000 lá số ngẫu nhiên (không có trạng thái nào bất thường 0% hoặc > 80%).
