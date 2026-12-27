@@ -133,3 +133,14 @@ hong_loan|dễ rung động và dễ làm người khác rung động, có duyê
 thien_hy|mang không khí vui tới chỗ đông người
 co_than|cần khoảng trời riêng. Ở một mình không làm bạn khổ, chỉ cần người thân hiểu điều đó
 qua_tu|quen tự lo, ít mở lòng. Một người bạn kiên nhẫn đáng quý hơn nhiều cuộc hẹn
+# dieu_hau
+# Can Điều Hầu nằm đâu trong lá số, {can} là tên can
+lo_sach|{can} đã lộ trên thiên can
+lo_vuong|{can} có lộ nhưng đang vướng
+tang_ban|{can} ẩn trong địa chi, ở phần khí chính
+tang_phu|{can} chỉ ẩn nhẹ trong địa chi
+vang|{can} chưa thấy xuất hiện
+gan|{can} lộ ra và gắn với bạn
+gan_vuong|{can} gắn với bạn nhưng còn vướng
+nhat_chu|ngoài chính bạn (Nhật Chủ) ra thì chưa thấy thêm {can}
+khong|chưa thấy ở thiên can ngoài trụ ngày, cũng không ẩn trong địa chi

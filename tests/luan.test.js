@@ -240,3 +240,37 @@ test('cách cục Bát Tự: phiếu bầu và Góc 1 cùng đọc cachCucOf', (
 });
 
 test('các trường trong cach-cuc.txt không kết thúc bằng dấu chấm', () => { for (const [id, v] of Object.entries(CACH)) for (const s of v) assert.ok(!s.endsWith('.'), `${id}: ${s}`); });
+
+test('can Điều Hầu: năm bậc trạng thái theo năm ca tính tay', () => {
+  const of = (date, time) => { const rep = buildReport({ date, time, gender: 'male' }), a = analyzeBazi(rep.east.systems[0].data, rep.birth); return { dh: a.dieuHau, para: () => interpret(rep, { y: 2026 }).bazi.bt_goc[0].paras.at(-1) }; };
+  const T = (s) => { const [tru, cap] = s.split(':'); return { tru, cap }; }, x = (can, muc, lo = [], tang = [], flags = {}) => ({ can, lo, ...flags, tang: tang.map(T), muc });
+
+  const c1 = of('1994-06-05', '18:00'); // Nhâm trùng Nhật Chủ, chỉ có ở trụ ngày (bị loại)
+  assert.deepEqual(c1.dh, [x('Nhâm', 'vang'), x('Tân', 'tang_ban', [], ['year:trung_du', 'day:trung_du', 'hour:ban_khi']), x('Canh', 'tang_phu', [], ['month:trung_du'])]);
+  assert.match(c1.para().text, /ngoài chính bạn \(Nhật Chủ\) ra thì chưa thấy thêm Nhâm; Tân /); assert.doesNotMatch(c1.para().text, /Canh/); assert.match(c1.para().why.join(), /Canh: ẩn ở chi trụ tháng/);
+
+  const c2 = of('1981-08-18', '22:00'); // Bính hợp can khác, Quý hợp Nhật Chủ
+  assert.deepEqual(c2.dh, [x('Bính', 'lo_vuong', ['month'], [], { hop: true }), x('Quý', 'lo_sach', ['hour'], ['day:trung_du'], { hopDm: true }), x('Giáp', 'tang_phu', [], ['hour:trung_du'])]);
+  assert.match(c2.para().text, /Bính có lộ nhưng đang vướng; Quý lộ ra và gắn với bạn/); assert.doesNotMatch(c2.para().text, /hợp mất/);
+
+  const c3 = of('1973-07-12', '16:00'); // Quý bị Kỷ trụ tháng khắc
+  assert.deepEqual(c3.dh.slice(0, 2), [x('Quý', 'lo_vuong', ['year'], ['year:trung_du'], { khac: true }), x('Bính', 'vang')]);
+
+  const c4 = of('1984-09-11', '22:00'); // Nhật Chủ Mậu kề Quý nhưng không tính là khắc
+  assert.deepEqual(c4.dh.slice(0, 2), [x('Bính', 'vang'), x('Quý', 'lo_sach', ['month', 'hour'], ['year:ban_khi'], { hopDm: true })]);
+  assert.match(c4.para().text, /Quý lộ ra và gắn với bạn/);
+
+  const c5 = of('1960-12-18'); // thiếu giờ
+  assert.deepEqual(c5.dh, [x('Đinh', 'vang'), x('Giáp', 'vang'), x('Bính', 'vang')]);
+  assert.match(c5.para().text, /trong ba trụ đã biết: Đinh .*; Giáp /); assert.doesNotMatch(c5.para().text, /Bính/);
+});
+
+test('câu can Điều Hầu chỉ hiện ở bt_goc, ẩn với trẻ em và cách đặc biệt', () => {
+  let kid = 0, special = 0, shown = 0;
+  for (let i = 0; i < 400; i++) {
+    const p = person(1945, 2024), rep = buildReport(p, {}), a = analyzeBazi(rep.east.systems[0].data, rep.birth), L = interpret(rep, { y: 2026 }), n = strings(L.bazi.bt_goc).filter((s) => /can Điều Hầu/.test(s)).length, age = 2026 - +p.date.slice(0, 4);
+    assert.ok(a.dieuHau.length, JSON.stringify(p));
+    if (age < 17 || a.use.special) { assert.equal(n, 0, JSON.stringify(p)); age < 17 ? kid++ : special++; } else if (age > 18) { assert.equal(n, 1, JSON.stringify(p)); shown++; }
+  }
+  assert.ok(kid && special && shown, [kid, special, shown].join());
+});

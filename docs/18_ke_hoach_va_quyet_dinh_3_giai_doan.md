@@ -73,7 +73,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `done` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
-| **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `ready` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
+| **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
@@ -447,7 +447,7 @@ Không có lỗi chặn. Tôi đã đối chiếu 6 bước, `bien`, bảng tàn
 ---
 
 ### T1-3 `feat/bazi-kiem-can-dieu-hau`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-4` | **Commit gốc:** *(commit sau `T1-4`)*
 
 #### 1. Mục tiêu
@@ -504,10 +504,32 @@ Năm ca phủ đủ 5 bậc. Câu ở `bt_goc` chỉ nói 2 can đầu (ca 1: Nh
 - [ ] Qua bộ lọc `STRONG`, không tăng độ dài bài quá 2 câu.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+T1-3 đã làm xong. `tests/luan.test.js` và `tests/snapshot.test.js`: 32 pass, 0 fail. Tôi chưa chạy toàn bộ `npm test`.
+
+**File đổi:** `src/luan/batu.js`, `src/luan/tuvan.js`, `knowledge/luan/tu-van-bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
+`docs/15` đã dựng lại, nội dung không đổi. `git status` vẫn báo M, có vẻ chỉ do khác ký tự xuống dòng (LF/CRLF).
+
+**Số đo mục 8:**
+- 5 ca mẫu đều có phép kiểm và đạt, đủ 5 bậc, ca loại trụ ngày, hợp Nhật Chủ và thiếu giờ.
+- INV-7 khớp tuyệt đối; bộ kiểm `STRONG` đạt; `bt_goc` thêm đúng 1 câu.
+
+**Ba chỗ ticket chưa nêu.** Lẽ ra phải hỏi trước, nhưng tôi đã tạm chọn, bạn xác nhận giúp:
+1. Can lộ nhiều trụ: cờ `hop`, `hopDm`, `khac` bật nếu có ở bất kỳ trụ nào, kể cả khi `muc` là `lo_sach` nhờ một trụ sạch khác.
+2. `khac` lưu dạng `true`, giống `hop`, không ghi trụ nào khắc.
+3. Can vừa hợp Nhật Chủ vừa `lo_vuong`: câu hiển thị là "gắn với bạn nhưng còn vướng".
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+- Không có lỗi chặn. `dieuHauOf` đúng mục 3: loại trụ ngày, `khac` không tính Nhật Chủ và bỏ cặp ngũ hợp, nhiều trụ lộ lấy trụ sạch. `resolveUse` và `elementPower` không bị sửa.
+- Tôi chạy thử khoảng 5.900 lượt lá số (1950–2004, có cả ca thiếu giờ). Mọi tổ hợp cờ và `muc` gặp được đều hợp quy tắc. Các câu in ra để xem (mỗi tổ hợp có can lộ một ca) đều đúng.
+- INV-2, INV-8: đạt, `binds` lấy thẳng từ `elementPower`, không parse văn bản. INV-7: tôi không tự chạy, dựa vào kết quả 74 test đạt của bộ điều phối.
+- `docs/15` không có diff nội dung (chỉ cảnh báo LF/CRLF). Điều này hợp lý vì `tools/bo-luan-mau.js` không in `bt_goc`.
+
+Góp ý không chặn, đều ở `tests/luan.test.js`:
+- Chưa có ca `done: true`. Nên thêm nam 1959-10-14 05:00: Giáp `lo_vuong`, có cả `hop` và `hopDm`, `why` có "hợp hóa sang Thổ".
+- Chưa có ca nhiều trụ lộ mà một trụ vướng, một trụ sạch; ca 4 có cả hai trụ đều sạch. Nên thêm nam 1950-11-14 15:00: Canh ở năm và giờ, `khac: true` nhưng vẫn `lo_sach`.
+- Ca 3 chỉ kiểm `dh`, chưa kiểm lời. Nên thêm assert `why` có "bị can liền kề khắc".
+- Test ẩn với trẻ em bỏ qua tuổi 17 và 18 (tính theo năm), nên chưa kiểm sát ngưỡng `< 18`. Nên thêm hai ca có ngày xem cố định, ngay trước và ngay sau sinh nhật 18.
 
 ---
 
