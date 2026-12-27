@@ -84,7 +84,7 @@ export function baziEssay(a, bz, seed, kid, ageAt, leanOf) {
   if (fl.open) flow.push(say(`${fl.stuck ? 'Bù lại, có một đoạn chảy tốt' : 'Đoạn chảy tốt nhất'}: từ ${NHOM_VI[fl.open.g]} sang ${NHOM_VI[fl.open.n]}. ${sentence(B.dong_chay[fl.open.g + '.thong'][0])}`, [`${pct(fl.open.g)}, ${pct(fl.open.n)}`], [...GREF[fl.open.g], ...GREF[fl.open.n]])); if (!flow.length) flow.push(say(B.deu[0][0] + '.', [RING.map(pct).join(', ')], ['bt.dung_than']));
   out.bt_hanh = [{ title: 'Dòng chảy trong lá số', paras: [baziPortrait(a, bz)[1], ...flow] }];
   const lvl = strengthLevel(a), g1 = Object.entries(a.gods).sort((x, y) => y[1] - x[1])[0][0], need = a.groupOf(u.top), nb = say(`Thần đậm nhất là ${tenGodName(g1)}. ${sentence(B.noi_bat[g1][0])}`, [`${tenGodName(g1)} chiếm ${a.gods[g1].toFixed(0)}% lá số`], ['than.' + g1]), sc = say(`${sentence(B.suc[lvl][0])} ${sentence(B.suc[lvl][1])}`, [`Trợ lực gồm Tỷ Kiếp và Ấn là ${a.support.toFixed(0)}%`], ['bt.nhat_chu', 'goc.phu_uc']), much = RING.filter((g) => g !== need && a.share[g] >= 24 && u.val[a.el[g]] < 0).sort((x, y) => a.share[y] - a.share[x])[0], bo = say(`${sentence(B.boi[need][0])}${much ? ` Ngược lại, ${NHOM_VI[much]} đã dày, nên những việc thuộc nhóm này thêm vào chỉ làm bạn mệt hơn.` : ''}`, [`Hướng Dụng Thần nghiêng về ${u.top}, độ chắc ${u.conf}`], ['bt.dung_than', hr(u.top), ...GREF[need]]);
-  out.bt_goc = [{ title: 'Sức của bạn và cách bồi', paras: kid ? [sc] : [nb, sc, bo] }];
+  out.bt_goc = [{ title: 'Sức của bạn và cách bồi', paras: kid ? [sc] : [nb, sc, bo, ...(u.special ? [] : [dieuHauPara(a)])] }];
   const links = baziLinks(a); out.bt_quanhe = links.length ? links.map((x) => ({ title: x.title, paras: [say(x.text, x.why, x.refs)] })) : [{ title: 'Các trụ khá độc lập', paras: [say('Các chi trong lá số không hợp, không xung nhau rõ. Các mảng đời của bạn vì vậy ít kéo nhau: chuyện nhà không mấy khi ảnh hưởng việc làm, và ngược lại.', [], ['tru.day'])] }];
   const sao = {}; for (const i of (bz.sections.find((s) => s.id === 'bt_thansat')?.items || [])) { const m = /có ở (.*)$/.exec(i.value), id = i.refs[0].split('.')[1]; if (m) (sao[id] ||= { name: i.label.replace(/ \(.*/, ''), at: new Set() }).at.add(...[m[1]]); }
   const TR = { 'trụ năm': 'gốc gác', 'trụ tháng': 'công việc và người trên', 'trụ ngày': 'bản thân và đời sống riêng', 'trụ giờ': 'dự định về sau' }, groups = {};
@@ -93,6 +93,19 @@ export function baziEssay(a, bz, seed, kid, ageAt, leanOf) {
   out.bt_thansat = gs.length ? gs : [{ title: 'Các nhãn có mặt trong lá số', paras: [say('Lá số không mang nhãn nào trong nhóm chính. Điều này không xấu, chỉ là phần luận nên dựa vào các trụ nhiều hơn.', [], ['thansat.thien_at'])] }];
   if (bz.luck) out.bt_daivan = bz.luck.list.filter((l) => +l.to.slice(0, 4) <= bz.luck.list[0].from.slice(0, 4) * 1 + 90).map((l, i, all) => { const e = pillarEffect(a, l.p), n = leanOf('bzLuck', e.v), age = Math.round(ageAt(+l.from.slice(0, 4)) + 5), prev = i ? leanOf('bzLuck', pillarEffect(a, all[i - 1].p).v) : null; return { title: `${l.from.slice(0, 4)} đến ${l.to.slice(0, 4)}, ${l.pillar}`, level: n, paras: [say(age < 18 ? `Quãng tuổi nhỏ, thường đọc thành ${NOI.nhom_tre[a.groupOf(canHanh(l.p.can))][0]}. Hợp với ${NOI.nhom_tre[a.groupOf(canHanh(l.p.can))][1]}.` : `${cap(godLine(e.stem, e.stemGood).text)}. ${sentence(decadeWord(age, n))} ${prev == null || prev === n ? '' : sentence(V(TV.bt.chuyen[n > prev ? 'len' : 'xuong'], 'bl' + i) || '')}`, [`Can ${goodWord(e.stemGood)}, chi ${goodWord(e.branchGood)}`], ['bt.dai_van', 'than.' + e.stem.id, canRef(l.p.can), chiRef(l.p.chi)])] }; });
   return { sections: out, nb, sc, bo, flow, lvl };
+}
+/** Một câu về tối đa hai can Điều Hầu đứng đầu; các can còn lại và trụ chứa nằm ở why. */
+function dieuHauPara(a) {
+  const D = TV.bt.dieu_hau, TEN = { year: 'năm', month: 'tháng', day: 'ngày', hour: 'giờ' }, CAP = { ban_khi: 'khí chính', trung_du: 'khí phụ' };
+  const key = (x) => (x.muc === 'vang' && x.can === CAN[a.dm] ? 'nhat_chu' : x.hopDm ? (x.muc === 'lo_sach' ? 'gan' : 'gan_vuong') : x.muc), line = (x) => D[key(x)][0].replace('{can}', x.can);
+  const where = (x) => {
+    const done = a.binds.find((b) => b.done && (x.lo.includes(b.a) || x.lo.includes(b.b)));
+    const lo = x.lo.length ? [`lộ ở ${join(x.lo.map((n) => 'trụ ' + TEN[n]))}`, x.hopDm && 'hợp với Nhật Chủ nên gắn với bạn', x.hop && 'có chỗ hợp với can khác', done && `hợp hóa sang ${done.hoa}`, x.khac && 'có chỗ bị can liền kề khắc'] : [];
+    const tang = x.tang.map((t) => `ẩn ở chi trụ ${TEN[t.tru]} (${CAP[t.cap]})`);
+    return `${x.can}: ${[...lo, ...tang].filter(Boolean).join(', ') || D.khong[0]}`;
+  };
+  const head = a.dieuHau.slice(0, 2);
+  return say(`Về can Điều Hầu của tháng sinh${a.names.length === 3 ? ', trong ba trụ đã biết' : ''}: ${head.map(line).join('; ')}.`, a.dieuHau.map(where), ['goc.dieu_hau', ...head.map((x) => canRef(CAN.indexOf(x.can)))]);
 }
 const tenGodName = (id) => ({ ty_kien: 'Tỷ Kiên', kiep_tai: 'Kiếp Tài', thuc_than: 'Thực Thần', thuong_quan: 'Thương Quan', chinh_tai: 'Chính Tài', thien_tai: 'Thiên Tài', chinh_quan: 'Chính Quan', that_sat: 'Thất Sát', chinh_an: 'Chính Ấn', thien_an: 'Thiên Ấn' })[id];
 export const decadeWord = (age, level) => TV.bt.doan_doi[`${age < 30 ? 1 : age < 45 ? 2 : age < 60 ? 3 : 4}.${cls(level)}`][0];

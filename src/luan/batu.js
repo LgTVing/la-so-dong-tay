@@ -16,8 +16,24 @@ export function analyzeBazi(bz, birth) {
     : say(`${CAN[P[a].can]} ở trụ ${TRU[a]} và ${CAN[P[b].can]} ở trụ ${TRU[b]} hợp nhau mà chưa hóa, giống hai người mải giữ nhau nên mỗi bên bớt phần sức`, [`Hợp mà ${withDm ? 'có Nhật Chủ tham gia' : support ? 'có can bên cạnh cản' : 'tháng sinh không nâng hành hóa'}, tính còn 60% lực`], ['quanhe.ngu_hop'])));
   const share = Object.fromEntries(Object.entries(el).map(([g, h]) => [g, E[h]])), support = share.ty + share.an, G = (id) => god[id] || 0;
   const root = names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === me)), monthRel = mod(HANH.indexOf(chiHanh(P.month.chi)) - i0, 5);
-  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, notes, birth };
-  a.use = resolveUse(a, bz); return a;
+  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, notes, binds, birth };
+  a.dieuHau = dieuHauOf(a, bz.views.monthly || bz.views.seasonal); a.use = resolveUse(a, bz); return a;
+}
+
+/** Can Điều Hầu nằm đâu trong lá số: lộ (không tính trụ ngày), bị hợp hay bị kề khắc, tàng, và bậc trạng thái. */
+function dieuHauOf({ P, names, binds }, list) {
+  return list.map((can) => {
+    const c = CAN.indexOf(can), lo = names.filter((n) => n !== 'day' && P[n].can === c);
+    const at = lo.map((n) => {
+      const mates = binds.filter((b) => b.a === n || b.b === n).map((b) => (b.a === n ? b.b : b.a)), i = ORDER.indexOf(n);
+      const khac = [ORDER[i - 1], ORDER[i + 1]].some((m) => m && m !== 'day' && P[m] && !mates.includes(m) && HANH[mod(HANH.indexOf(canHanh(P[m].can)) + 2, 5)] === canHanh(c));
+      return { hop: mates.some((m) => m !== 'day'), hopDm: mates.includes('day'), khac };
+    });
+    const tang = names.flatMap((n) => D01.earthly_branches[P[n].chi].hidden_stems.flatMap((h, i) => (h.stem_index === c ? [{ tru: n, cap: i ? 'trung_du' : 'ban_khi' }] : [])));
+    const muc = lo.length ? (at.some((x) => !x.hop && !x.khac) ? 'lo_sach' : 'lo_vuong') : tang.some((x) => x.cap === 'ban_khi') ? 'tang_ban' : tang.length ? 'tang_phu' : 'vang';
+    const flags = Object.fromEntries(['hop', 'hopDm', 'khac'].filter((k) => at.some((x) => x[k])).map((k) => [k, true]));
+    return { can, lo, ...flags, tang, muc };
+  });
 }
 
 /** Hướng Dụng Thần: ba góc nhìn cùng bỏ phiếu cho năm hành, kèm độ đồng thuận. */
