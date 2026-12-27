@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import iz from 'iztro';
 import lj from 'lunar-javascript';
 import * as T from '../src/core/time.js';
-import { calcBazi, tenGod, lifeStage, voidBranches, dayPillarOf } from '../src/core/bazi.js';
+import { calcBazi, tenGod, lifeStage, voidBranches, dayPillarOf, cachCucOf } from '../src/core/bazi.js';
 import { calcTuVi, tuviTiming, yearOverlay } from '../src/core/tuvi.js';
 import { dayInfo } from '../src/core/trachnhat.js';
 import { D10, palaceOf, maiHoaByNumbers, lucHao } from '../src/core/kinhdich.js';
 import { calcWestern, houseCusps, longitude, transits } from '../src/core/western.js';
 import { lifePaths, pinnacles, nameNumbers } from '../src/core/numerology.js';
 import { buildReport, buildTiming, makeBirth, InputError } from '../src/core/report.js';
-import { CHI, pillarName } from '../src/core/util.js';
+import { CAN, CHI, pillarName } from '../src/core/util.js';
 
 const { astro } = iz, { Solar, LunarUtil } = lj;
 const G = '甲乙丙丁戊己庚辛壬癸', Z = '子丑寅卯辰巳午未申酉戌亥';
@@ -138,4 +138,54 @@ test('sinh ở nơi dùng lịch Trung Quốc thì âm lịch tính theo UTC+8, 
 
 test('giờ mặt trời rơi sang canh khác thì báo rõ cả Bát Tự lẫn Tử Vi', () => {
   const r = buildReport({ date: '1995-11-05', time: '08:50', gender: 'female', lat: 21.03, lng: 105.85 }, {}), c = r.cases.find((x) => x.ref === 'case.gio_mat_troi'); assert.ok(c); assert.deepEqual(c.affects, ['bazi', 'tuvi']); assert.equal(c.options.length, 4); assert.notEqual(c.options[2].result, c.options[3].result);
+});
+
+// ---------- T1-4: cách cục một nguồn ----------
+// [ca, ngày giờ, tứ trụ, id, can, lo, bien]
+const CACH_CA = [
+  ['1a', '1990-06-12 16:00', 'Canh Ngọ, Nhâm Ngọ, Mậu Thân, Canh Thân', 'duong_nhan_cach', 'Kỷ', false, false],
+  ['1b', '1990-06-12 08:00', 'Canh Ngọ, Nhâm Ngọ, Mậu Thân, Bính Thìn', 'thien_an_cach', 'Bính', true, false],
+  ['1c', '1990-06-12 10:00', 'Canh Ngọ, Nhâm Ngọ, Mậu Thân, Đinh Tỵ', 'chinh_an_cach', 'Đinh', true, false],
+  ['1d', '1998-06-10 20:00', 'Mậu Dần, Mậu Ngọ, Mậu Tý, Nhâm Tuất', 'chinh_an_cach', 'Đinh', false, false],
+  ['2a', '1990-01-13 12:00', 'Kỷ Tỵ, Đinh Sửu, Mậu Dần, Mậu Ngọ', 'nguyet_kiep_cach', 'Kỷ', true, false],
+  ['2b', '1990-01-13 18:00', 'Kỷ Tỵ, Đinh Sửu, Mậu Dần, Tân Dậu', 'thuong_quan_cach', 'Tân', true, true],
+  ['2c', '1990-01-13 22:00', 'Kỷ Tỵ, Đinh Sửu, Mậu Dần, Quý Hợi', 'chinh_tai_cach', 'Quý', true, false],
+  ['3a', '1990-02-09 08:00', 'Canh Ngọ, Mậu Dần, Ất Tỵ, Canh Thìn', 'nguyet_kiep_cach', 'Giáp', false, false],
+  ['3b', '1990-02-09 20:00', 'Canh Ngọ, Mậu Dần, Ất Tỵ, Bính Tuất', 'nguyet_kiep_cach', 'Giáp', false, true],
+  ['4a', '1995-04-13 12:00', 'Ất Hợi, Canh Thìn, Giáp Tuất, Canh Ngọ', 'thien_tai_cach', 'Mậu', false, false],
+  ['4b', '1995-04-13 18:00', 'Ất Hợi, Canh Thìn, Giáp Tuất, Quý Dậu', 'chinh_an_cach', 'Quý', true, false],
+  ['4c', '1995-04-13 08:00', 'Ất Hợi, Canh Thìn, Giáp Tuất, Mậu Thìn', 'thien_tai_cach', 'Mậu', true, false],
+  ['5', '1992-04-18 12:00', 'Nhâm Thân, Giáp Thìn, Giáp Tý, Canh Ngọ', 'thien_tai_cach', 'Mậu', false, true],
+  ['6', '1990-02-08 12:00', 'Canh Ngọ, Mậu Dần, Giáp Thìn, Canh Ngọ', 'kien_loc_cach', 'Giáp', false, false],
+];
+
+test('cách cục: ca mẫu tính tay, Góc 1 đọc cùng một object', () => {
+  for (const [ca, when, tru, id, can, lo, bien] of CACH_CA) {
+    const [date, time] = when.split(' '), bz = buildReport({ date, time, gender: 'male' }).east.systems[0].data, c = bz.cachCuc;
+    assert.equal(['year', 'month', 'day', 'hour'].map((n) => pillarName(bz.P[n])).join(', '), tru, ca);
+    assert.deepEqual([c.id, CAN[c.can], c.lo, c.bien], [id, can, lo, bien], ca);
+    assert.equal(c.godId, tenGod(bz.P.day.can, c.can).id, ca);
+    assert.ok(c.reason, ca);
+    assert.deepEqual(bz.views.items[0].refs, ['goc.cach_cuc', 'cachcuc.' + id], ca);
+  }
+});
+
+test('cách cục: ca biên Mậu–Thìn, Thổ sinh Tỵ Ngọ, thiếu giờ', () => {
+  const tru = (s) => { const [can, chi] = s.split(' '); return { can: CAN.indexOf(can), chi: CHI.indexOf(chi) }; };
+  const of = (y, m, d, h) => { const c = cachCucOf({ year: tru(y), month: tru(m), day: tru(d), hour: tru(h) }, ['year', 'month', 'day', 'hour']); return [c.id, CAN[c.can], c.lo]; };
+  assert.deepEqual(of('Ất Hợi', 'Canh Thìn', 'Mậu Tý', 'Canh Thân'), ['chinh_quan_cach', 'Ất', true]);
+  assert.deepEqual(of('Quý Hợi', 'Canh Thìn', 'Mậu Tý', 'Canh Thân'), ['chinh_tai_cach', 'Quý', true]);
+  assert.deepEqual(of('Canh Thân', 'Canh Thìn', 'Mậu Tý', 'Canh Thân'), ['nguyet_kiep_cach', 'Mậu', false]);
+  assert.deepEqual(of('Canh Thân', 'Tân Tỵ', 'Mậu Tý', 'Canh Thân'), ['kien_loc_cach', 'Mậu', false]);
+  assert.deepEqual(of('Canh Thân', 'Nhâm Ngọ', 'Kỷ Sửu', 'Canh Ngọ'), ['kien_loc_cach', 'Kỷ', false]);
+  assert.deepEqual(of('Bính Thân', 'Giáp Ngọ', 'Kỷ Sửu', 'Canh Ngọ'), ['chinh_an_cach', 'Bính', true]);
+  // Mậu–Tỵ ở bước 1: Ấn lộ, hoặc đủ hỏa cục thì lấy bản khí Bính
+  assert.deepEqual(of('Đinh Mão', 'Ất Tỵ', 'Mậu Tý', 'Canh Thân'), ['chinh_an_cach', 'Đinh', true]);
+  assert.deepEqual(of('Bính Tý', 'Quý Tỵ', 'Mậu Tý', 'Canh Thân'), ['thien_an_cach', 'Bính', true]);
+  assert.deepEqual(of('Canh Dần', 'Tân Tỵ', 'Mậu Ngọ', 'Nhâm Tuất'), ['thien_an_cach', 'Bính', false]);
+  // Lộ cả Bính lẫn Đinh thì ưu tiên Đinh
+  assert.deepEqual(of('Bính Thân', 'Giáp Ngọ', 'Mậu Tý', 'Đinh Tỵ'), ['chinh_an_cach', 'Đinh', true]);
+  const bz = buildReport({ date: '1990-06-12', gender: 'male' }).east.systems[0].data;
+  assert.equal(bz.P.hour, null);
+  assert.deepEqual([bz.cachCuc.id, CAN[bz.cachCuc.can], bz.cachCuc.lo], ['duong_nhan_cach', 'Kỷ', false]);
 });

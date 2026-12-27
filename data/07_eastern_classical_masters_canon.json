@@ -173,7 +173,8 @@
     { "id": "thuong_quan_cach", "ten_god": "Thương Quan", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cần Ấn tinh phối Thương (Thương Quan Phối Ấn) hoặc sinh Tài hóa khí." },
     { "id": "thien_an_cach", "ten_god": "Thiên Ấn", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cần Tài tinh chế bớt tính cô khắc hoặc Thiên Tài điều hòa." },
     { "id": "kien_loc_cach", "ten_god": "Tỷ Kiên (Lộc)", "category": "parallel_structure", "rule": "Thân dễ vượng: ưu tiên Quan Sát, Tài tinh hoặc Thực Thương tiết tú." },
-    { "id": "duong_nhan_cach", "ten_god": "Kiếp Tài (Nhận)", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cực cần Thất Sát hoặc Chính Quan chế ngự (Dương Nhận Giá Sát)." }
+    { "id": "duong_nhan_cach", "ten_god": "Kiếp Tài (Nhận)", "category": "four_challenging_ni_yong", "rule": "Nghịch dụng: cực cần Thất Sát hoặc Chính Quan chế ngự (Dương Nhận Giá Sát)." },
+    { "id": "nguyet_kiep_cach", "ten_god": "Kiếp Tài (Nguyệt Kiếp)", "category": "parallel_structure", "rule": "Xếp chung với Kiến Lộc: xét Quan Sát, Tài, Thực Thương." }
   ],
   "tam_menh_thong_hoi_core_8_shen_sha": {
     "thien_at_quy_nhan_by_stem": {

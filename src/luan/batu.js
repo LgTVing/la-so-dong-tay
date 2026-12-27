@@ -16,7 +16,7 @@ export function analyzeBazi(bz, birth) {
     : say(`${CAN[P[a].can]} ở trụ ${TRU[a]} và ${CAN[P[b].can]} ở trụ ${TRU[b]} hợp nhau mà chưa hóa, giống hai người mải giữ nhau nên mỗi bên bớt phần sức`, [`Hợp mà ${withDm ? 'có Nhật Chủ tham gia' : support ? 'có can bên cạnh cản' : 'tháng sinh không nâng hành hóa'}, tính còn 60% lực`], ['quanhe.ngu_hop'])));
   const share = Object.fromEntries(Object.entries(el).map(([g, h]) => [g, E[h]])), support = share.ty + share.an, G = (id) => god[id] || 0;
   const root = names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === me)), monthRel = mod(HANH.indexOf(chiHanh(P.month.chi)) - i0, 5);
-  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, commanderShown: names.some((n) => n !== 'day' && P[n].can === cmd.can), notes, birth };
+  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, notes, birth };
   a.use = resolveUse(a, bz); return a;
 }
 
@@ -34,9 +34,9 @@ function resolveUse(a, bz) {
     // Điều hầu
     const mb = P.month.chi, cold = [11, 0, 1].includes(mb), hot = [5, 6, 7].includes(mb), list = bz.views.monthly || bz.views.seasonal, dh = {}; list.forEach((c, i) => { const h = canHanh(CAN.indexOf(c)); dh[h] = Math.max(dh[h] || 0, [1, 0.6, 0.35][i] || 0.2); }); const need = cold ? 'Hỏa' : hot ? 'Thủy' : null, lack = need && a.E[need] < 15; if (lack) dh[need] = (dh[need] || 0) + 0.5;
     vote('Điều hầu', cold || hot ? (lack ? 1.1 : 0.7) : 0.45, dh, `Can ${CAN[a.dm]} sinh tháng ${CHI[mb]}, Cùng Thông Bảo Giám nhắc ${join(list)}${lack ? `. Tháng ${cold ? 'lạnh' : 'nóng'} mà ${need} mỏng nên góc này nặng hơn` : ''}`, ['goc.dieu_hau', `dieuhau.${slug(CAN[a.dm])}.${chiKey(mb)}`]);
-    // Cách cục: ưu tiên can cầm lệnh lộ ra thiên can
-    const lead = a.commanderShown && canHanh(a.cmd.can) !== a.me ? a.cmd.can : D01.earthly_branches[mb].hidden_stems[0].stem_index, g = tenGod(a.dm, lead), M = { chinh_quan: { tai: 0.8, an: 0.9 }, chinh_tai: { thuc: 0.9, quan: 0.6 }, thien_tai: { thuc: 0.9, quan: 0.6 }, chinh_an: { quan: 0.9, ty: 0.3 }, thuc_than: { tai: 1 }, that_sat: weak ? { an: 1, thuc: 0.3 } : { thuc: 1, an: 0.3 }, thuong_quan: weak ? { an: 1 } : { tai: 1 }, thien_an: { tai: 0.9, quan: 0.3 }, ty_kien: { quan: 0.8, tai: 0.6, thuc: 0.6 }, kiep_tai: { quan: 1, thuc: 0.5 } }[g.id];
-    vote('Cách cục', a.commanderShown ? 0.8 : 0.6, M, `Lệnh tháng ứng với ${g.name_vi}${a.commanderShown ? ', can cầm lệnh lại lộ ra thiên can nên rõ hơn' : ''}. Tử Bình Chân Thuyên hướng về ${join(Object.keys(M).map((k) => GROUP[k]))}`, ['goc.cach_cuc', 'than.' + g.id]);
+    // Cách cục: đọc cachCucOf ở core, cùng nguồn với Góc 1
+    const cc = bz.cachCuc, g = tenGod(a.dm, cc.can), M = { chinh_quan: { tai: 0.8, an: 0.9 }, chinh_tai: { thuc: 0.9, quan: 0.6 }, thien_tai: { thuc: 0.9, quan: 0.6 }, chinh_an: { quan: 0.9, ty: 0.3 }, thuc_than: { tai: 1 }, that_sat: weak ? { an: 1, thuc: 0.3 } : { thuc: 1, an: 0.3 }, thuong_quan: weak ? { an: 1 } : { tai: 1 }, thien_an: { tai: 0.9, quan: 0.3 }, ty_kien: { quan: 0.8, tai: 0.6, thuc: 0.6 }, kiep_tai: { quan: 1, thuc: 0.5 } }[cc.id === 'nguyet_kiep_cach' ? 'ty_kien' : cc.godId];
+    vote('Cách cục', cc.lo ? 0.8 : 0.6, M, `Cách theo lệnh tháng ứng với ${g.name_vi}${cc.lo ? ', can làm cách lộ ra thiên can nên rõ hơn' : ''}. Tử Bình Chân Thuyên hướng về ${join(Object.keys(M).map((k) => GROUP[k]))}`, ['goc.cach_cuc', 'cachcuc.' + cc.id, 'than.' + cc.godId]);
   }
   const mx = Math.max(...Object.values(V).map(Math.abs), 1e-9), val = Object.fromEntries(HANH.map((h) => [h, V[h] / mx])), rank = [...HANH].sort((x, y) => val[y] - val[x]), top = rank[0], agree = views.filter((v) => v.top === top).length;
   return { val, top, second: val[rank[1]] > 0.25 ? rank[1] : null, avoid: rank.slice(3).reverse().filter((h) => val[h] < -0.15), views, agree, special, conf: special ? 'thấp' : agree >= 2 ? 'khá' : 'vừa' };

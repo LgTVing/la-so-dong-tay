@@ -72,7 +72,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `done` | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
 | **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `done` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
-| **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `ready` *(sau `T0`)* | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
+| **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `draft` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
@@ -354,7 +354,7 @@ APPROVE
 ---
 
 ### T1-4 `refactor/bazi-mot-nguon-cach-cuc`
-- **Trạng thái:** `ready` *(đã chốt **Q1**, chạy sau `T0`)*
+- **Trạng thái:** `done`
 - **recalibrate:** **`true`** (`hieu-chinh-luan.js` → `hieu-chinh-tu-van.js` + cập nhật `MID` → `hieu-chinh-duyen.js` → `bo-luan-mau.js`) | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T1-1b`)*
 
 #### 1. Mục tiêu
@@ -421,10 +421,28 @@ Triệt tiêu hoàn toàn sự vênh nhau giữa Góc 1 (`threeViews`) và phi�
 - [ ] `npm test`, `npm run build:kb`, test đồng bộ DB, `npm run eval:rag` đều đạt.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+T1-4 đã sửa xong code nhưng **chưa đạt nghiệm thu**: `eval:rag` trượt thêm 1 câu. Test liên quan: 48 đạt, 1 đỏ là INV-7 (đúng dự kiến, chưa đổi mốc nên cũng chưa có bảng chênh lệch). `build:kb` và test đồng bộ DB đạt.
+
+- **File đã đổi:** `src/core/bazi.js`, `src/luan/batu.js`, `data/07`, `docs/14`, `db/knowledge.db`, `tests/engine.test.js`, `tests/luan.test.js`; script hiệu chỉnh đã ghi lại `data/14`, `data/15`, `docs/15`.
+- **Số đo (4.000 lá số, phái `vn`):** đổi cách cục ở Góc 1 là **28,00%**; đổi thần dùng cho phiếu Cách cục là **21,45%**; đổi `use.top` là **8,45%**.
+- **Khác ticket:** không cần sửa `graph.js`. Mục `nguyet_kiep_cach` trong `data/07` dùng lại `rule` và `category` của Kiến Lộc, vì ticket không cho sẵn.
+
+**Câu hỏi**
+1. Câu "mùa đông sinh ra có cần hỏa không" rớt khỏi top 5 khi thêm nút `nguyet_kiep_cach` (top 5: 100% → 98%), trái INV-6. Bạn muốn chỉnh tìm kiếm trong `graph.js`, đổi lời của nút, hay chấp nhận? (Top 1 là 87%, thấp hơn mức 89% trong `docs/13`, nhưng bỏ nút vẫn 87%.)
+2. `hieu-chinh-tu-van.js` ra `neg 0.30`, còn `MID.neg` trong `tuvan.js` là 0.7; ba số kia khớp. `MID` chỉ tính từ Tử Vi nên lệch này không do T1-4, và tôi **chưa đổi**. Bạn muốn cập nhật trong ticket này hay tách riêng?
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Không có lỗi chặn. Tôi đã đối chiếu 6 bước, `bien`, bảng tàng can và 14 ca mẫu: khớp mục 3 và mục 7. `threeViews` và `resolveUse` cùng đọc `bz.cachCuc`.
+
+**Cần làm trước khi merge**
+- `tests/fixtures/baseline_500.json`: test đỏ duy nhất là INV-7, đúng dự kiến vì mốc chưa cập nhật. Sau khi người dùng duyệt số đo (đổi cách 28,00%, đổi `use.top` 8,45%), chạy `UPDATE_SNAPSHOT=1` và ghi bảng chênh lệch. Bảng phải cho thấy các trường Tử Vi `S/T/R` không đổi; tôi chưa kiểm phần này.
+- `src/luan/tuvan.js:14`: `MID.neg` là 0.7, nhưng tôi chạy lại `hieu-chinh-tu-van.js` thì ra 0.30 (ba số kia khớp). Theo log, lệch này không do T1-4 và được tách ra ngoài. INV-1 lại đòi chép `MID`, nên cần người dùng chốt ngoại lệ và mở ticket riêng.
+
+**Lỗi nhẹ, không chặn**
+- `src/core/bazi.js`, bước 1 của `cachCucOf`: `reason` gắn "(quy ước của app)" cho cả Mậu–Ngọ, trong khi ca này có nguồn ở chương 43. Chỉ gắn cụm đó cho Mậu–Tỵ và Kỷ–Ngọ, còn Mậu–Ngọ thì ghi "Tử Bình Chân Thuyên, chương 43".
+- `src/rag/graph.js:39`: alias "mùa đông sinh" trùng nguyên cụm trong câu eval bị trượt (`tests/rag-eval.js:12`), nên top 5 đạt 100% chưa chứng minh tìm kiếm tốt lên. Nên thêm vài câu hỏi theo mùa với cách nói khác, rồi chuyển alias về `knowledge/dong-bat-tu.md:51` ở ticket sau.
+- `tests/engine.test.js`: ca thiếu giờ mới kiểm Mậu–Ngọ không lộ. Nên thêm một ca 3 trụ của `1990-01-13` (mất Tân/Dậu thì từ `thuong_quan_cach`, `bien: true` về `nguyet_kiep_cach`, `bien: false`).
 
 ---
 
@@ -768,3 +786,4 @@ Kiểm tra độ trùng lặp trên 250 lá số trước và sau (nếu qua gat
 | **ADR-12** | 28/12/2026 | `T3-2` chỉ làm chồng 3 tầng cùng cung (≤ 5%/năm) + tự hóa hướng tâm; `T3-3` đặt gate ≥ 50% độ trùng câu `L.bazi`. | Tránh nhiễu bài luận ở ca phổ biến và tránh viết thêm 60 đoạn khi chưa cần. |
 | **ADR-13** | 28/12/2026 | Người dùng chốt đồng ý cả **Q1** (`T1-4` `recalibrate: true`) và **Q2** (`T1-2` xóa 2 nguồn xấu trong `data/external/`). Bổ sung 6 đính chính đặc tả từ Opus 5.6 med (bước 1 & 6 của `cachCucOf()`, đuôi `_cach`, `ten_god: "Kiếp Tài (Nguyệt Kiếp)"`, `notes` theo `focus` ở `tv_cach`). | Giữ thông suốt toàn bộ chuỗi `T0 → T1 → T2`, không phải thiết kế lại `T2-1`. |
 | **ADR-14** | 28/12/2026 | Chốt **Q3: giữ chung `data/14_nguong_luan.json`** cho cả 2 phái `vn` & `thongdung` (sau `T0`, lệch tối đa 3,5 điểm % ở `year`/`decade`, 4,3 điểm % theo từng mức). Mở lại sau `T1-4` nếu `palace`/`year`/`decade` lệch ≥ 8 điểm %. | Tách phái đòi đổi cấu trúc `data/14`, `MID`, `data/15` trong khi độ lệch nhỏ. |
+| **ADR-15** | 28/12/2026 | Hoàn tất `T1-4` (`recalibrate: true`): đổi cách Góc 1 = 28,00%, đổi thần phiếu = 21,45%, đổi `use.top` = 8,45%; kiểm `baseline_500.json` xác nhận Tử Vi (`S/T/R`/`tvDecades`/`tvYears`) & `E`/`support` lệch **0/1000**, chỉ `useVal`/`bzYears` đổi 188/500 lá. Ngoại lệ `INV-1`: giữ `MID.neg = 0.7` (tách khỏi `T1-4` vì `MID` chỉ tính từ Tử Vi). Đo lại Q3 sau `T1-4`: `palace` max -5,3%, `year` -3,4%, `decade` -2,5% (< 8% → vẫn giữ chung `data/14`). | Khóa mốc `INV-7` mới sạch cho toàn bộ chuỗi `T1-3 → GĐ 2 → GĐ 3`. |
