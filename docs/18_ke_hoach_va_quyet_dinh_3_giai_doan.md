@@ -1,0 +1,717 @@
+# 18. Kế Hoạch Triển Khai 3 Giai Đoạn, Hệ Thống Ticket & Nhật Ký Quyết Định
+
+Tài liệu này là bản chốt thống nhất sau phiên trao đổi kiến trúc giữa **Antigravity** và **Claude Opus 5.6 (`--effort medium`)** (phiên `b0450517-50ff-4afc-ae02-91989b5743d8`, ngày 28/12/2026). Mục tiêu cốt lõi là triển khai 3 giai đoạn nâng cấp **không gây sai lệch toán học, không lệch ngưỡng phân vị, không tự mâu thuẫn giữa các tầng dữ liệu đan xen**.
+
+---
+
+## 1. Quy trình làm việc & Phân vai Model
+
+| Vai trò | Model / Cấu hình CLI | Trách nhiệm |
+| :--- | :--- | :--- |
+| **Tư duy hệ thống, chốt logic, viết ca mẫu, review diff & test** | `claude-opus-5-6` (`--effort medium`) + Antigravity | Chốt đặc tả ticket, viết mục 7 (ca mẫu tính tay) trước khi giao code, kiểm tra `INV-1..8`, duyệt diff & kết quả đo. |
+| **Code & triển khai sản phẩm** | `claude-sonnet-5-6` (`--effort high`) | Triển khai đúng phạm vi file của ticket ở trạng thái `ready`, chạy lệnh kiểm thử, điền mục 9 (báo cáo kết quả). |
+
+**Luật giao việc bắt buộc:**
+1. Chỉ giao code cho Sonnet 5.6 high khi ticket ở trạng thái `ready` và đã có đầy đủ **mục 7 (ca mẫu tính tay ≥ 3 ca)**.
+2. **Gặp bất kỳ ca biên nào ticket chưa nêu, Sonnet dừng và hỏi lại Opus/người dùng — tuyệt đối không tự chọn quy ước.**
+3. Mỗi lượt chỉ 1 bên ghi file để tránh đè nhau; bên còn lại rà diff độc lập.
+4. Mọi thay đổi quyết định trong quá trình triển khai phải cập nhật ngay vào mục **Nhật ký quyết định (ADR)** cuối file này.
+
+---
+
+## 2. Các Quyết Định Của Người Dùng (Chốt & Chờ)
+
+| # | Quyết định | Ảnh hưởng | Khuyến nghị chung |
+| :--- | :--- | :--- | :--- |
+| **Q1** | **Có cho `T1-4` được phép hiệu chỉnh lại điểm Dụng Thần (`recalibrate: true`) không?** | `T1-4` thống nhất một nguồn Cách cục duy nhất giữa `bazi.js` và `batu.js`, nên một tỷ lệ lá số sẽ đổi tên cách & đổi `use.top`. | **ĐÃ CHỐT: Đồng ý (28/12/2026)** — báo cáo `%` lá số đổi cách & đổi `use.top` trước khi merge. |
+| **Q2** | **Có xóa 2 nguồn xấu trong `data/external/` ở `T1-2` không?** (`hf/yeji-jami-consultation` và phần Nghê Hải Hạ trong `renhuai-ziwei-doushu`) | `data/external/` nằm trong `.gitignore` nên xóa xong không khôi phục từ Git được. Script `tools/doi-chieu-ngoai.js` không dùng 2 nguồn này. | **ĐÃ CHỐT: Đồng ý xóa (28/12/2026)**. |
+| **Q3** | **Có tách ngưỡng `data/14_nguong_luan.json` theo 2 phái (`vn` / `thongdung`) không?** | Đã đo 4.000 lá số ở `T0`: lệch tối đa 3,5 điểm % ở `year`/`decade`, 4,3 điểm % ở từng mức (`palace`/`tvYear` tối đa 5,9 điểm % ở mốc 30%). | **ĐÃ CHỐT (Opus 5.6 med, 28/12/2026): Giữ chung `data/14`**. Đo lại sau `T1-4`; chỉ tách nếu `palace`, `year` hoặc `decade` lệch **≥ 8 điểm %** ở bất kỳ mốc nào. |
+
+---
+
+## 3. Mười Lỗ Hổng Nền Đã Phát Hiện Khi Rà Mã Nguồn
+
+| # | Vấn đề phát hiện | Vị trí | Ticket xử lý |
+| :--- | :--- | :--- | :--- |
+| 1 | 14 file đang sửa dở chưa commit (gồm cả `data/14`, `data/15`), chưa có mốc sạch để so "không đổi điểm". | `git status` | `T0` |
+| 2 | **Hai định nghĩa Cách cục khác nhau:** `threeViews` lấy bản khí tháng, `resolveUse` lấy can cầm lệnh nếu lộ. | `src/core/bazi.js:133`, `src/luan/batu.js:38` | `T1-4` |
+| 3 | **Câu luận sai logic:** Giáp sinh tháng Thìn, Ất cầm lệnh và lộ → `lead` lùi về Mậu nhưng lời vẫn ghi *"can cầm lệnh lại lộ ra"* và vẫn ăn trọng số `0.8`. | `src/luan/batu.js:38-39` | `T1-4` |
+| 4 | **Can cầm lệnh có thể không có trong tàng can `data/01`:** Tý/Nhâm, Mão/Giáp, Ngọ/Bính, Dậu/Canh, Hợi/Mậu. | `data/08`, `data/01` | `T1-4` |
+| 5 | **Lệch `E` và `gods` khi can hợp hóa:** `E` đổi theo hành hóa, `gods` giữ can cũ; `baziLinks` lại trộn hai số này. | `src/core/bazi.js:123`, `src/luan/batu.js:85-94` | `T2-1` (không dùng `%` để xét có/không) |
+| 6 | **Ngưỡng `data/14` chỉ đo cho phái `vn`**, `thongdung` đang dùng chung. | `tools/hieu-chinh-luan.js:14` | `T0` (đo độ lệch) |
+| 7 | **`MID` phải chép tay**, vì `tools/hieu-chinh-tu-van.js` chỉ in ra console. | `src/luan/tuvan.js:14` | `INV-1` |
+| 8 | **Trigger trong `data/07` lệch luật code** ở nhiều cách hơn 2 cách ban đầu (thêm Tử Phủ Triều Viên, Phủ Tướng Triều Viên, Cơ Nguyệt Đồng Lương). Chatbot đọc `data/07`, UI đọc code. | `src/rag/graph.js:45`, `src/core/tuvi.js:105-108` | `T1-1a` (rà cả 12 cách) |
+| 9 | **Code đọc ngược dữ liệu từ chuỗi câu chữ** bằng regex/chuỗi (dễ vỡ khi sửa lời). | `tuvan.js:88`, `tuvi.js:73`, `web/luan.js:19`, `index.js:95`, `ngay.js` | `INV-8` |
+| 10 | **Chưa có test tự động so `db/knowledge.db` với `buildGraph()`** (dễ quên `npm run build:kb`). | `tests/` | `T0` |
+
+> **Lưu ý phạm vi ảnh hưởng:** `luc-hao.js` và `ky-mon.js` dùng thang điểm độc lập, không phụ thuộc `a.use.val`. Ngược lại, `ngay.js` và `duyen.js` **có** dùng `pillarEffect`, `a.use.top` và ngưỡng `palace`, nên mọi ticket `recalibrate: true` bắt buộc phải hiệu chỉnh lại cả `duyen`.
+
+---
+
+## 4. Tám Ràng Buộc Bất Biến Chống Sai Lệch (System Invariants)
+
+- **INV-1 (Tách tầng tính điểm vs tầng diễn giải):** Không ticket nào được thay đổi `elementPower`, `commander`, `a.use.val`, `selfPower`, `T[b]`, `R[b]`, `formOf`, `MID`, `SELF`, `strengthLevel`, `flowOf`, `pillarEffect`, `daiHanReading`, `yearTuVi`, `pairEast` trừ khi ticket ghi rõ `recalibrate: true`. Khi `recalibrate: true`, bắt buộc chạy đủ chuỗi: `tools/hieu-chinh-luan.js` → `tools/hieu-chinh-tu-van.js` (chép tay `MID` vào `tuvan.js`) → `tools/hieu-chinh-duyen.js` → `tools/bo-luan-mau.js` (`docs/15`).
+- **INV-2 (Nguồn sự thật duy nhất — Single Source of Truth):** Mỗi quy tắc khớp (cách cục, thần sát, điều hầu, thành/phá/cứu, bộ sao) chỉ cài đặt tại **một nơi** ở `src/core/` hoặc 1 hàm chuẩn ở `src/luan/`. UI, `luanText` (chatbot), và `src/rag/graph.js` đọc cùng một nguồn.
+- **INV-3 (Đo tần suất trước khi lọc `cover` & tách 2 phái):** Thống kê độ hiếm luôn đo trên **20.000 lá số ngẫu nhiên × 2 phái (`vn`, `thongdung`)** từ hàm khớp thô *trước khi* áp dụng `cover`. Đổi cấu trúc `tan_suat` phải cập nhật đồng bộ `src/core/tuvi.js`, `src/rag/graph.js`, `tests/luan.test.js` và `tools/hieu-chinh-cach-cuc.js`.
+- **INV-4 (Không tự mâu thuẫn & triệt tiêu tại gốc):** Khi lớp luận sâu hơn kết luận một cấu trúc (ví dụ Thành/Phá/Cứu ở `T2-1`), việc triệt tiêu tổ hợp trùng ý phải thực hiện **ngay bên trong `baziLinks`** (vì cả `index.js` lẫn `tuvan.js` đều gọi `baziLinks`).
+- **INV-5 (Toán học biên thời gian & so diff trên field):** Không giả định trụ ngày/tháng/năm bất biến khi đổi giờ (vì 23:00 `ziAt23`, ranh tiết khí, giờ mặt trời thật khác giờ đồng hồ). Đồng thời `seed` chọn câu có chứa trụ giờ (`index.js:92`), nên **tuyệt đối không so diff bằng văn bản**, phải so trên field có cấu trúc.
+- **INV-6 (An toàn văn phong, trẻ em & đồng bộ RAG):** Mọi văn bản tiếng Việt mới phải qua `STRONG`; trích dẫn Hán văn phải có người duyệt thủ công; `<18 tuổi` không lộ nội dung nghề/tiền/đôi lứa/cách cục; `refs` tồn tại trong `buildGraph()`; `db/knowledge.db` khớp 0 lệch; `npm run eval:rag` không trượt thêm câu nào so với baseline 46 câu.
+- **INV-7 (Ảnh chụp số — Numerical Snapshot):** Bộ kiểm định cố định **500 lá số seed chuẩn × 2 phái** (có pha trộn ca thiếu giờ, thiếu giới tính, có tọa độ) lưu `use.val`, `S/T/R`, `pillarEffect`, `yearTuVi`, `pairEast`. Mọi ticket `recalibrate: false` phải khớp ảnh chụp số **tuyệt đối 100%**.
+- **INV-8 (Chỉ đọc field có cấu trúc):** Code mới không dùng regex hay so chuỗi câu văn tiếng Việt để rút ngược dữ liệu; luôn truyền object/field có cấu trúc từ tầng lõi.
+
+---
+
+## 5. Tổng Quan Lộ Trình 12 Ticket
+
+Thứ tự thực hiện chuẩn:
+`T0 → T1-1a → T1-1b → T1-2 → T1-4 → T1-3 → T2-1 → T2-3 → T2-2 → T3-1 → T3-2 → T3-3`
+
+| Mã | Nhánh | Giai đoạn | `recalibrate` | Phụ thuộc | Trạng thái | Tóm tắt |
+| :--- | :--- | :--- | :---: | :--- | :---: | :--- |
+| **T0** | `chore/chot-baseline-va-snapshot` | Nền | `false` | — | `done` | Test & commit mốc 14 file (`0d488a1`), tạo ảnh chụp số `INV-7` (500 lá × 2 phái), test đồng bộ DB, đo lệch `vn` vs `thongdung`. |
+| **T1-1a** | `fix/tuvi-cach-cuc-va-tan-suat` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa `FOCUS` Điền Trạch (cả `notes` & `tv_cach`), `hinh_tu_giap_an`, rà 12 cách `data/07`, 3 nhóm `cover`, đo `tan_suat` 2 phái trước khi ẩn. |
+| **T1-1b** | `fix/than-sat-va-trung-lap-ui` | GĐ 1 | `false` | `T1-1a` | `draft` | Khử lặp chi Thần Sát, sắp thứ tự trụ, gộp câu Mệnh Vô chính diệu, lọc `inLetter` ở `web/luan.js`, xóa dấu `.` thừa, comment 5d. |
+| **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `ready` *(sau `T0`)* | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
+| **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `ready` *(sau `T0`)* | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
+| **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `draft` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
+| **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `draft` *(đã chốt Q1, chờ `T1-4`)* | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
+| **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
+| **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
+| **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
+| **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
+| **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `draft` *(có gate)* | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
+
+---
+
+## 6. Chi Tiết Từng Ticket
+
+---
+
+### T0 `chore/chot-baseline-va-snapshot`
+- **Trạng thái:** `done`
+- **recalibrate:** `false` | **Phụ thuộc:** không | **Commit gốc:** `0d488a1`
+
+#### 1. Mục tiêu
+Khóa mốc baseline sạch và dựng lưới kiểm soát sai lệch tự động (`INV-7` ảnh chụp số + test đồng bộ `db/knowledge.db`) trước khi bất kỳ ticket nào sửa logic.
+
+#### 2. Phạm vi
+- **Được sửa:** `tests/snapshot.test.js` *(mới)*, `tests/fixtures/baseline_500.json` *(mới)*, `tests/rag-sync.test.js` *(mới)*, `tools/hieu-chinh-luan.js` *(thêm cờ `--dry --school`)*, và commit 14 file hiện có sau khi `npm test` xanh.
+- **Cấm sửa:** Không sửa logic trong `src/` hay dữ liệu trong `data/` (trừ khi `npm test` hiện tại bị đỏ thì phải báo và sửa trước khi chụp).
+
+#### 3. Quy tắc tính
+- Chạy `npm test` trên 14 file đang sửa trước; chỉ commit mốc khi pass 100%.
+- Sinh bộ 500 lá số seed cố định × 2 phái (`vn`, `thongdung`), trong đó có: ~10% thiếu giờ sinh, ~10% thiếu giới tính, ~25% có tọa độ địa lý (kích hoạt giờ mặt trời thật).
+- Lưu ảnh chụp JSON gồm: `use.val`, `S/T/R` (12 cung), `pillarEffect` (5 năm), `yearTuVi` (5 năm), `pairEast` (50 cặp).
+- Chạy `node tools/hieu-chinh-luan.js --dry --school thongdung` để đo độ lệch phân vị giữa `vn` và `thongdung` làm căn cứ trả lời **Q3**.
+
+#### 4. Hợp đồng dữ liệu
+- File `tests/fixtures/baseline_500.json`: có trường `commit`, `seed`, `count`, `records`.
+- Test đồng bộ DB: chạy `buildGraph()`, so từng nút trong `db/knowledge.db` (số lượng, `what`, `reading`, `note`, `quote`, `problems.dup`, `problems.missing`).
+
+#### 5. Chống chồng chéo
+Không thay đổi lời văn hay công thức luận giải.
+
+#### 6. Ca biên
+Thiếu giờ | thiếu giới tính | có tọa độ (`lat/lng`) | hai phái `vn` & `thongdung` | ngày sát 23h và sát tiết khí phải xuất hiện trong bộ 500 lá số.
+
+#### 7. Ca mẫu tính tay
+- 1 lá số có giờ + giới tính + tọa độ (kiểm khớp cả Bát Tự, Tử Vi, `S/T/R`, `yearTuVi`).
+- 1 lá số thiếu giờ (kiểm không lỗi khi `T` null).
+- 1 lá số làm lệch `knowledge.db` giả lập (test đồng bộ DB phải fail đúng lỗi).
+
+#### 8. Nghiệm thu
+- [x] `npm test` xanh 100% trước khi commit 14 file nền (`0d488a1`, 58/58 pass) và sau T0 (**61/61 pass**, 94s).
+- [x] `tests/snapshot.test.js` (500 lá × 2 phái, 449 có `tvDecades`, 51 thiếu giờ) và `tests/rag-sync.test.js` chạy trong `npm test` và pass.
+- [x] Có bảng báo cáo độ lệch phân vị `vn` vs `thongdung` từ `--dry --school thongdung` và đối chứng `--dry` phái `vn` chênh `= 0` ở cả 32 dòng.
+- [x] Ghi lại mốc `npm run eval:rag` baseline (46 câu: 87% hạng 1, 100% top-5, MRR 0.93, 96% top-12).
+
+#### 9. Sonnet báo lại
+- **File tạo/sửa:** `tests/snapshot.test.js` (mới), `tests/fixtures/baseline_500.json` (mới, 660.498 bytes, commit mốc `0d488a1`), `tests/rag-sync.test.js` (mới, kiểm đủ `title/what/reading/note/quote/aliases/school/system/source` + toàn bộ cạnh), `tools/hieu-chinh-luan.js` (thêm `--dry`, `--school`, chặn ghi khi phái ≠ `vn` không có `--dry`). Không đụng `src/`, `data/`, `knowledge/`, `web/`.
+- **Đối chứng phái `vn` (`--dry`, 4.000 lá số):** cột chênh = `0` ở cả 32 dòng; mean và sd khớp `data/14`.
+- **Chênh lệch `thongdung` vs `data/14` (`--dry --school thongdung`, 4.000 lá số):** `palace` 7.6/24.7/65.2/89.5; `tvDecade` 8.0/25.6/65.7/88.7; `tvYear` 7.0/24.1/65.9/88.3 (lệch tối đa 5,9 điểm % ở mốc 30%); `year` 8.3/26.5/65.8/87.6; `decade` 8.6/27.6/66.5/88.1.
+- **Mốc `npm run eval:rag` (46 câu, bản dùng thật + đồ thị):** Hạng 1 `87%`, Trong 5 `100%`, MRR `0.93`, Đủ ý trong 12 `96%`.
+- **Khác ticket / lưu ý:** Lưu thêm `E`, `support`, `tvDecades` theo review Opus (kiểm chứng 100% trường cũ `useVal/tv/bzYears/tvYears/pairs` không đổi); gọi trực tiếp `analyzeBazi`, `analyzeTuVi`, `baziYear`, `yearTuVi`, `daiHanReading` (chạy 6,1 giây); `r6` cộng `+ 0` tránh `-0`.
+
+#### 10. Opus review
+- **Đợt 1 — `REQUEST_CHANGES`** (28/12/2026, Opus 5.6 med): yêu cầu chặn ghi `--school != vn` khi thiếu `--dry`, so thêm `aliases/school/system/source` ở `rag-sync.test.js`, thêm `E/support/tvDecades` vào `snapshot.test.js`, chạy đủ `npm test` + `--dry vn` chênh = 0 + điền mục 9.
+- **Đợt 2 — `APPROVE`** (28/12/2026, Opus 5.6 med): xác nhận đủ 3 sửa đổi, fixture đủ 500 lá (449 có `tvDecades`, 51 thiếu giờ), `--dry` phái `vn` chênh `= 0`, `npm test` 61/61 pass. **Q3 chốt:** giữ chung `data/14`, đo lại sau `T1-4` (mở lại nếu `palace/year/decade` lệch ≥ 8 điểm %). Mở khóa `T1-1a`.
+
+---
+
+### T1-1a `fix/tuvi-cach-cuc-va-tan-suat`
+- **Trạng thái:** `ready` *(chạy ngay sau `T0`)*
+- **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T0`)*
+
+#### 1. Mục tiêu
+Khắc phục các sai lệch logic của 49 Cách cục Tử Vi (nhầm cung Điền Trạch sang Mệnh, `hinh_tu_giap_an` quét ngoài tam phương, lệch `trigger` ở `data/07`, trùng ý ở `cover`, và đo `tan_suat` chuẩn cho 2 phái trước khi ẩn).
+
+#### 2. Phạm vi
+- **Được sửa:** `src/core/tuvi.js`, `src/luan/tuvi.js`, `data/07_eastern_classical_masters_canon.json`, `data/16_cach_cuc_tu_vi.json`, `tools/hieu-chinh-cach-cuc.js`, `src/rag/graph.js`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
+- **Cấm sửa:** `selfPower`, `T[b]`, `analyzeBazi`, `data/14_nguong_luan.json`, `data/15_nguong_duyen.json`.
+
+#### 3. Quy tắc tính
+- **Cung mục tiêu `FOCUS`:** `nguyet_sinh_thuong_hai` và `nhat_nguyet_chieu_bich` dùng `focus = dien`; các cách còn lại dùng `focus = me`. Tính danh sách sát tinh trong tam phương tứ chính của `focus` và `voided` tại `focus`. Riêng điều kiện khớp của `nhat_nguyet_giap_menh` vẫn kiểm `voided` tại `me`.
+- **`hinh_tu_giap_an`:** Thêm `&& quad.includes(p['Thiên Tướng'])` và sửa `why` cho khớp. Trong `data/07`, bỏ vế *"hoặc giáp kẹp"* (chứng minh toán học: `liem = tv+4`, `tuong = 8−tv`, hiệu `2*tv−4` luôn chẵn, không thể kề nhau).
+- **Rà khớp 12 cách trong `data/07`:** Đối chiếu và đồng bộ `trigger` giữa `data/07` và `src/core/tuvi.js`:
+  - `tu_phu_trieu_vien`: bỏ vế Tuần/Triệt/Sát.
+  - `phu_tuong_trieu_vien`: bỏ vế Không/Kiếp, đổi *"miếu vượng"* thành *"từ Đắc trở lên"*.
+  - `nhat_nguyet_tinh_minh`: bỏ dải chi *"Dần–Ngọ"*, *"Thân–Tý"* (vì Nguyệt ở Thân là Vượng ở `vn` nhưng Lợi ở `thongdung`).
+  - `cu_nhat_dong_cung`, `co_cu_dong_lam`: thêm *"trong tam phương tứ chính của Mệnh"*.
+  - `co_nguyet_dong_luong`: thống nhất chữ cho khớp code (không lệch điều kiện thật).
+  - `ma_dau_doi_kiem`: đồng bộ theo code `me === 6 && p['Kình Dương'] === 6`, giữ tên 3 sao Tham/Sát/Phá trong ngoặc ghi chú để không mất cạnh `gom_sao` ở `graph.js:98`.
+- **3 nhóm `cover` (sau khi khớp thô):**
+  - `quan_than_khanh_hoi` → ẩn `ta_huu_giap_menh`, `ta_huu_dong_cung`
+  - `tu_phu_dong_cung` → ẩn `tu_phu_trieu_vien`
+  - `minh_chau_xuat_hai` → ẩn `nhat_nguyet_tinh_minh`
+  - Bỏ `loc_hop_uyen_uong` khỏi `cover` (ghi comment lý do: điều kiện `!loc.every((b) => b === me)` đã tự loại trừ sẵn).
+- **Tách hàm khớp thô & đo `tan_suat`:** Xuất hàm `matchRawPatterns(c)` (chưa áp `cover`). `tools/hieu-chinh-cach-cuc.js` đo trên 20.000 lá số cho cả `vn` và `thongdung` bằng `matchRawPatterns`, ghi `tan_suat: { vn: {...}, thongdung: {...} }` vào `data/16_cach_cuc_tu_vi.json`, cập nhật `metadata.note`. Sửa `tests/luan.test.js:95` đọc theo cấu trúc 2 phái.
+
+#### 4. Hợp đồng dữ liệu
+- Mỗi phần tử trong `chart.patterns` có `focus: { id, name, sat: string[], voided: boolean }` và `notes` được sinh riêng từ `focus` của từng cách (không dùng chung `notes` cố định của Mệnh cho mục `tv_cach` ở `src/core/tuvi.js:159`).
+- `src/luan/tuvi.js` → `cachPara()` đọc trực tiếp `x.focus` (không dò chuỗi `notes[0].startsWith('Có')`, tuân thủ `INV-8`), đổi *"nhìn vào Mệnh"* / *"Mệnh có Tuần hoặc Triệt"* thành *"nhìn vào cung ${x.focus.name}"* / *"Cung ${x.focus.name} có Tuần hoặc Triệt"* khi `x.focus.id !== 'menh'`.
+- `src/core/tuvi.js` đọc `D16.tan_suat[c.school]?.[x.id] ?? null`.
+- `src/rag/graph.js` nêu cả 2 tỷ lệ `vn` và `thongdung` (hoặc 1 số nếu bằng nhau).
+
+#### 5. Chống chồng chéo
+3 nhóm `cover` ngăn trùng ý ngay trong `findPatterns`. Thứ tự hiển thị sắp theo `rate` tăng dần (hiếm trước) theo đúng phái đang chọn.
+
+#### 6. Ca biên
+Hai phái (`vn`, `thongdung`) | cách cục Điền Trạch có sát tinh ở Mệnh nhưng sạch ở Điền Trạch (và ngược lại) | `<18 tuổi` không hiện cách cục | `D16.tan_suat` khi tool chạy từ cấu trúc cũ sang cấu trúc mới.
+
+#### 7. Ca mẫu tính tay *(Opus 5.6 med — phải chạy kiểm vị trí sao trước khi sửa code)*
+Gọi `calcTuVi({ lunar, h, gender: 'male' }, { school })`, `leap: false`. Chi: Tý=0..Hợi=11. Mọi ca đều Thủy Nhị Cục. Không ghi phái = đúng cho cả 2 phái.
+
+- **Ca 1 (Sát tinh ở Mệnh, Điền Trạch sạch):** Âm 8/2/1990, giờ Ngọ (`h=6`); dương `1990-03-04 12:00`. Mệnh Dậu(9), Điền Tý(0), Tử Vi Tỵ(5), Thái Âm Tý(0); Kình 9, Đà 7, Hỏa 7, Linh 9, Kiếp 5, Không 5.
+  - `nguyet_sinh_thuong_hai`: `focus = { id: 'dien_trach', sat: [], voided: false }`.
+  - `sat_pha_tham`: `focus = { id: 'menh', sat: [Kình Dương, Linh Tinh, Địa Kiếp, Địa Không], voided: false }`.
+- **Ca 2 (Mệnh sạch, sát tinh ở Điền Trạch):** Âm 8/5/1985, giờ Dậu (`h=9`); dương `1985-06-25 18:00`. Mệnh 9, Điền 0, Tử Vi 5, Thái Âm 0; Kình 4, Đà 2, Linh 7, Kiếp 8, Không 2; Hỏa 6 (`vn`) hoặc 0 (`thongdung`).
+  - `nguyet_sinh_thuong_hai`: `focus.sat = [Kình Dương, Hỏa Tinh, Địa Kiếp]`, `voided = false`.
+  - `sat_pha_tham`: `focus.sat = []`, `voided = false`.
+- **Ca 2b (Điền Trạch gặp Tuần, Mệnh không):** Âm 8/5/1975, giờ Dậu (`h=9`); dương `1975-06-17`. Tuần 0, 1; Triệt 6, 7.
+  - `nguyet_sinh_thuong_hai`: `sat` như Ca 2, `voided = true`; `sat_pha_tham`: `voided = false`.
+- **Ca 3 (`hinh_tu_giap_an` trong vs ngoài `quad`):** Âm 2/1/1998 (`1998-01-29`), Tử Vi 2, Liêm Trinh = Thiên Tướng = Kình Dương = Ngọ(6).
+  - 3a. Giờ Thìn (`h=4`): Mệnh Tuất(10), `quad = {10, 2, 6, 4}` (Ngọ là Tài Bạch) → **CÓ cách**; `focus.sat = [Kình Dương, Đà La]`.
+  - 3b. Giờ Mão (`h=3`): Mệnh Hợi(11), `quad = {11, 3, 7, 5}` (Ngọ là Tật Ách) → **KHÔNG có cách**.
+- **Ca 4 (`cover` — `raw = matchRawPatterns(c)`, `hiện = c.patterns`):**
+  - 4a. Âm 2/1/1998, Tý (`h=0`): Mệnh 2; Tử Vi, Thiên Phủ 2 → raw có `tu_phu_dong_cung` + `tu_phu_trieu_vien` → hiện `tu_phu_dong_cung`, ẩn `tu_phu_trieu_vien`.
+  - 4b. Âm 10/8/1997, Dần (`h=2`): Mệnh 7 trống; Nhật 3, Nguyệt 11 → raw có `minh_chau_xuat_hai` + `nhat_nguyet_tinh_minh` → hiện `minh_chau_xuat_hai`, ẩn `nhat_nguyet_tinh_minh`. (`focus.sat`: `[Kình Dương, Hỏa Tinh, Địa Kiếp]` ở `vn`, `[Kình Dương, Địa Kiếp]` ở `thongdung`).
+  - 4c. Âm 12/4/1997, Tuất (`h=10`): Mệnh, Tử Vi, Tả, Hữu 7 → hiện `quan_than_khanh_hoi`, ẩn `ta_huu_dong_cung`.
+  - 4d. Âm 12/3/1997, Dậu (`h=9`): Mệnh, Tử Vi 7; Tả 6, Hữu 8 → hiện `quan_than_khanh_hoi`, ẩn `ta_huu_giap_menh`.
+- **Ca 5 (Rà `data/07`):** Âm 2/2/1998, Sửu (`h=1`; `1998-02-28 02:00`). Mệnh 2, Thiên Phủ 2, Thiên Tướng 6, Địa Không 10 → CÓ `phu_tuong_trieu_vien` (trigger cũ ghi nhầm không gặp Không/Kiếp); `focus.sat`: `[Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không]` ở `vn`, `[Kình Dương, Hỏa Tinh, Địa Không]` ở `thongdung`.
+
+#### 8. Nghiệm thu
+- [ ] `node tools/hieu-chinh-cach-cuc.js` chạy xong, cả 49 cách có `tan_suat.vn > 0` và `tan_suat.thongdung > 0`.
+- [ ] `npm test` pass (gồm test mới: Điền Trạch không nhắc sát tinh Mệnh; `hinh_tu_giap_an` thuộc `quad`; 3 nhóm `cover` không hiện song song; kiểm `tan_suat > 0` cả 2 phái).
+- [ ] `INV-7` ảnh chụp số khớp tuyệt đối 100%.
+- [ ] `npm run build:kb`, test đồng bộ DB pass, `npm run eval:rag` không tụt câu nào.
+- [ ] Cập nhật `docs/14_luan_giai.md` (1 dòng về `cover` và đo 2 phái) và tạo lại `docs/15_bo_luan_mau.md`.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T1-1b `fix/than-sat-va-trung-lap-ui`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-1a` | **Commit gốc:** *(commit sau `T1-1a`)*
+
+#### 1. Mục tiêu
+Khắc phục các lỗi hiển thị và lặp câu đã phát hiện ở Thần Sát Bát Tự, Mệnh Vô chính diệu, Tab Luận giải và dấu câu `cach-cuc.txt`.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/core/bazi.js`, `src/luan/tuvan.js`, `src/luan/index.js`, `web/luan.js`, `knowledge/luan/cach-cuc.txt`, `tests/luan.test.js`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
+- **Cấm sửa:** Không sửa bảng tra `data/17`, không sửa công thức chấm điểm.
+
+#### 3. Quy tắc tính
+- `src/core/bazi.js:95`: khử trùng chi cho nhánh `day_stem`: `what = [...new Set(hit.map((n) => CHI[P[n].chi]))].join(', ')`. Giữ nguyên định dạng `→ có ở trụ...` và trả thêm field có cấu trúc `pillars: hit` trên item (chuẩn bị cho `INV-8`).
+- `src/luan/tuvan.js:88-91`: sắp mảng `at` ở dòng 90 theo thứ tự `Object.keys(TR)` (`trụ năm → trụ tháng → trụ ngày → trụ giờ`).
+- `src/luan/tuvan.js:38`: khi Mệnh Vô chính diệu mượn 2 sao từ Thiên Di, đoạn đầu viết *"Mệnh mượn A và B từ cung đối diện, nên những nét này thường hiện rõ khi bạn ra ngoài. Phần A trong bạn: ..."*; đoạn thứ hai chỉ mở *"Phần B trong bạn: ..."*.
+- `src/luan/tuvan.js`: thêm 1 dòng comment giải thích lý do **không** gắn `luan.mua.*` và `luan.chandung.*` vào `refs` (tránh lặp nguyên văn ở panel `(i)`, giữ chip liên quan ở `openNotes` khi `< 3` refs, tránh lộ nội dung người lớn cho trẻ em).
+- `src/luan/index.js` + `web/luan.js:52`: gắn cờ `inLetter: true` theo `id` cho đúng cách cục đã đưa lên thư mở đầu; `web/luan.js` lọc `!x.inLetter` ở mục Mạch nối (không lọc trong `tuviLinks` để giữ nguyên cho `luanText` của chatbot).
+- `knowledge/luan/cach-cuc.txt:51`: bỏ dấu `.` thừa ở cuối dòng `cu_hoa_kinh`.
+
+#### 4. Hợp đồng dữ liệu
+- Mỗi mục cách cục trong `L.links.tuvi` có thêm `cachId` và `inLetter: boolean`.
+- Mỗi dòng trong `knowledge/luan/cach-cuc.txt` không kết thúc bằng dấu `.`.
+
+#### 5. Chống chồng chéo
+Tab Luận giải không in lặp cách cục của thư mở đầu, nhưng vẫn giữ các cách cục khác (kể cả cách nặng lời) ở mục Mạch nối.
+
+#### 6. Ca biên
+Trẻ em `<18` (`letter` rỗng → `inLetter` luôn `false`) | Mệnh Vô chính diệu mượn 1 sao vs 2 sao | Thần Sát xuất hiện ở cả trụ năm và trụ giờ | Thiếu giờ sinh (3 trụ).
+
+#### 7. Ca mẫu tính tay
+- `1970-10-15 09:30` nam: Thái Cực Quý Nhân hiện `Tuất, Thìn → có ở trụ năm, trụ tháng, trụ ngày` (không lặp `Tuất, Tuất`).
+- 1 lá số Mệnh Vô chính diệu mượn 2 sao: câu mở đầu chỉ xuất hiện 1 lần.
+- 1 lá số có 2+ cách cục (gồm 1 cách nhẹ lên thư, 1 cách nặng): mục Mạch nối ở Tab Luận giải ẩn đúng cách lên thư, vẫn giữ cách nặng.
+
+#### 8. Nghiệm thu
+- [ ] `npm test` pass (thêm test: Thần Sát không lặp chi & đúng thứ tự trụ; `inLetter` không lặp ở Mạch nối; các trường `CACH` không kết thúc bằng dấu `.`).
+- [ ] `INV-7` ảnh chụp số khớp tuyệt đối 100%.
+- [ ] `npm run build:kb`, test đồng bộ DB pass, `npm run eval:rag` không tụt, tạo lại `docs/15_bo_luan_mau.md`.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T1-2 `chore/don-du-lieu-ngoai-va-docs16`
+- **Trạng thái:** `ready` *(đã chốt **Q2**, chạy sau `T0`)*
+- **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T0`)*
+
+#### 1. Mục tiêu
+Đính chính nhận xét chưa chính xác về `for-bazi` trong `docs/16_danh_gia_du_lieu_ngoai.md` và xóa 2 nguồn không nên dùng trong `data/external/` (đã chốt Q2).
+
+#### 2. Phạm vi
+- **Được sửa:** `docs/16_danh_gia_du_lieu_ngoai.md`, `data/external/manifest.json`, `data/external/README.md`, và xóa `data/external/datasets/huggingface/tellang__yeji-jami-consultation/` và phần Nghê Hải Hạ (`research/`, `docs/tianji-ziwei/`, `lib/nihai/`) trong `data/external/classics/renhuai-ziwei-doushu/`.
+- **Cấm sửa:** Không xóa `bazi-qa`, `cardmove`, `wikisource`, `kanripo-sanming-tonghui`, `youngzs-xuanxue`, hay `renhuai/lib/ziwei/patterns*.ts`.
+
+#### 3. Quy tắc tính
+- Sửa mục 2 của `docs/16`: chuyển `for-bazi` sang mục 3 (hoặc ghi rõ chỉ là 23–27 mục tóm tắt hiện đại, trường `原文` là lời diễn lại, không có Thành/Bại/Cứu Ứng và không có 60 Nhật Trụ — **không trích như cổ văn**).
+- Sửa mục 4.4 của `docs/16`: ghi chú đổi hướng từ *"gợi ý giờ sinh bằng mốc sự kiện"* sang *"so sánh các giờ sinh"* (khớp `T2-2`).
+
+#### 4. Hợp đồng dữ liệu
+`node tools/doi-chieu-ngoai.js` phải chạy nguyên vẹn (116/116 BaziQA, 24/24 tiết khí, 19/22 giờ mặt trời thật).
+
+#### 5. Chống chồng chéo
+Không ảnh hưởng code chạy app.
+
+#### 6. Ca biên
+Máy không có `data/external/` (trên Render) vẫn chạy app bình thường.
+
+#### 7. Ca mẫu tính tay
+Chạy `node tools/doi-chieu-ngoai.js` trước và sau dọn dẹp: kết quả giống hệt nhau.
+
+#### 8. Nghiệm thu
+- [ ] `node tools/doi-chieu-ngoai.js` đạt nguyên vẹn 116/116, 24/24, 19/22.
+- [ ] `npm test` xanh, `INV-7` khớp 100%.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T1-4 `refactor/bazi-mot-nguon-cach-cuc`
+- **Trạng thái:** `ready` *(đã chốt **Q1**, chạy sau `T0`)*
+- **recalibrate:** **`true`** (`hieu-chinh-luan.js` → `hieu-chinh-tu-van.js` + cập nhật `MID` → `hieu-chinh-duyen.js` → `bo-luan-mau.js`) | **Phụ thuộc:** `T0` | **Commit gốc:** *(commit sau `T1-1b`)*
+
+#### 1. Mục tiêu
+Thống nhất **một nguồn duy nhất** để xác định Cách cục Bát Tự (`cachCucOf()` ở `src/core/bazi.js`) cho cả `threeViews`, `resolveUse` và `T2-1`, sửa triệt để 3 lỗi đang có (`threeViews` ≠ `resolveUse`, Giáp-tháng-Thìn nói sai, Ất-tháng-Dần bị gắn nhầm Dương Nhận).
+
+#### 2. Phạm vi
+- **Được sửa:** `src/core/bazi.js`, `src/luan/batu.js`, `data/07_eastern_classical_masters_canon.json`, `data/14_nguong_luan.json`, `data/15_nguong_duyen.json`, `src/luan/tuvan.js` *(chỉ `MID` nếu đổi)*, `src/rag/graph.js`, `tests/engine.test.js`, `tests/luan.test.js`, `tests/fixtures/baseline_500.json` *(cập nhật sau duyệt)*, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
+- **Cấm sửa:** Không sửa Tử Vi (`src/core/tuvi.js`, `src/luan/tuvi.js`).
+
+#### 3. Quy tắc tính (`cachCucOf(P, names)` — dừng ở bước khớp đầu tiên)
+Định nghĩa: **"lộ"** xét thiên can ở trụ `year`, `month`, `hour` (không tính trụ `day`). Ở các bước 2–6, can lộ phải nằm trong `D01.earthly_branches[mb].hidden_stems`. **Riêng bước 1** chỉ cần Bính/Đinh có ở thiên can trụ `year`, `month`, `hour` (vì Ngọ không tàng Bính và Tỵ không tàng Đinh trong `data/01`).
+Quy ước `id`: dùng đuôi `_cach` khớp `data/07` (`duong_nhan_cach`, `kien_loc_cach`, `nguyet_kiep_cach`, `chinh_an_cach`, `thien_an_cach`, `chinh_quan_cach`, `that_sat_cach`, `chinh_tai_cach`, `thien_tai_cach`, `thuc_than_cach`, `thuong_quan_cach`); `godId` giữ dạng `kiep_tai`, `ty_kien`, `chinh_an`...
+
+1. **Ca đặc biệt Nhật Chủ Thổ sinh Tỵ/Ngọ (`Mậu–Ngọ`, `Mậu–Tỵ`, `Kỷ–Ngọ`):** Nếu Bính hoặc Đinh có ở thiên can năm/tháng/giờ, hoặc địa chi hội đủ tam hợp `Dần–Ngọ–Tuất` → lấy **Ấn cách** (`chinh_an_cach` / `thien_an_cach` theo can lộ, ưu tiên Đinh; nếu chỉ đủ hỏa cục mà không lộ thì lấy bản khí Đinh/Bính, `lo: false`). Nếu không → rơi tiếp xuống bước 3–4 (bảng Nhận/Lộc). *(Nguồn: Mậu–Ngọ theo Chương 43 Tử Bình Chân Thuyên; 2 ca kia suy tương tự — ghi rõ là quy ước app).*
+2. **Bản khí tháng là Tỷ Kiên hoặc Kiếp Tài ở 4 tháng Mộ (`Thìn`, `Tuất`, `Sửu`, `Mùi`):** Nếu có tàng can khác (không phải Tỷ/Kiếp) lộ thiên can → lấy can lộ có trọng số cao nhất làm Cách *(Chương 16)*.
+3. Khớp `S.duong_nhan_by_yang_stem[dm] === mb`: trả `id: 'duong_nhan_cach'`, `can` = tàng can Tỷ/Kiếp nặng nhất của tháng (Mậu–Ngọ: Kỷ; các ca dương can khác: bản khí), `lo` = `can` đó có lộ ở năm/tháng/giờ không.
+4. Khớp `S.loc_than_by_stem[dm] === mb`: trả `id: 'kien_loc_cach'`, `can` = tàng can Tỷ/Kiếp nặng nhất của tháng (Mậu–Tỵ: Mậu; Kỷ–Ngọ: Kỷ; các ca khác: bản khí), `lo` = `can` đó có lộ không.
+5. Bản khí tháng còn lại là Tỷ/Kiếp (gồm cả `Mậu–Sửu/Mùi` và các âm can gặp Kiếp Tài): trả `id: 'nguyet_kiep_cach'`, `can` = tàng can Tỷ/Kiếp nặng nhất của tháng, `lo` = `can` đó có lộ không.
+6. **Các tháng còn lại:**
+   - Bản khí tháng lộ → lấy bản khí (`lo: true`).
+   - Nếu không, lấy tàng can lộ có trọng số cao nhất trong `data/01` **và bỏ qua tàng can thuộc Tỷ/Kiếp** (tránh ca `Giáp–Thìn` lộ `Ất` thành Kiếp Tài).
+   - Không có tàng can hợp lệ nào lộ → lấy bản khí tháng (`lo: false`).
+- **Cờ biến cách (`bien`):** Sau khi chọn bước 1–6, nếu chi tháng nằm trong một bộ **tam hợp đủ 3 chi** trong lá số mà hành cục tam hợp khác hành bản khí tháng → gắn `bien: true` (chỉ gắn cờ, không đổi `id`).
+- **Khắc phục lỗi cũ kèm theo:**
+  - Thêm mục `id: 'nguyet_kiep_cach'`, `ten_god: 'Kiếp Tài (Nguyệt Kiếp)'` (để `graph.js:89` dò `startsWith` khớp `Kiếp Tài` không bị lỗi) vào `data/07` (`tu_binh_chan_thuyen_ten_structures`) và rebuild `db/knowledge.db`.
+  - Sửa `src/core/bazi.js:135` từ dò theo tên thần sang tra theo `id`.
+  - Trong `resolveUse`: giữ trọng số `0.8` khi `lo === true`, `0.6` khi `lo === false`. `nguyet_kiep_cach` dùng bộ trọng số của `ty_kien` *(Chương 45 xếp Kiến Lộc và Nguyệt Kiếp chung cách)*; `duong_nhan_cach` giữ bộ của `kiep_tai`.
+
+#### 4. Hợp đồng dữ liệu
+`cachCucOf(P, names)` trả `{ id, godId, can, lo: boolean, bien: boolean, reason: string }`.
+Cả `threeViews`, `resolveUse` và `T2-1` đọc duy nhất object này (`INV-2`, `INV-8`).
+
+#### 5. Chống chồng chéo
+Triệt tiêu hoàn toàn sự vênh nhau giữa Góc 1 (`threeViews`) và phiếu bầu Cách cục (`resolveUse`).
+
+#### 6. Ca biên
+`Giáp–Thìn` (Ất lộ) | `Ất–Dần` (không được thành Dương Nhận) | `Mậu–Ngọ` (có và không có Bính/Đinh lộ, đủ hỏa cục) | `Mậu–Sửu` (`nguyet_kiep_cach` của dương can) | `Mậu–Thìn` (Ất/Quý lộ vs không lộ) | Thiếu giờ sinh (3 trụ) | Tháng nằm trong tam hợp đủ bộ (`bien: true`) | Cách đặc biệt (`use.special`).
+
+#### 7. Ca mẫu tính tay *(Opus 5.6 med — gọi `buildReport({ date, time, gender: 'male' })`, KHÔNG nhập tọa độ; kiểm tứ trụ trước rồi mới kiểm `cachCucOf`)*
+
+| Ca | Ngày giờ | Năm / Tháng / Ngày / Giờ | Bước | `id` | `can` | `lo` | `bien` |
+| :--- | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
+| 1a Mậu–Ngọ, không lộ | `1990-06-12 16:00` | Canh Ngọ / Nhâm Ngọ / Mậu Thân / Canh Thân | 3 | `duong_nhan_cach` | Kỷ | `false` | `false` |
+| 1b Mậu–Ngọ, lộ Bính | `1990-06-12 08:00` | Canh Ngọ / Nhâm Ngọ / Mậu Thân / Bính Thìn | 1 | `thien_an_cach` | Bính | `true` | `false` |
+| 1c Mậu–Ngọ, lộ Đinh | `1990-06-12 10:00` | Canh Ngọ / Nhâm Ngọ / Mậu Thân / Đinh Tỵ | 1 | `chinh_an_cach` | Đinh | `true` | `false` |
+| 1d Mậu–Ngọ, đủ hỏa cục | `1998-06-10 20:00` | Mậu Dần / Mậu Ngọ / Mậu Tý / Nhâm Tuất | 1 | `chinh_an_cach` | Đinh | `false` | `false` |
+| 2a Mậu–Sửu | `1990-01-13 12:00` | Kỷ Tỵ / Đinh Sửu / Mậu Dần / Mậu Ngọ | 5 | `nguyet_kiep_cach` | Kỷ | `true` | `false` |
+| 2b Mậu–Sửu, lộ Tân, đủ kim cục | `1990-01-13 18:00` | Kỷ Tỵ / Đinh Sửu / Mậu Dần / Tân Dậu | 2 | `thuong_quan_cach` | Tân | `true` | `true` |
+| 2c Mậu–Sửu, lộ Quý | `1990-01-13 22:00` | Kỷ Tỵ / Đinh Sửu / Mậu Dần / Quý Hợi | 2 | `chinh_tai_cach` | Quý | `true` | `false` |
+| 3a Ất–Dần | `1990-02-09 08:00` | Canh Ngọ / Mậu Dần / Ất Tỵ / Canh Thìn | 5 | `nguyet_kiep_cach` | Giáp | `false` | `false` |
+| 3b Ất–Dần, đủ hỏa cục | `1990-02-09 20:00` | Canh Ngọ / Mậu Dần / Ất Tỵ / Bính Tuất | 5 | `nguyet_kiep_cach` | Giáp | `false` | `true` |
+| 4a Giáp–Thìn, chỉ lộ Ất | `1995-04-13 12:00` | Ất Hợi / Canh Thìn / Giáp Tuất / Canh Ngọ | 6 | `thien_tai_cach` | Mậu | `false` | `false` |
+| 4b Giáp–Thìn, lộ Ất và Quý | `1995-04-13 18:00` | Ất Hợi / Canh Thìn / Giáp Tuất / Quý Dậu | 6 | `chinh_an_cach` | Quý | `true` | `false` |
+| 4c Giáp–Thìn, lộ Mậu | `1995-04-13 08:00` | Ất Hợi / Canh Thìn / Giáp Tuất / Mậu Thìn | 6 | `thien_tai_cach` | Mậu | `true` | `false` |
+| 5 Tháng thường, đủ thủy cục | `1992-04-18 12:00` | Nhâm Thân / Giáp Thìn / Giáp Tý / Canh Ngọ | 6 | `thien_tai_cach` | Mậu | `false` | `true` |
+| 6 Giáp–Dần (Kiến Lộc) | `1990-02-08 12:00` | Canh Ngọ / Mậu Dần / Giáp Thìn / Canh Ngọ | 4 | `kien_loc_cach` | Giáp | `false` | `false` |
+
+- **Điểm phải kiểm thêm:** `1b` cả `threeViews` lẫn `resolveUse` đều ra `thien_an_cach`; `2a`/`3a` không còn `cachcuc.duong_nhan_cach`; `3a`/`6` bước 4–5 thắng dù Mậu lộ; `4a` trọng số Cách cục là `0.6` và lời không nói *"can cầm lệnh lại lộ ra"*; `2b`/`3b`/`5` chỉ gắn `bien: true`, không đổi `id`.
+
+#### 8. Nghiệm thu
+- [ ] **Báo cáo bắt buộc cho người dùng trước khi merge:** `%` lá số đổi cách cục và `%` lá số đổi `use.top` trên 4.000 lá số ngẫu nhiên.
+- [ ] Chạy đủ chuỗi `INV-1`: `hieu-chinh-luan.js` → `hieu-chinh-tu-van.js` (cập nhật `MID`) → `hieu-chinh-duyen.js` → `bo-luan-mau.js`.
+- [ ] Cập nhật `tests/fixtures/baseline_500.json` và ghi rõ bảng chênh lệch.
+- [ ] `npm test`, `npm run build:kb`, test đồng bộ DB, `npm run eval:rag` đều đạt.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T1-3 `feat/bazi-kiem-can-dieu-hau`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-4` | **Commit gốc:** *(commit sau `T1-4`)*
+
+#### 1. Mục tiêu
+Kiểm tra trực tiếp xem các Thiên Can Điều Hầu mà *Cùng Thông Bảo Giám* nêu cho tháng sinh có thực sự **lộ thiên can, tàng địa chi hay vắng**, có bị hợp hay khắc không, giúp người xem hiểu rõ trạng thái Điều Hầu của lá số mình.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/luan/batu.js`, `src/luan/tuvan.js`, `knowledge/luan/tu-van-bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`.
+- **Cấm sửa:** `resolveUse` (`a.use.val`, `a.use.conf` giữ nguyên tuyệt đối vì góc Điều Hầu đã bỏ phiếu rồi — tránh tính hai lần).
+
+#### 3. Quy tắc tính
+- `analyzeBazi` xuất thêm field `binds` thô (không parse từ `notes`, tuân thủ `INV-8`).
+- Xây dựng `a.dieuHau = list.map(can => ({ can, lo, hop, hopDm, khac, tang, muc }))`:
+  - **Lộ (`lo`):** chỉ xét trụ `year`, `month`, `hour` — **loại trụ ngày** (ví dụ Nhâm sinh tháng Tỵ cần Nhâm thì chính Nhật Chủ không tính là "lộ" Điều Hầu).
+  - **Hợp (`hop`, `hopDm`):** đọc từ `a.binds`. Nếu can Điều Hầu hợp với chính Nhật Chủ (Đinh–Nhâm, Giáp–Kỷ, Mậu–Quý...) thì gắn `hopDm: true` → lời diễn giải là *"gắn với bạn"*, **không** ghi là *"bị hợp mất"*.
+  - **Khắc (`khac`):** chỉ xét thiên can **trụ liền kề** khắc can Điều Hầu và **không tính Nhật Chủ**.
+  - **Tàng (`tang`):** tìm trong `hidden_stems` của các trụ đã biết (`ban_khi` nếu index 0, `trung_du` nếu index ≥ 1).
+  - **5 bậc trạng thái (`muc`):** `lo_sach` → `lo_vuong` (bị hợp khác DM hoặc bị kề khắc) → `tang_ban` → `tang_phu` → `vang`.
+- Thiếu giờ sinh (`names.length === 3`): ghi rõ *"trong ba trụ đã biết"*.
+- Hiển thị **1 câu ngắn** ở `bt_goc` cho tối đa 2 can đầu danh sách Điều Hầu; chi tiết các can còn lại và trụ chứa đưa vào `why`.
+
+#### 4. Hợp đồng dữ liệu
+`a.dieuHau`: mảng object cấu trúc chuẩn; không thay đổi schema `a.use`.
+
+#### 5. Chống chồng chéo
+Bổ sung câu chẩn đoán ngay trong `bt_goc` (hoặc `why` của góc Điều Hầu), không lặp lại câu liệt kê can Điều Hầu đã nói ở `bt_goc`.
+
+#### 6. Ca biên
+Nhật Chủ trùng can Điều Hầu (Nhâm tháng Tỵ) | Can Điều Hầu hợp Nhật Chủ | Can Điều Hầu bị can liền kề khắc | Thiếu giờ sinh (3 trụ) | `<18 tuổi` | Cách đặc biệt (`use.special`).
+
+#### 7. Ca mẫu tính tay
+*(Opus 5.6 med điền ≥ 3 ca trước khi chuyển `ready`.)*
+
+#### 8. Nghiệm thu
+- [ ] `npm test` pass (thêm test cho 5 bậc trạng thái + ca loại trụ ngày + ca hợp Nhật Chủ + thiếu giờ).
+- [ ] `INV-7` ảnh chụp số khớp tuyệt đối 100%.
+- [ ] Qua bộ lọc `STRONG`, không tăng độ dài bài quá 2 câu.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T2-1 `feat/bazi-thanh-pha-cuu-ung`
+- **Trạng thái:** `draft` *(đã chốt **Q1**, chờ hoàn tất `T1-4` & `T1-3`)*
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-4`, `T1-3` | **Commit gốc:** *(commit sau `T1-3`)*
+
+#### 1. Mục tiêu
+Bổ sung luận **Thành / Phá / Cứu Ứng** cho Cách cục Nguyệt Lệnh (*Tử Bình Chân Thuyên* chương 9 & 39) và gộp triệt tiêu trùng lặp với 9 tổ hợp Thập Thần cũ trong `baziLinks` để bài luận nhất quán, không tự mâu thuẫn.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/luan/batu.js`, `knowledge/luan/bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
+- **Cấm sửa:** `a.use.val` (`INV-1`).
+
+#### 3. Quy tắc tính
+- **Nguyên tắc chung:** Không dùng `%` của `E`/`gods` để xét có/không (tránh lỗi #5). Kỵ thần hoặc Cứu thần bắt buộc phải **lộ thiên can** (`year`, `month`, `hour`); chỉ tàng trong chi không đủ kết luận phá. Thần Cứu đang bị hợp (`a.binds`) thì không tính là cứu. Vượng/nhược dùng mốc `48 / 38`; dày/mỏng dùng `24 / 11` như `flowOf`.
+- **Bỏ qua (trả `chua_dinh` / không kết luận):** khi `a.use.special` hoặc `cach.bien === true`.
+- **Bảng luật Thành / Phá / Cứu (đã đối chiếu *Tử Bình Chân Thuyên* ch. 9 & 39):**
+
+| Cách (`cach.id`) | Thành | Phá | Cứu |
+| :--- | :--- | :--- | :--- |
+| **Chính Quan** | Tài hoặc Ấn lộ, chi tháng không bị xung | Thương Quan lộ; chi tháng bị xung; Quan bị hợp | Ấn lộ (với Thương); chi hợp giải xung |
+| **Tài** *(Chính/Thiên)* | Quan lộ; Thực Thương lộ khi thân vượng; Ấn lộ không kề Tài | Tỷ Kiếp lộ khi Tài mỏng; Thất Sát lộ | Thực Thương hoặc Quan lộ (với Kiếp); Thực lộ hoặc hợp Sát (với Sát) |
+| **Ấn** *(Chính/Thiên)* | Quan Sát lộ khi Ấn không dày; Thực Thương lộ khi thân vượng | Tài lộ khi Ấn mỏng; Sát lộ khi thân vượng và Ấn dày | Tỷ Kiếp lộ; Tài bị hợp |
+| **Thực Thần** | Tài lộ; Sát + Ấn lộ (không Tài lộ) | Thiên Ấn lộ; Tài + Sát cùng lộ | Sát hoặc Tài lộ (với Kiêu) |
+| **Thất Sát — Nhánh Ấn** *(xét trước: trợ lực < 48 & Ấn lộ; nguồn ch. 39, mốc 48 app đặt)* | Ấn không bị Tài lộ kề *(Thực Thần lộ không tính phá)* | Tài lộ **kề** Ấn | Tỷ Kiếp lộ; Tài bị hợp |
+| **Thất Sát — Nhánh Thực** *(các ca còn lại)* | Thực Thần lộ, trợ lực ≥ 48 | Tài lộ mà không có Thực lộ; Thực + Ấn cùng lộ | Tài lộ khử Ấn |
+| **Thương Quan** | Tài lộ không Sát lộ; Ấn lộ có gốc khi Thương dày; Sát lộ không Tài lộ | Chính Quan lộ *(trừ Kim sinh tháng Hợi/Tý)*; Tài + Sát cùng lộ; Ấn lộ khi Thương mỏng và thân vượng | Sát bị hợp; Tài thông quan *(Tài lộ không hợp & Thương không lộ kề Quan)*; Ấn chế Thương *(Ấn lộ không hợp & không rơi ca Thương mỏng thân vượng)* |
+| **Dương Nhận** | Quan Sát lộ + (Tài hoặc Ấn lộ), không Thương lộ | Không có Quan Sát lộ | Ấn dày |
+| **Kiến Lộc / Nguyệt Kiếp** | Quan + Tài/Ấn; Tài + Thực Thương; Sát + Thực | Chỉ có Sát + Ấn | Thương hoặc Sát bị hợp |
+
+- **Kết luận trạng thái:**
+  - Có Phá, không Cứu → `chua_tron` (*cách chưa trọn* — tránh dùng chữ *"bại"*).
+  - Có Phá và có Cứu → `tron_nho_cuu` (*cách trọn nhờ có cứu*).
+  - Không Phá và khớp Thành → `tron` (*cách trọn*).
+  - Không khớp dòng nào → `chua_dinh`.
+- Đặt kết quả ở **đầu** `links.bazi` (vì `luanText` của chatbot chỉ lấy 6 mục đầu).
+
+#### 4. Hợp đồng dữ liệu
+`evaluateStructure(a)` trả `{ cachId, state, cited: string[], title, text, why, refs }`.
+
+#### 5. Chống chồng chéo (`INV-4`)
+Thực hiện triệt tiêu **bên trong `baziLinks(a)`**: trong 9 tổ hợp cũ, bất kỳ tổ hợp nào có **cả hai thần thành viên đều nằm trong `cited`** sẽ bị ẩn; tổ hợp khác giữ nguyên.
+
+#### 6. Ca biên
+`use.special` | `cach.bien` | Thiếu giờ sinh (3 trụ) | `<18 tuổi` | Kim sinh tháng Hợi/Tý gặp Chính Quan | Thất Sát trợ lực 47 vs 49 | Thần Cứu đang bị hợp trói.
+
+#### 7. Ca mẫu tính tay
+*(Opus 5.6 med điền ≥ 5 ca: Quan gặp Thương có Ấn cứu, Sát Ấn gặp Tài kề, Kim Thủy Thương Quan, Dương Nhận vô Quan Sát, và 1 ca `bien`.)*
+
+#### 8. Nghiệm thu
+- [ ] Đo phân bố 4 trạng thái (`tron`, `tron_nho_cuu`, `chua_tron`, `chua_dinh`) trên 20.000 lá số ngẫu nhiên (không có trạng thái nào bất thường 0% hoặc > 80%).
+- [ ] `npm test` pass, qua `STRONG`, kiểm tra ẩn tổ hợp trùng trong `baziLinks`.
+- [ ] `INV-7` ảnh chụp số khớp tuyệt đối 100%.
+- [ ] `npm run build:kb`, test đồng bộ DB, `npm run eval:rag`, tạo lại `docs/15`.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T2-3 `feat/tuvi-bo-phu-tinh-va-thai-tue`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-1b` | **Commit gốc:** *(commit sau `T2-1`)*
+
+#### 1. Mục tiêu
+Bổ sung nét đặc trưng của Tử Vi phái Việt Nam gồm **4 nhóm Vòng Thái Tuế** (gộp Tứ Linh) và **các bộ trung tinh ghép cặp** quanh cung Mệnh, mà không làm phình bài hay lệch điểm lực cung.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/luan/tuvi.js`, `src/luan/tuvan.js`, `knowledge/luan/phu-tinh.txt` *(hoặc file riêng `knowledge/luan/bo-phu-tinh.txt`)*, `src/luan/content.js`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`.
+- **Cấm sửa:** `selfPower`, `T[b]`, `formOf`, `MID` (`INV-1`).
+
+#### 3. Quy tắc tính
+- **Phạm vi trường phái:** Chỉ bật ở phái Việt (`c.school === 'vn'`). Ở `thongdung`, **ẩn hẳn phần luận này** (bàn lá số vẫn hiển thị tên sao bình thường).
+- **4 nhóm Vòng Thái Tuế tại cung Mệnh** (1 đoạn duy nhất, đúng theo mảng `THAI_TUE` trong `src/core/tuvi.js`):
+  1. `Thái Tuế – Quan Phù – Bạch Hổ`
+  2. `Thiếu Dương – Tử Phù – Phúc Đức` *(lưu ý: Thiên Không không thuộc vòng 12 sao này, luôn đồng cung Thiếu Dương)*
+  3. `Tang Môn – Tuế Phá – Điếu Khách`
+  4. `Thiếu Âm – Long Đức – Trực Phù`
+  - **Gộp Tứ Linh (`Long Trì`, `Phượng Các`, `Bạch Hổ`, `Hoa Cái`):** 3 sao Long Trì, Bạch Hổ, Hoa Cái luôn nằm trong tam hợp nhóm Thái Tuế; đọc `Bạch Hổ` từ `p.thaiTue` (không nằm trong `c.pos`). Khi đủ cả 4 sao trong tam hợp Mệnh (~1/6 lá số), nối thêm 1 câu ngay trong đoạn Vòng Thái Tuế.
+  - Văn phong: ghi rõ đây là cách đọc của phái Việt về nền khí chất chung (mỗi nhóm chiếm ~25% dân số), không thổi phồng như nét hiếm.
+- **Bộ trung tinh ghép cặp:** Chỉ nhận **đồng cung hoặc giáp Mệnh**, hiển thị tối đa **2 bộ** (ưu tiên bộ hiếm trước sau khi đo tần suất 20.000 lá số).
+  - Các cặp hợp lệ: `Ân Quang – Thiên Quý`, `Tam Thai – Bát Tọa`, `Long Trì – Phượng Các`, `Thiên Khốc – Thiên Hư`, `Thiên Quan – Thiên Phúc`, `Quốc Ấn – Đường Phù` *(và các cặp khác sau khi kiểm toán tần suất không luôn cố định)*.
+  - **Bỏ `Thiên Hình – Thiên Riêu` và `Thai Phụ – Phong Cáo`** vì theo công thức an sao, hai cặp này luôn tam hợp nhau ở mọi lá số.
+
+#### 4. Hợp đồng dữ liệu
+Xuất hàm `thaiTueGroupOf(c)` và `auxPairsOf(c)` trả object có cấu trúc (`INV-8`).
+
+#### 5. Chống chồng chéo
+Không lặp lại cặp sao đã nói trong `cachPara` (như Tả Hữu, Xương Khúc, Khôi Việt, Không Kiếp, Hỏa Linh — vốn đã thuộc 49 Cách cục). Không cộng điểm vào `selfPower`.
+
+#### 6. Ca biên
+`school === 'thongdung'` (ẩn sạch) | `<18 tuổi` | Thiếu giờ sinh (không có Tử Vi) | `Bạch Hổ` đọc từ `p.thaiTue` thay vì `c.pos`.
+
+#### 7. Ca mẫu tính tay
+*(Opus 5.6 med điền ≥ 3 ca: 1 ca đủ Tứ Linh ở `vn`, 1 ca cùng ngày sinh chuyển sang `thongdung`, 1 ca có cặp Quang Quý đồng cung/giáp Mệnh.)*
+
+#### 8. Nghiệm thu
+- [ ] Đo tần suất 4 nhóm Thái Tuế (~25% mỗi nhóm), Tứ Linh (~16–17%), và từng bộ trung tinh trên 20.000 lá số.
+- [ ] `npm test` pass, qua `STRONG`, `INV-7` khớp 100%, `docs/15` tạo lại gọn gàng.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T2-2 `feat/so-sanh-gio-sinh`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-3` | **Commit gốc:** *(commit sau `T2-3`)*
+
+#### 1. Mục tiêu
+Giúp người không nhớ chính xác giờ sinh (nhưng nhớ khoảng giờ) so sánh tối đa 4 khung giờ để thấy rõ **phần nào bất biến** và **phần nào thay đổi** theo giờ, mà không đoán hay chọn giờ thay người dùng.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/luan/so-sanh-gio.js` *(mới)*, `src/server.js` *(thêm `POST /api/compare-hours`)*, `web/app.js` / `web/so-sanh-gio.js` *(mới)*, `web/style.css`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
+- **Cấm sửa:** `buildReport`, `calcBazi`, `calcTuVi`, `interpret`.
+
+#### 3. Quy tắc tính
+- **13 khung giờ lựa chọn (không phải 12):** tách riêng **Tý sớm (`00:00–00:59`)** và **Tý muộn (`23:00–23:59`)** vì `ziAt23` tạo ra 2 lá số khác trụ ngày. Cho chọn tối đa **4 khung giờ**.
+- **Quét từng phút để không bỏ sót ranh giới:** với mỗi khung giờ được chọn, quét theo từng phút (60 phút cho Tý sớm/muộn, 120 phút cho các canh khác) bằng khóa nhẹ `{ pillars4, commanderCan, lunarDate, tuviHourBranch }`. Gom các đoạn phút có cùng khóa → chạy `buildReport` + `interpret` **1 lần cho mỗi đoạn riêng biệt**.
+- **So diff trên field có cấu trúc (`INV-5`):**
+  - **Phần bất biến:** những field giống nhau ở mọi đoạn (vd. trụ năm/tháng/ngày nếu không qua tiết khí/23h, Nhật Chủ, `use.top` nếu giữ nguyên).
+  - **Phần thay đổi:** trụ giờ, trụ ngày/tháng nếu bị ranh giới làm đổi, hướng Dụng Thần nếu đổi, cung Mệnh + chính tinh + cách cục chính của Tử Vi.
+  - **Ngày khởi đại vận:** hiển thị dạng **khoảng** (từ phút đầu đến phút cuối) vì khởi vận trôi liên tục theo phút sinh.
+- Không hỏi mốc sự kiện đời thực để chấm điểm chọn giờ.
+
+#### 4. Hợp đồng dữ liệu
+`POST /api/compare-hours`: đầu vào `{ input: { date, gender, lat?, lng?, timezone? }, hours: string[] (1..4 mã trong 13 khung), tuviSchool }`. Đầu ra `{ same, variants: [{ label, minuteRange, pillars, useTop, menh, cach, luckStartRange, ... }], notes }`.
+
+#### 5. Chống chồng chéo
+Hoàn toàn độc lập ở API/UI riêng, không làm dài bài luận chính.
+
+#### 6. Ca biên
+Chọn cả Tý sớm và Tý muộn | Ngày có giờ giao tiết khí (Lập Xuân hoặc giao tháng nằm giữa khung giờ) | Có tọa độ làm giờ mặt trời thật lệch khỏi canh đồng hồ | Thiếu giới tính | `<18 tuổi` | Chọn > 4 khung giờ (từ chối bằng `InputError`).
+
+#### 7. Ca mẫu tính tay
+*(Opus 5.6 med điền ≥ 3 ca: ngày thường chọn 3 canh sáng; ngày sát Lập Xuân; ngày chọn Tý sớm + Tý muộn.)*
+
+#### 8. Nghiệm thu
+- [ ] `npm test` pass (có test cho 13 khung, test ngày sát tiết khí tách thành 2 biến thể trong cùng 1 canh, test không so diff văn bản).
+- [ ] `INV-7` khớp tuyệt đối 100%.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T3-1 `feat/rag-co-thu-co-dich-y`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(sau GĐ 2)*
+
+#### 1. Mục tiêu
+Nạp bộ nhỏ (~40–80 đoạn tinh tuyển) nguyên văn cổ thư kèm nguồn gốc và bản dịch ý trung tính vào Graph RAG để chatbot trích dẫn sâu hơn mà không làm loãng kết quả tìm kiếm hiện tại.
+
+#### 2. Phạm vi
+- **Được sửa:** `knowledge/dong-co-thu.md` *(mới)*, `src/rag/graph.js`, `src/rag/search.js` *(áp giảm điểm cho tiền tố `cothu.` giống `luan.` tại dòng 62)*, `tests/rag-eval.js`, `db/knowledge.db`.
+- **Cấm sửa:** `src/core/`, `src/luan/`.
+
+#### 3. Quy tắc tính
+- **Nguồn duy nhất:** `data/external/classics/wikisource/` và `data/external/classics/kanripo-sanming-tonghui/` *(kiểm tra kỹ điều khoản giấy phép Kanripo trước khi trích)*. Không trích `for-bazi` hay `renhuai/lib/classics`.
+- Dùng tiền tố mã `cothu.*`, giảm trọng số trong `search.js:62` tương tự `luan.*` để không đè nút khái niệm gốc.
+- **Viết trước 8–10 câu hỏi cổ thư** trong `tests/rag-eval.js` trước khi nạp dữ liệu.
+- Mỗi đoạn dịch ý phải qua `STRONG`, và **nguyên văn Hán văn được duyệt tay từng câu** (loại câu hù dọa chết chóc, khắc vợ/chồng, bệnh tật).
+
+#### 4. Hợp đồng dữ liệu
+Node format chuẩn `knowledge/*.md`, có `quote` (Hán văn) + `what`/`read` (dịch ý) + `source` (URL Wikisource/Kanripo cụ thể).
+
+#### 5. Chống chồng chéo
+Không lặp lại 10 bài thơ thiên can *Trích Thiên Tủy* vốn đã nạp vào nút `can.*` từ `nhat-chu-mua.txt`.
+
+#### 6. Ca biên
+Câu hỏi phương Tây không bị dính nút `cothu.*` (`school: 'east'`) | Chatbot trích đúng mã `cothu.*` khi người dùng hỏi nguyên văn.
+
+#### 7. Ca mẫu tính tay
+8–10 câu hỏi eval mới + kiểm tra không câu nào trong 46 câu eval cũ bị tụt hạng.
+
+#### 8. Nghiệm thu
+- [ ] `npm run build:kb`, test đồng bộ DB pass.
+- [ ] `npm run eval:rag`: **0 câu trượt thêm** trên 46 câu cũ, và đạt ≥ 90% trên 8–10 câu cổ thư mới.
+- [ ] `npm test` pass, `INV-7` khớp 100%.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T3-2 `feat/tuvi-tu-hoa-chong-tang`
+- **Trạng thái:** `draft`
+- **recalibrate:** `false` | **Phụ thuộc:** `T1-1a` | **Commit gốc:** *(sau `T3-1`)*
+
+#### 1. Mục tiêu
+Bổ sung hai tín hiệu Phi tinh Tứ Hóa có độ hiếm cao: **tự hóa hướng tâm sang cung đối** và **Tứ Hóa chồng 3 tầng cùng cung** (Bản mệnh × Đại hạn × Lưu niên) cho năm xem.
+
+#### 2. Phạm vi
+- **Được sửa:** `src/luan/tuvi.js`, `src/luan/index.js`, `knowledge/luan/hoa-cung.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
+- **Cấm sửa:** `yearTuVi` score (`v`), `daiHanReading` score (`v`), `data/14_nguong_luan.json` (`INV-1`).
+
+#### 3. Quy tắc tính
+- **Bỏ tự hóa ly tâm** (tại bản cung) vì `readPalace` (`src/luan/tuvi.js:55`) đã nói sẵn.
+- **Tự hóa hướng tâm:** can cung `A` phi Hóa Lộc hoặc Hóa Kỵ rơi đúng vào cung đối diện `m12(A + 6)` — chỉ nêu nếu đo tần suất thấy chọn lọc, ngắn gọn 1 câu.
+- **Chồng 3 tầng cùng cung (năm xem):** Lưu niên trùng can năm sinh xảy ra đúng 10% số năm nên chồng 2 tầng sẽ quá phổ biến (> 8%). Chỉ bật khi **cả 3 tầng Bản mệnh + Đại hạn + Lưu niên** cùng đưa Hóa Lộc (Tam Lộc) hoặc cùng đưa Hóa Kỵ (Tam Kỵ) hoặc Lộc–Kỵ cùng tụ 3 tầng vào cùng 1 cung — **bắt buộc đo tần suất trên 20.000 lá số × năm xem để xác nhận ≤ 5%/năm**.
+
+#### 4. Hợp đồng dữ liệu
+Trả thêm field cấu trúc `tripleHoa` từ `yearTuVi(a, y)` (không đổi `v`).
+
+#### 5. Chống chồng chéo
+Khi `tripleHoa` kích hoạt, **thay thế** câu `twin/face/ll` cũ ở `src/luan/index.js:67` để không nói lặp 2 tầng rồi nói tiếp 3 tầng.
+
+#### 6. Ca biên
+`<18 tuổi` | Thiếu giới tính (không có đại hạn → bỏ qua chồng 3 tầng) | Năm trước khi sinh.
+
+#### 7. Ca mẫu tính tay
+*(Opus 5.6 med điền ≥ 3 ca sau khi có bảng đo tần suất.)*
+
+#### 8. Nghiệm thu
+- [ ] Tần suất chồng 3 tầng đo trên 20.000 lá số ≤ 5%/năm.
+- [ ] `npm test` pass, qua `STRONG`, `INV-7` khớp 100%.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+### T3-3 `feat/bazi-60-nhat-tru`
+- **Trạng thái:** `draft` *(có cổng kích hoạt — gate)*
+- **recalibrate:** `false` | **Phụ thuộc:** `T2-1` | **Commit gốc:** *(cuối GĐ 2)*
+
+#### 1. Mục tiêu
+Giảm độ trùng lặp câu văn giữa các bài luận Bát Tự (chỉ triển khai nếu thực sự cần sau khi GĐ 2 hoàn tất).
+
+#### 2. Phạm vi
+- **Được sửa (chỉ khi qua gate):** `knowledge/luan/nhat-tru-60.txt` *(mới)*, `src/luan/content.js`, `src/luan/tuvan.js`, `tests/luan.test.js`.
+- **Cấm sửa:** `src/core/bazi.js`, `resolveUse`.
+
+#### 3. Quy tắc tính & Cổng kích hoạt (Gate)
+- Đo độ trùng lặp câu của `L.bazi` trên 250 lá số ngẫu nhiên theo đúng phép đo của `tests/luan.test.js:79` (đang áp dụng cho `L.tuvi`).
+- **Nếu tỷ lệ trùng câu ≥ 50%:** triển khai 60 đoạn ngắn (tự viết mới từ can–chi–tàng can–vòng Trường Sinh, **ghi rõ không gán cho *Tam Mệnh Thông Hội***, thay cho câu ghép `nhat_chu` + `chi_ngay` ở trụ ngày để không làm dài bài).
+- **Nếu tỷ lệ trùng câu < 50%:** chuyển trạng thái sang `deferred` và dừng.
+
+#### 4. Hợp đồng dữ liệu
+`NHAT_TRU[pillarKey]` trong `src/luan/content.js` (60 khóa `giap_ty` .. `quy_hoi`).
+
+#### 5. Chống chồng chéo
+Thay thế câu cũ ở trụ ngày (`bt_tru`), không nối thêm cạnh câu cũ.
+
+#### 6. Ca biên
+`<18 tuổi` | Qua `STRONG` cả 60 đoạn | Khớp đủ 60 Hoa Giáp (không sót/sai cặp âm dương).
+
+#### 7. Ca mẫu tính tay
+Kiểm tra độ trùng lặp trên 250 lá số trước và sau (nếu qua gate).
+
+#### 8. Nghiệm thu
+- [ ] Có báo cáo đo độ trùng lặp `L.bazi` cuối GĐ 2.
+- [ ] Nếu triển khai: `npm test` pass, `INV-7` khớp 100%, giảm tỷ lệ trùng câu thực tế.
+
+#### 9. Sonnet báo lại
+*(Điền sau khi triển khai)*
+
+#### 10. Opus review
+*(Điền sau khi review)*
+
+---
+
+## 7. Nhật Ký Quyết Định Kiến Trúc (Decision Log)
+
+| Mã | Ngày | Quyết định | Lý do ngắn |
+| :--- | :--- | :--- | :--- |
+| **ADR-01** | 28/12/2026 | Phân vai `opus-5-6` (med) thiết kế/review/test, `sonnet-5-6` (high) code theo từng ticket. | Tách tư duy hệ thống và triển khai; Sonnet dừng hỏi khi gặp ca ngoài ticket. |
+| **ADR-02** | 28/12/2026 | Thêm `T0` tạo ảnh chụp số 500 lá số × 2 phái (`INV-7`) và test đồng bộ `knowledge.db`. | Đảm bảo toán học không trôi ngầm khi nhiều lớp dữ liệu chồng lên nhau. |
+| **ADR-03** | 28/12/2026 | Tách `T1-1` thành `T1-1a` (cách cục & tần suất) và `T1-1b` (Thần Sát & UI). | Giữ diff gọn, dễ review độc lập, khoanh vùng rõ lỗi. |
+| **ADR-04** | 28/12/2026 | Bỏ `loc_hop_uyen_uong` khỏi `cover` (còn 3 nhóm thực sự chạy); đo `tan_suat` trước khi ẩn cho cả 2 phái. | `song_loc_trieu_vien` đã tự loại trừ; đếm sau khi ẩn làm sai lệch độ hiếm thật. |
+| **ADR-05** | 28/12/2026 | Giữ nguyên **không** gắn `luan.mua.*`, `luan.chandung.*` vào `refs`. | Tránh lặp nguyên văn ở `(i)`, giữ chip liên quan ở `openNotes`, bảo vệ chế độ trẻ em. |
+| **ADR-06** | 28/12/2026 | Thêm `T1-4` hợp nhất `cachCucOf()` 6 bước (xử lý rõ ca Thổ ở Tỵ/Ngọ/Mộ, tách `duong_nhan`/`kien_loc`/`nguyet_kiep`), là ticket duy nhất `recalibrate: true`. | Xử lý triệt để mâu thuẫn giữa `threeViews` và `resolveUse` trước khi làm `T2-1`. |
+| **ADR-07** | 28/12/2026 | `T1-3` (Điều Hầu) và `T2-1` (Thành/Phá/Cứu) **không** đổi `a.use.val`. | Tránh tính hai lần trọng số Điều Hầu/Cách cục và giữ ổn định toàn bộ ngưỡng `14`/`15`. |
+| **ADR-08** | 28/12/2026 | `T2-1` xét Kỵ/Cứu bằng can lộ (không dùng `%` của `E`/`gods`), thêm nhánh Sát Ấn (ch. 39) và 2 đường cứu Thương Quan, triệt tiêu trùng trong `baziLinks` bằng `cited`. | Tránh lỗi lệch `E` vs `gods` sau hợp hóa và tránh 2 đoạn tự mâu thuẫn. |
+| **ADR-09** | 28/12/2026 | `T2-3` sửa đúng nhóm Vòng Thái Tuế (`Thiếu Dương–Tử Phù–Phúc Đức`), gộp Tứ Linh (đọc `Bạch Hổ` từ `p.thaiTue`), bỏ Hình–Riêu & Thai Phụ–Phong Cáo, ẩn ở `thongdung`. | Khớp đúng mảng an sao `THAI_TUE` và loại các cặp luôn tam hợp ở 100% lá số. |
+| **ADR-10** | 28/12/2026 | `T2-2` đổi từ "gợi ý giờ sinh" sang "so sánh 13 khung giờ" (tách Tý sớm/muộn), quét từng phút gộp khóa, diff trên field. | Trung thực (không giả định app đoán sự kiện) và chính xác ở biên 23h/tiết khí/mặt trời thật. |
+| **ADR-11** | 28/12/2026 | `T3-1` chỉ trích Wikisource & Kanripo (bỏ `for-bazi`), dùng tiền tố `cothu.` giảm điểm như `luan.`. | `for-bazi` chỉ là tóm tắt hiện đại; tránh làm tụt độ chính xác RAG 46 câu hiện có. |
+| **ADR-12** | 28/12/2026 | `T3-2` chỉ làm chồng 3 tầng cùng cung (≤ 5%/năm) + tự hóa hướng tâm; `T3-3` đặt gate ≥ 50% độ trùng câu `L.bazi`. | Tránh nhiễu bài luận ở ca phổ biến và tránh viết thêm 60 đoạn khi chưa cần. |
+| **ADR-13** | 28/12/2026 | Người dùng chốt đồng ý cả **Q1** (`T1-4` `recalibrate: true`) và **Q2** (`T1-2` xóa 2 nguồn xấu trong `data/external/`). Bổ sung 6 đính chính đặc tả từ Opus 5.6 med (bước 1 & 6 của `cachCucOf()`, đuôi `_cach`, `ten_god: "Kiếp Tài (Nguyệt Kiếp)"`, `notes` theo `focus` ở `tv_cach`). | Giữ thông suốt toàn bộ chuỗi `T0 → T1 → T2`, không phải thiết kế lại `T2-1`. |
+| **ADR-14** | 28/12/2026 | Chốt **Q3: giữ chung `data/14_nguong_luan.json`** cho cả 2 phái `vn` & `thongdung` (sau `T0`, lệch tối đa 3,5 điểm % ở `year`/`decade`, 4,3 điểm % theo từng mức). Mở lại sau `T1-4` nếu `palace`/`year`/`decade` lệch ≥ 8 điểm %. | Tách phái đòi đổi cấu trúc `data/14`, `MID`, `data/15` trong khi độ lệch nhỏ. |
