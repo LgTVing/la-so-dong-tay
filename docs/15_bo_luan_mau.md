@@ -480,7 +480,7 @@ Sao ở Mệnh muốn bứt ra, còn Bát Tự dày Quan Sát lại kéo về kh
 
 **Tổ hợp sao đáng chú ý: Nhật Nguyệt Chiếu Bích**
 
-Nhật Nguyệt cùng soi vào cung nhà cửa. Chuyện đất đai, nơi ở thường có ý nghĩa lớn và đáng được tính dài hơi. Sáng ở chỗ nhà cửa không thay được giấy tờ. Pháp lý vẫn nên hỏi người có chuyên môn. Trong lá số của bạn, Hỏa Tinh, Linh Tinh, Địa Kiếp và Địa Không cũng nhìn vào Mệnh, nên nét này cần thời gian và va chạm mới rõ.
+Nhật Nguyệt cùng soi vào cung nhà cửa. Chuyện đất đai, nơi ở thường có ý nghĩa lớn và đáng được tính dài hơi. Sáng ở chỗ nhà cửa không thay được giấy tờ. Pháp lý vẫn nên hỏi người có chuyên môn. Trong lá số của bạn, Đà La cũng nhìn vào cung Điền Trạch, nên nét này cần thời gian và va chạm mới rõ. Cung Điền Trạch có Tuần hoặc Triệt, nên thường thấy rõ hơn ở nửa sau của đời.
 
 **Sức của bạn chảy về đâu**
 

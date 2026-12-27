@@ -8,9 +8,9 @@ import { strengthLevel } from '../src/luan/tuvan.js';
 import { matchPair, pairEast, pairWest } from '../src/luan/duyen.js';
 import { westEssay } from '../src/luan/tay.js';
 import { D07, D16, D17 } from '../src/core/util.js';
-import { calcTuVi } from '../src/core/tuvi.js';
+import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
-import { analyzeTuVi, rankPalaces, starNote } from '../src/luan/tuvi.js';
+import { analyzeTuVi, rankPalaces, starNote, cachPara } from '../src/luan/tuvi.js';
 import { commander } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -92,7 +92,8 @@ test('xem duyên: hai bên tách riêng, có lý do, không phán nên hay khôn
 });
 
 test('cách cục, Thần Sát, Nhật Chủ theo mùa, sao ở Mệnh, vận qua cung: đủ lời và không từ mạnh', () => {
-  const all = [...D07.tu_vi_toan_thu_12_classic_patterns, ...D16.patterns]; assert.equal(new Set(all.map((p) => p.id)).size, 49); for (const p of all) { assert.equal(CACH[p.id]?.length, 3, p.id); assert.ok(D16.tan_suat[p.id] > 0, `${p.id} chưa bao giờ khớp`); }
+  const all = [...D07.tu_vi_toan_thu_12_classic_patterns, ...D16.patterns]; assert.equal(new Set(all.map((p) => p.id)).size, 49); for (const p of all) { assert.equal(CACH[p.id]?.length, 3, p.id); for (const school of ['vn', 'thongdung']) assert.ok(D16.tan_suat[school][p.id] > 0, `${school} ${p.id} chưa bao giờ khớp`); }
+  assert.deepEqual(Object.keys(D16.tan_suat), ['vn', 'thongdung']); for (const v of Object.values(D16.tan_suat)) assert.equal(Object.keys(v).length, 49);
   assert.equal(Object.keys(MUA.mua).length, 40); assert.equal(Object.keys(MUA.tho).length, 10); assert.equal(Object.keys(SAO_MENH).length, 14); for (const v of Object.values(SAO_MENH)) assert.equal(v.length, 4); assert.equal(Object.keys(VAN_CUNG).length, 12); for (const v of Object.values(VAN_CUNG)) assert.equal(v.length, 3); assert.equal(Object.keys(LIEN_CUNG).length, 21); for (const x of D17.items) assert.ok(TV.bt.than_sat[x.id]?.[0], x.id);
   for (const s of strings([CACH, MUA, SAO_MENH, VAN_CUNG, LIEN_CUNG])) assert.doesNotMatch(s, STRONG);
 });
@@ -103,6 +104,43 @@ test('cách cục khớp đúng điều kiện của sách', () => {
     if (has('minh_chau_xuat_hai')) { assert.equal(c.byB[3].id, 'tai_bach'); assert.equal(c.byB[11].id, 'quan_loc'); } if (has('nguyet_sinh_thuong_hai')) assert.equal(c.byB[p['Thái Âm']].id, 'dien_trach');
     if (has('kinh_da_giap_ky')) assert.equal(p['Lộc Tồn'], me); if (has('khong_kiep_giap_menh')) assert.deepEqual([p['Địa Không'], p['Địa Kiếp']].sort(), [...side].sort()); assert.ok(!(has('loc_hop_uyen_uong') && has('song_loc_trieu_vien')));
   } assert.ok(n > 5);
+});
+const SCH = ['vn', 'thongdung'], tv = (year, month, day, h, school) => calcTuVi({ lunar: { year, month, day, leap: false }, h, gender: 'male' }, { school });
+const pat = (c, id) => c.patterns.find((x) => x.id === id), rawIds = (c) => matchRawPatterns(c).map((x) => x.id);
+test('cách cục xét sát tinh, Tuần Triệt theo đúng cung: Điền Trạch không nhắc sát tinh ở Mệnh và ngược lại', () => {
+  for (const school of SCH) {
+    const a = tv(1990, 2, 8, 6, school), b = tv(1985, 5, 8, 9, school), d = tv(1975, 5, 8, 9, school), dien = 'nguyet_sinh_thuong_hai', menh = 'sat_pha_tham', focus = (c, id) => pat(c, id).focus, say = (c, id) => cachPara(null, pat(c, id)).text;
+    assert.deepEqual(focus(a, dien), { id: 'dien_trach', name: 'Điền Trạch', sat: [], voided: false });
+    assert.deepEqual(focus(a, menh), { id: 'menh', name: 'Mệnh', sat: ['Kình Dương', 'Linh Tinh', 'Địa Kiếp', 'Địa Không'], voided: false });
+    assert.deepEqual(pat(a, dien).notes, ['Không có sát tinh hội về Điền Trạch']);
+    assert.match(say(a, dien), /nhìn vào cung Điền Trạch/); assert.doesNotMatch(say(a, dien), /Kình Dương|Linh Tinh|Địa Kiếp|Địa Không|Mệnh/);
+    assert.deepEqual(focus(b, dien).sat, ['Kình Dương', 'Hỏa Tinh', 'Địa Kiếp']); assert.equal(focus(b, dien).voided, false); assert.deepEqual(focus(b, menh).sat, []); assert.equal(focus(b, menh).voided, false);
+    assert.match(say(b, dien), /cũng nhìn vào cung Điền Trạch/); assert.match(say(b, menh), /Không có sát tinh nào nhìn vào Mệnh/);
+    assert.deepEqual(focus(d, dien).sat, ['Kình Dương', 'Hỏa Tinh', 'Địa Kiếp']); assert.equal(focus(d, dien).voided, true); assert.equal(focus(d, menh).voided, false);
+    assert.ok(pat(d, dien).notes.includes('Cung Điền Trạch gặp Tuần hoặc Triệt')); assert.match(say(d, dien), /Cung Điền Trạch có Tuần hoặc Triệt/); assert.doesNotMatch(say(d, menh), /Tuần/);
+  }
+});
+test('hinh_tu_giap_an chỉ tính khi nằm trong tam phương tứ chính của Mệnh', () => {
+  for (const school of SCH) {
+    const a = tv(1998, 1, 2, 4, school), b = tv(1998, 1, 2, 3, school);
+    for (const c of [a, b]) assert.deepEqual([c.pos['Tử Vi'], c.pos['Liêm Trinh'], c.pos['Thiên Tướng'], c.pos['Kình Dương']], [2, 6, 6, 6]);
+    assert.equal(a.menh, 10); assert.deepEqual(pat(a, 'hinh_tu_giap_an').focus.sat, ['Kình Dương', 'Đà La']);
+    assert.equal(b.menh, 11); assert.ok(!rawIds(b).includes('hinh_tu_giap_an') && !pat(b, 'hinh_tu_giap_an'));
+  }
+});
+test('ba nhóm cách trùng ý chỉ hiện cách chặt hơn', () => {
+  for (const school of SCH) for (const [args, keep, hide] of [[[1998, 1, 2, 0], 'tu_phu_dong_cung', 'tu_phu_trieu_vien'], [[1997, 8, 10, 2], 'minh_chau_xuat_hai', 'nhat_nguyet_tinh_minh'], [[1997, 4, 12, 10], 'quan_than_khanh_hoi', 'ta_huu_dong_cung'], [[1997, 3, 12, 9], 'quan_than_khanh_hoi', 'ta_huu_giap_menh']]) {
+    const c = tv(...args, school), raw = rawIds(c); assert.ok(raw.includes(keep) && raw.includes(hide), hide); assert.ok(pat(c, keep) && !pat(c, hide), hide);
+  }
+  for (const school of SCH) assert.deepEqual(pat(tv(1997, 8, 10, 2, school), 'minh_chau_xuat_hai').focus.sat, school === 'vn' ? ['Kình Dương', 'Hỏa Tinh', 'Địa Kiếp'] : ['Kình Dương', 'Địa Kiếp']);
+});
+test('điều kiện ghi trong data/07 không còn vế mà code không xét', () => {
+  for (const school of SCH) {
+    const c = tv(1998, 2, 2, 1, school); assert.deepEqual([c.menh, c.pos['Thiên Phủ'], c.pos['Thiên Tướng'], c.pos['Địa Không']], [2, 2, 6, 10]);
+    assert.deepEqual(pat(c, 'phu_tuong_trieu_vien').focus.sat, school === 'vn' ? ['Kình Dương', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không'] : ['Kình Dương', 'Hỏa Tinh', 'Địa Không']);
+  }
+  const t = Object.fromEntries(D07.tu_vi_toan_thu_12_classic_patterns.map((p) => [p.id, p.trigger]));
+  assert.doesNotMatch(t.tu_phu_trieu_vien + t.phu_tuong_trieu_vien + t.nhat_nguyet_tinh_minh + t.hinh_tu_giap_an, /Tuần|Triệt|Sát tinh|Địa Không|Địa Kiếp|Dần–Ngọ|Thân–Tý|giáp kẹp/);
 });
 test('Thần Sát bổ sung tra đúng', () => {
   const f = (date, time = '12:00') => buildReport({ date, time, gender: 'male' }).east.systems[0].sections.find((s) => s.id === 'bt_thansat').items.map((i) => `${i.refs[0].split('.')[1]}@${i.value.split('có ở ')[1] || ''}`);

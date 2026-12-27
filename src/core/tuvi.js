@@ -95,11 +95,19 @@ export function calcTuVi({ lunar, h, gender }, opt = {}) {
 }
 
 // ---------- Cách cục: 12 tổ hợp trong data/07 và 37 tổ hợp trong data/16 ----------
-const GOOD = ['Miếu', 'Vượng', 'Đắc'];
+const GOOD = ['Miếu', 'Vượng', 'Đắc'], SAT6 = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Kiếp', 'Địa Không'];
+// Khi hai cách trùng ý thì giữ cách chặt hơn.
+// loc_hop_uyen_uong không cần che song_loc_trieu_vien: điều kiện !loc.every((b) => b === me) đã tự loại trừ.
+const COVER = { quan_than_khanh_hoi: ['ta_huu_giap_menh', 'ta_huu_dong_cung'], tu_phu_dong_cung: ['tu_phu_trieu_vien'], minh_chau_xuat_hai: ['nhat_nguyet_tinh_minh'] };
+// Cách hiếm (theo đúng phái) đứng trước.
 function findPatterns(c) {
+  const got = matchRawPatterns(c), hide = new Set(got.flatMap((x) => COVER[x.id] || []));
+  return got.filter((x) => !hide.has(x.id)).map((x) => ({ ...x, rate: D16.tan_suat[c.school]?.[x.id] ?? null })).sort((x, y) => (x.rate ?? 99) - (y.rate ?? 99));
+}
+/** Mọi cách khớp điều kiện, chưa ẩn cách trùng ý. Dùng để đo tần suất. */
+export function matchRawPatterns(c) {
   const p = c.pos, me = c.menh, tri = [me, m12(me + 4), m12(me + 8)], quad = [...tri, m12(me + 6)];
   const inn = (set, ...a) => a.every((n) => set.includes(p[n])), br = (n) => brightOf(n, p[n], c.school), good = (n) => GOOD.includes(br(n));
-  const sat = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Kiếp', 'Địa Không'].filter((n) => quad.includes(p[n]));
   const voided = c.byB[me].tuan || c.byB[me].triet, hoaAt = (b) => c.byB[b].stars.filter((s) => s.hoa && s.hoa !== 'Hóa Kỵ').length > 0;
   const rules = {
     tu_phu_trieu_vien: [inn(tri, 'Tử Vi', 'Thiên Phủ') && good('Tử Vi') && good('Thiên Phủ'), 'Tử Vi, Thiên Phủ cùng nằm trong tam hợp Mệnh và đều từ Đắc trở lên'],
@@ -113,7 +121,7 @@ function findPatterns(c) {
     co_cu_dong_lam: [p['Thiên Cơ'] === p['Cự Môn'] && quad.includes(p['Cự Môn']), 'Thiên Cơ đồng cung Cự Môn (Mão hoặc Dậu) trong tam phương tứ chính'],
     thach_trung_an_ngoc: [p['Cự Môn'] === me && [0, 6].includes(me) && (hoaAt(me) || p['Lộc Tồn'] === me), 'Cự Môn thủ Mệnh ở Tý hoặc Ngọ, có Hóa Lộc, Quyền, Khoa hoặc Lộc Tồn'],
     ma_dau_doi_kiem: [me === 6 && p['Kình Dương'] === 6, 'Mệnh ở Ngọ có Kình Dương'],
-    hinh_tu_giap_an: [p['Liêm Trinh'] === p['Thiên Tướng'] && p['Kình Dương'] === p['Thiên Tướng'], 'Liêm Trinh, Thiên Tướng, Kình Dương cùng một cung'],
+    hinh_tu_giap_an: [p['Liêm Trinh'] === p['Thiên Tướng'] && p['Kình Dương'] === p['Thiên Tướng'] && quad.includes(p['Thiên Tướng']), 'Liêm Trinh, Thiên Tướng, Kình Dương cùng một cung trong tam phương tứ chính của Mệnh'],
   };
   // 37 cách bổ sung trong data/16. Điều kiện viết theo Toàn Thư, xem cột trigger của file đó.
   const L = m12(me - 1), R = m12(me + 1), at = (n, b) => p[n] === b, here = (...a) => a.every((n) => p[n] === me), giap = (a, b) => (at(a, L) && at(b, R)) || (at(a, R) && at(b, L)), H = (k) => p[c.sihua[k]], loc = [p['Lộc Tồn'], H('loc')], dien = m12(me + 3), hop = m12(1 - me), blank = (b) => c.byB[b].tuan || c.byB[b].triet, sat4 = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'].some((n) => p[n] === me), dim = (n) => ['Hãm', 'Bất đắc'].includes(br(n)), ma = p['Thiên Mã'], khoi = p['Thiên Khôi'], viet = p['Thiên Việt'];
@@ -129,10 +137,11 @@ function findPatterns(c) {
     loc_ma_giao_tri: quad.includes(ma) && loc.includes(ma) && !blank(ma), co_luong_gia_hoi: here('Thiên Cơ', 'Thiên Lương'), khong_kiep_thu_menh: here('Địa Không') || here('Địa Kiếp'), khong_kiep_giap_menh: giap('Địa Không', 'Địa Kiếp'), hoa_linh_giap_menh: giap('Hỏa Tinh', 'Linh Tinh'),
     kinh_da_giap_ky: H('ky') === me && giap('Kình Dương', 'Đà La'), ma_lac_khong_vong: quad.includes(ma) && blank(ma), cu_hoa_kinh: here('Cự Môn') && inn(quad, 'Hỏa Tinh', 'Kình Dương'),
   });
-  // Cách hiếm đứng trước. Khi hai cách trùng ý thì giữ cách chặt hơn.
-  const cover = { quan_than_khanh_hoi: ['ta_huu_giap_menh'], loc_hop_uyen_uong: ['song_loc_trieu_vien'] }, notes = [sat.length ? `Có sát tinh hội về: ${sat.join(', ')}` : 'Không có sát tinh hội về Mệnh', voided ? 'Cung Mệnh gặp Tuần hoặc Triệt' : null].filter(Boolean);
-  const got = [...D07.tu_vi_toan_thu_12_classic_patterns.filter((x) => rules[x.id][0]).map((x) => ({ id: x.id, name: x.name_vi, why: rules[x.id][1], summary: x.summary })), ...D16.patterns.filter((x) => rules[x.id]).map((x) => ({ id: x.id, name: x.name_vi, hanzi: x.hanzi, tone: x.tone, why: x.trigger, summary: x.trigger }))], hide = new Set(got.flatMap((x) => cover[x.id] || []));
-  return got.filter((x) => !hide.has(x.id)).map((x) => ({ ...x, rate: D16.tan_suat[x.id] ?? null, notes })).sort((x, y) => (x.rate ?? 99) - (y.rate ?? 99));
+  // Sát tinh và Tuần, Triệt xét theo cung mà cách nói tới: hai cách của Điền Trạch nhìn vào Điền, còn lại nhìn vào Mệnh.
+  const FOCUS = { nguyet_sinh_thuong_hai: dien, nhat_nguyet_chieu_bich: dien };
+  const focusOf = (b) => { const set = [b, m12(b + 4), m12(b + 8), m12(b + 6)], P = c.byB[b]; return { id: P.id, name: P.name, sat: SAT6.filter((n) => set.includes(p[n])), voided: !!(P.tuan || P.triet) }; };
+  const withFocus = (x) => { const focus = focusOf(FOCUS[x.id] ?? me); return { ...x, focus, notes: [focus.sat.length ? `Có sát tinh hội về: ${focus.sat.join(', ')}` : `Không có sát tinh hội về ${focus.name}`, focus.voided ? `Cung ${focus.name} gặp Tuần hoặc Triệt` : null].filter(Boolean) }; };
+  return [...D07.tu_vi_toan_thu_12_classic_patterns.filter((x) => rules[x.id][0]).map((x) => ({ id: x.id, name: x.name_vi, why: rules[x.id][1], summary: x.summary })), ...D16.patterns.filter((x) => rules[x.id]).map((x) => ({ id: x.id, name: x.name_vi, hanzi: x.hanzi, tone: x.tone, why: x.trigger, summary: x.trigger }))].map(withFocus);
 }
 
 const starText = (s) => s.name + (s.bright ? ` (${s.bright})` : '') + (s.hoa ? ` ${s.hoa}` : '');
