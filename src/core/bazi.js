@@ -92,11 +92,11 @@ function shenSha(P, names) {
   for (const x of D17.items) {
     const T = x.table; let hit = [], what = '';
     if (x.by === 'month') { if (mb == null) continue; const [k, i] = T[mb].split(':'); hit = names.filter((n) => P[n][k] === +i); what = k === 'can' ? CAN[+i] : CHI[+i]; }
-    else if (x.by === 'day_stem') { hit = byChi(T[dm]); what = hit.map((n) => CHI[P[n].chi]).join(', '); }
+    else if (x.by === 'day_stem') { hit = byChi(T[dm]); what = [...new Set(hit.map((n) => CHI[P[n].chi]))].join(', '); }
     else if (x.by === 'day_branch') { hit = byChi(T[P.day.chi], 'day'); what = CHI[T[P.day.chi]]; }
     else if (x.by === 'year_branch') { if (!P.year) continue; hit = byChi(T[P.year.chi], 'year'); what = CHI[T[P.year.chi]]; }
     else if (x.by === 'day_pillar' ? T.some(same) : mb != null && same(T[Math.floor(m12(mb - 2) / 3)])) { hit = ['day']; what = pillarName(P.day); }
-    if (hit.length) out.push(item(x.name_vi.replace(' (Bát Tự)', ''), `${what} → có ở ${tru(hit)}`, x.rule, 'thansat.' + x.id));
+    if (hit.length) out.push({ ...item(x.name_vi.replace(' (Bát Tự)', ''), `${what} → có ở ${tru(hit)}`, x.rule, 'thansat.' + x.id), pillars: hit });
   }
   return out;
 }

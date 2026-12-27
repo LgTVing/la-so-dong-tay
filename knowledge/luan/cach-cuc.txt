@@ -48,4 +48,4 @@ khong_kiep_giap_menh|Không Kiếp Giáp Mệnh|Hai bên Mệnh đều có kho�
 hoa_linh_giap_menh|Hỏa Linh Giáp Mệnh|Hai ngọn lửa đứng hai bên, môi trường quanh bạn hay gấp gáp. Bạn phản ứng nhanh và chịu áp lực tốt|Sống giữa tiếng chuông báo cháy lâu ngày thì mệt mà không biết. Tạo cho mình một góc thật chậm
 kinh_da_giap_ky|Kình Đà Giáp Kỵ|Hóa Kỵ ở Mệnh, hai bên có Kình và Đà. Bạn dễ thấy mình bị kẹp: tiến thì vướng, lùi thì tiếc|Lúc bị kẹp, đừng tìm lối thoát lớn. Gỡ một việc nhỏ nhất trước, thế kẹp sẽ lỏng dần
 ma_lac_khong_vong|Mã Lạc Không Vong|Ngựa gặp Tuần hoặc Triệt: muốn đi mà hay bị hoãn, đi rồi lại đổi hướng|Chuyến đi trễ chưa hẳn là hỏng. Chừa dư thời gian và đặt vé đổi được
-cu_hoa_kinh|Cự Hỏa Kình|Lời nói, lửa và lưỡi dao cùng hội về. Bạn nói trúng, nói mạnh, và có lúc nói quá tay|Lúc giận thì viết ra, để qua đêm rồi hãy gửi.
+cu_hoa_kinh|Cự Hỏa Kình|Lời nói, lửa và lưỡi dao cùng hội về. Bạn nói trúng, nói mạnh, và có lúc nói quá tay|Lúc giận thì viết ra, để qua đêm rồi hãy gửi

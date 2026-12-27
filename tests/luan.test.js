@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { buildReport, buildTiming } from '../src/core/report.js';
 import { interpret, luanText, measure } from '../src/luan/index.js';
 import { interpretDay } from '../src/luan/ngay.js';
-import { strengthLevel } from '../src/luan/tuvan.js';
+import { strengthLevel, tuviEssay } from '../src/luan/tuvan.js';
 import { matchPair, pairEast, pairWest } from '../src/luan/duyen.js';
 import { westEssay } from '../src/luan/tay.js';
 import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
-import { analyzeTuVi, rankPalaces, starNote, cachPara } from '../src/luan/tuvi.js';
+import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy } from '../src/luan/tuvi.js';
 import { commander } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -166,3 +166,53 @@ test('không tự mâu thuẫn: bảng khớp lời, mức chung nằm giữa ha
   }
 });
 test('xem duyên đổi chỗ hai người thì số đo không đổi', () => { const f = (o) => Object.values(o).map((x) => x.toFixed(6)).join(); for (let i = 0; i < 60; i++) { const [a, b] = [person(1960, 2000), person(1960, 2000)].map((p) => buildReport(p, {})); assert.equal(f(pairEast(a, b).v), f(pairEast(b, a).v)); assert.equal(f(pairWest(a, b).v), f(pairWest(b, a).v)); } });
+
+const THU_TU = ['trụ năm', 'trụ tháng', 'trụ ngày', 'trụ giờ'], thanSat = (rep) => rep.east.systems[0].sections.find((s) => s.id === 'bt_thansat').items;
+test('Thần Sát: không lặp chi, trụ xếp năm, tháng, ngày, giờ', () => {
+  const x = thanSat(buildReport({ date: '1970-10-15', time: '09:30', gender: 'male' })).find((i) => i.label.startsWith('Thái Cực'));
+  assert.equal(x.value, 'Tuất, Thìn → có ở trụ năm, trụ tháng, trụ ngày'); assert.deepEqual(x.pillars, ['year', 'month', 'day']);
+  let namGio = 0, baTru = 0;
+  for (let i = 0; i < 300; i++) {
+    const p = person(1945, 2000); if (i % 5 === 0) p.time = null;
+    const rep = buildReport(p, {}), at = {};
+    for (const it of thanSat(rep)) { const [what, where] = it.value.split(' → có ở '); if (!where) continue; if (it.pillars) { const c = what.split(', '); assert.equal(new Set(c).size, c.length, it.value); } at[it.refs[0]] ||= new Set(); for (const q of where.split(', ')) at[it.refs[0]].add(q); }
+    for (const g of interpret(rep, NOW).bazi.bt_thansat) for (const para of g.paras) {
+      if (!at[para.refs[0]]) continue;
+      const want = THU_TU.filter((q) => at[para.refs[0]].has(q)), head = para.text.split(':')[0], found = want.slice(1).map((q) => head.indexOf(q));
+      assert.ok(g.title.toLowerCase().startsWith(want[0]), `${g.title} ${head}`); assert.ok(found.every((n, k) => n >= 0 && (!k || n > found[k - 1])), head);
+      if (want.includes('trụ năm') && want.includes('trụ giờ')) namGio++; if (!p.time) { baTru++; assert.ok(!want.includes('trụ giờ')); }
+    }
+  }
+  assert.ok(namGio > 0 && baTru > 0, `${namGio} ${baTru}`);
+});
+
+test('Mệnh Vô chính diệu: câu mượn sao chỉ mở một lần, hai sao và một sao', () => {
+  const menh = (paras) => { const l = paras.map((x) => x.text); assert.equal(l.join(' ').split('từ cung đối diện, nên').length - 1, 1, l.join(' | ')); return l; };
+  let two = 0, one = 0;
+  for (let i = 0; i < 600 && (two < 5 || !one); i++) {
+    const p = person(1950, 2000), rep = buildReport(p, {}), c = rep.east.systems[1].data, t = analyzeTuVi(c), { list, from } = mainsOf(t, t.P.menh.b); if (!from) continue;
+    assert.equal(list.length, 2); two++; // lá thật: cung đối diện của Mệnh trống luôn có hai chính tinh
+    const [a, b] = list.map((s) => s.name), l = menh(interpret(rep, NOW).tuvi.palaces.find((x) => x.id === 'menh').paras), at = l.findIndex((s) => s.startsWith(`Mệnh mượn ${a}`));
+    assert.ok(l[at].startsWith(`Mệnh mượn ${a} và ${b} từ cung đối diện, nên những nét này thường hiện rõ khi bạn ra ngoài. Phần ${a} trong bạn: `), l[at]); assert.ok(l[at + 1].startsWith(`Phần ${b} trong bạn: `), l[at + 1]);
+    const gone = list.find((q) => !['Thái Dương', 'Thái Âm'].includes(q.name)); if (!gone) continue; // Phụ Mẫu luôn cần Nhật Nguyệt
+    const keep = list.find((q) => q !== gone).name; from.stars.splice(from.stars.indexOf(gone), 1); one++; // lá dựng: chỉ còn một sao để mượn
+    const m = menh(tuviEssay(t, Object.fromEntries(c.palaces.map((q) => [q.id, 2])), 'x', false).palaces.find((x) => x.id === 'menh').paras), s = m.find((x) => x.startsWith(`Mệnh mượn ${keep}`));
+    assert.ok(s.startsWith(`Mệnh mượn ${keep} từ cung đối diện, nên nét này thường hiện rõ khi bạn ra ngoài. `) && !s.includes('trong bạn: '), s);
+  }
+  assert.ok(two && one, `${two} ${one}`);
+});
+
+test('Mạch nối ẩn đúng cách cục đã lên thư, giữ cách nặng', () => {
+  let n = 0;
+  for (let i = 0; i < 600 && n < 10; i++) {
+    const rep = buildReport(person(1950, 2000), {}), c = rep.east.systems[1].data, first = c.patterns.slice(0, 4), light = c.patterns.find((x) => !isHeavy(x)), heavy = first.find(isHeavy);
+    if (!heavy || !first.includes(light)) continue; n++;
+    const L = interpret(rep, NOW), cach = L.links.tuvi.filter((x) => x.cach), shown = cach.filter((x) => !x.inLetter).map((x) => x.cachId);
+    assert.deepEqual(cach.map((x) => x.cachId), first.map((x) => x.id)); assert.deepEqual(cach.filter((x) => x.inLetter).map((x) => x.cachId), [light.id]);
+    assert.ok(L.letter.some((s) => s.title.endsWith(CACH[light.id][0]))); assert.ok(shown.includes(heavy.id) && !shown.includes(light.id));
+  }
+  assert.ok(n > 0);
+  for (let i = 0; i < 30; i++) { const L = interpret(buildReport(person(2012, 2022), {}), NOW); assert.equal(L.letter.length, 0); assert.ok(!L.links.tuvi.some((x) => x.inLetter)); }
+});
+
+test('các trường trong cach-cuc.txt không kết thúc bằng dấu chấm', () => { for (const [id, v] of Object.entries(CACH)) for (const s of v) assert.ok(!s.endsWith('.'), `${id}: ${s}`); });

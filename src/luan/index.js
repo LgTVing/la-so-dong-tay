@@ -107,7 +107,7 @@ export function interpret(rep, today = { y: new Date().getFullYear() }, opt = {}
   ];
   void cls;
   const missing = [!t && 'Chưa có giờ sinh nên phần luận chỉ dựa vào Bát Tự ba trụ, chưa có Tử Vi.', !gender && 'Chưa có giới tính nên chưa luận được đại vận.'].filter(Boolean);
-  return { overview, strong: strong.map((p) => p.name), weak: weak.map((p) => p.name), portrait, links: { tuvi: t ? tuviLinks(t, kid) : [], bazi: baziLinks(a) }, domains, palaces: palace ? t.c.palaces.map((p) => palace[p.id]) : [], decades, years, highlights: { good: good.map((y) => y.year), slow: slow.map((y) => y.year) }, advice: adv, missing, letter, tuvi: te && { cach: kid ? [] : t.c.patterns.map((x, i) => cachPara(t, x, !i)), all: te.all, axes: te.axes, palaces: te.palaces }, bazi: be.sections };
+  return { overview, strong: strong.map((p) => p.name), weak: weak.map((p) => p.name), portrait, links: { tuvi: t ? tuviLinks(t, kid).map((x) => (x.cach ? { ...x, cachId: x.refs[0].slice('tvcach.'.length), inLetter: !kid && x.refs[0] === `tvcach.${star?.id}` } : x)) : [], bazi: baziLinks(a) }, domains, palaces: palace ? t.c.palaces.map((p) => palace[p.id]) : [], decades, years, highlights: { good: good.map((y) => y.year), slow: slow.map((y) => y.year) }, advice: adv, missing, letter, tuvi: te && { cach: kid ? [] : t.c.patterns.map((x, i) => cachPara(t, x, !i)), all: te.all, axes: te.axes, palaces: te.palaces }, bazi: be.sections };
 }
 /** Bản rút gọn dạng chữ cho chatbot. */
 export function luanText(L, w) {
