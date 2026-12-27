@@ -10,7 +10,7 @@ import { dayInfo } from '../src/core/trachnhat.js';
 import { D10, palaceOf, maiHoaByNumbers, lucHao } from '../src/core/kinhdich.js';
 import { calcWestern, houseCusps, longitude, transits } from '../src/core/western.js';
 import { lifePaths, pinnacles, nameNumbers } from '../src/core/numerology.js';
-import { buildReport, buildTiming, InputError } from '../src/core/report.js';
+import { buildReport, buildTiming, makeBirth, InputError } from '../src/core/report.js';
 import { CHI, pillarName } from '../src/core/util.js';
 
 const { astro } = iz, { Solar, LunarUtil } = lj;
@@ -131,3 +131,7 @@ test('hai trường phái tách riêng, không có điểm tổng', () => {
 });
 test('từ chối dữ liệu sai', () => { for (const i of [{ date: '1995-02-30' }, { date: '1800-01-01' }, { date: '1995-01-01', time: '25:00' }, { date: 'abc' }, { date: '1995-01-01', gender: 'x' }, { date: '1995-01-01', lat: 200, lng: 1 }]) assert.throws(() => buildReport(i), InputError); });
 void tenGod; void lifeStage; void dayPillarOf; void LunarUtil;
+
+test('sinh ở nơi dùng lịch Trung Quốc thì âm lịch tính theo UTC+8, ở Việt Nam thì UTC+7', () => {
+  const f = (timezone) => makeBirth({ date: '1985-02-15', time: '12:00', timezone }).lunar; assert.deepEqual([f('Asia/Hong_Kong').month, f('Asia/Ho_Chi_Minh').month], [12, 1]); // Tết 1985: Việt Nam 21/1, Trung Quốc 20/2
+});

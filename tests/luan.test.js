@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 import { buildReport, buildTiming } from '../src/core/report.js';
 import { interpret, luanText } from '../src/luan/index.js';
 import { interpretDay } from '../src/luan/ngay.js';
-import { STRONG, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
+import { matchPair } from '../src/luan/duyen.js';
+import { westEssay } from '../src/luan/tay.js';
+import { D07, D16, D17 } from '../src/core/util.js';
+import { calcTuVi } from '../src/core/tuvi.js';
+import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
 import { commander } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -55,3 +59,51 @@ test('giải nghĩa ngày: ngày trước khi sinh thì không luận, mỗi bê
   assert.equal(f(1995, 11, 4), null); const L = f(2026, 12, 27); assert.equal(L.east.title, 'Ất Hợi'); for (const k of ['east', 'west']) for (const r of refsOf(L[k])) assert.ok([k, 'both'].includes(school.get(r)), k + ' ' + r);
   assert.match(L.west.title, /Sư Tử/); assert.match(strings(L.west).join(' '), /Ngày cá nhân số 2/); assert.notDeepEqual(f(2026, 12, 28).east.first, L.east.first);
 });
+
+const NOW = { y: 2026, m: 12, d: 27 }, BAD = /undefined|NaN|\[object|\bnull\b|\{\w+\}|\.\.| ,|\. \.|của người kia kia/, paraTexts = (o, out = []) => { if (o && typeof o === 'object') { if (typeof o.text === 'string' && o.why) out.push(o.text); Object.values(o).forEach((v) => paraTexts(v, out)); } return out; };
+test('kho lời tư vấn đủ ô cho mọi dạng', () => {
+  for (const [id, c] of Object.entries(TV.cung)) for (const k of ['thuan', 'song', 'lang', 'nang']) assert.equal(c[k].length, 2, `${id}.${k}`); assert.equal(Object.keys(TV.cung).length, 12); for (const c of Object.values(TV.cung)) for (const k of ['hanh', 'vung', 'nghi', 'cho', 'can', 'hoi']) assert.ok(c[k]?.[0], k);
+  assert.equal(Object.keys(TV.lv).length, 7); for (const [id, d] of Object.entries(TV.lv)) { for (const b of [0, 1, 2]) for (const t of [0, 1, 2]) assert.ok(d[`b${b}t${t}`]?.[0], `${id} b${b}t${t}`); for (const g of ['ty', 'thuc', 'tai', 'quan', 'an']) assert.ok(d['n_' + g]); for (const x of ['s0', 's1', 's2']) assert.equal(d[x].length, 3, id + x); }
+  assert.equal(Object.keys(TV.chung.truc).length, 24); assert.equal(Object.keys(TV.bt.can_tru).length, 30); assert.equal(Object.keys(TV.bt.dong_chay).length, 15); assert.equal(Object.keys(DUYEN.dang).length, 12); assert.equal(Object.keys(DUYEN.tay).length, 27); assert.equal(Object.keys(DUYEN.dang_tay).length, 12); assert.equal(Object.keys(TAY.mat_troi).length, 12);
+  for (const s of strings([TV, TAY, DUYEN])) assert.doesNotMatch(s, STRONG);
+});
+test('lời tư vấn: không từ mạnh, ít lặp trong một bài, hai người khác nhau ra bài khác nhau', () => {
+  const ids = new Set(buildGraph().nodes.map((n) => n.id)), sets = []; let dup = 0, words = 0;
+  for (let i = 0; i < 250; i++) {
+    const p = person(1945, 2006); if (i % 6 === 0) delete p.time; if (i % 9 === 0) delete p.gender; if (i % 2) Object.assign(p, { lat: 21.03, lng: 105.85, name: 'Trần Văn An' }); const rep = buildReport(p, {}), L = interpret(rep, NOW), W = westEssay(rep, NOW), tag = JSON.stringify(p);
+    for (const s of strings([L.letter, L.tuvi, L.bazi, W, L.domains, L.years, L.decades])) { assert.doesNotMatch(s, STRONG, tag + s); assert.doesNotMatch(s, BAD, tag + s); } for (const r of refsOf([L.letter, L.tuvi, L.bazi, W])) assert.ok(ids.has(r), 'mã lạ ' + r);
+    assert.ok(L.letter.length >= 4, tag); for (const k of ['bt_tru', 'bt_hanh', 'bt_goc', 'bt_quanhe', 'bt_thansat']) assert.ok(L.bazi[k]?.length, k); assert.ok(W.cn_sao.length === 3 && W.ts_goc);
+    if (L.tuvi) { assert.equal(L.tuvi.palaces.length, 12); assert.equal(L.tuvi.axes.length, 6); const S = paraTexts(L.tuvi.palaces).flatMap((t) => t.split(/(?<=\.) /)).filter((t) => t.length > 45), u = new Set(S); dup += S.length - u.size; words += S.join(' ').split(' ').length; sets.push(u); }
+  }
+  assert.ok(words / sets.length > 2000, 'quá ngắn'); assert.ok(dup / sets.length < 10, 'lặp nhiều'); let share = 0; for (let i = 1; i < sets.length; i++) share += [...sets[i]].filter((x) => sets[i - 1].has(x)).length / sets[i].size; assert.ok(share / (sets.length - 1) < 0.5, 'các bài quá giống nhau');
+});
+test('trẻ em không nhận lời tư vấn về nghề, tiền, đôi lứa', () => { for (let i = 0; i < 60; i++) { const L = interpret(buildReport(person(2012, 2022), {}), NOW); assert.equal(L.letter.length, 0); for (const d of L.domains) assert.ok(!d.sau && !d.buoc); const t = paraTexts(L.tuvi).join(' '); for (const c of Object.values(TV.cung)) for (const k of ['thuan', 'song', 'lang', 'nang']) assert.ok(!t.includes(c[k][0])); } });
+test('xem duyên: hai bên tách riêng, có lý do, không phán nên hay không nên', () => {
+  const school = new Map(buildGraph().nodes.map((n) => [n.id, n.school])), names = new Set(), lv = { hut: [0, 0, 0, 0, 0], song: [0, 0, 0, 0, 0] };
+  for (let i = 0; i < 250; i++) {
+    const y = int(1960, 2000), a = person(y, y), b = person(Math.max(1950, y - 8), Math.min(2006, y + 8)); if (i % 7 === 0) delete b.time; const type = ['tinh', 'ban', 'viec'][i % 3], M = matchPair(buildReport(a, {}), buildReport(b, {}), { type, name: i % 4 ? '' : 'Minh', today: NOW });
+    for (const s of strings(M)) { assert.doesNotMatch(s, STRONG, s); assert.doesNotMatch(s, BAD, s); assert.doesNotMatch(s, /nên cưới|nên chia tay|không hợp nhau|khắc nhau|phần trăm/i, s); } for (const k of ['east', 'west']) for (const r of refsOf(M[k])) assert.ok([k, 'both'].includes(school.get(r)), `${k} ${r}`);
+    assert.equal(M.type, type); assert.equal(M.east.mat.length, type === 'tinh' ? 4 : 3); if (type !== 'tinh') assert.doesNotMatch(strings(M).join(' '), /Phu Thê|tình cảm đôi lứa|lãng mạn/); else { names.add(M.east.ten); lv.hut[M.east.mat[0].level]++; lv.song[M.east.mat[2].level]++; }
+  }
+  assert.ok(names.size >= 8, String(names.size)); for (const l of Object.values(lv)) assert.ok(Math.max(...l) / l.reduce((x, y) => x + y) < 0.65);
+  const A = buildReport({ date: '1995-11-05', time: '08:30', gender: 'female' }, {}), kid = buildReport({ date: '2012-03-04', time: '08:30', gender: 'male' }, {}), k = matchPair(A, kid, { type: 'tinh', today: NOW }); assert.equal(k.type, 'ban'); assert.match(k.note, /18 tuổi/); assert.ok(!k.east.mat.some((m) => m.id === 'hut') && !k.west.mat.some((m) => m.id === 'hut'));
+});
+
+test('cách cục, Thần Sát, Nhật Chủ theo mùa, sao ở Mệnh, vận qua cung: đủ lời và không từ mạnh', () => {
+  const all = [...D07.tu_vi_toan_thu_12_classic_patterns, ...D16.patterns]; assert.equal(new Set(all.map((p) => p.id)).size, 49); for (const p of all) { assert.equal(CACH[p.id]?.length, 3, p.id); assert.ok(D16.tan_suat[p.id] > 0, `${p.id} chưa bao giờ khớp`); }
+  assert.equal(Object.keys(MUA.mua).length, 40); assert.equal(Object.keys(MUA.tho).length, 10); assert.equal(Object.keys(SAO_MENH).length, 14); for (const v of Object.values(SAO_MENH)) assert.equal(v.length, 4); assert.equal(Object.keys(VAN_CUNG).length, 12); for (const v of Object.values(VAN_CUNG)) assert.equal(v.length, 3); assert.equal(Object.keys(LIEN_CUNG).length, 21); for (const x of D17.items) assert.ok(TV.bt.than_sat[x.id]?.[0], x.id);
+  for (const s of strings([CACH, MUA, SAO_MENH, VAN_CUNG, LIEN_CUNG])) assert.doesNotMatch(s, STRONG);
+});
+test('cách cục khớp đúng điều kiện của sách', () => {
+  let n = 0; for (let i = 0; i < 3000; i++) {
+    const c = calcTuVi({ lunar: { year: int(1940, 2024), month: int(1, 12), day: int(1, 30), leap: false }, h: int(0, 11), gender: 'male' }), p = c.pos, me = c.menh, has = (id) => c.patterns.some((x) => x.id === id), side = [(me + 11) % 12, (me + 1) % 12];
+    assert.equal(has('tu_phu_dong_cung'), p['Tử Vi'] === me && p['Thiên Phủ'] === me); if (has('tu_phu_dong_cung')) { assert.ok([2, 8].includes(me)); n++; }
+    if (has('minh_chau_xuat_hai')) { assert.equal(c.byB[3].id, 'tai_bach'); assert.equal(c.byB[11].id, 'quan_loc'); } if (has('nguyet_sinh_thuong_hai')) assert.equal(c.byB[p['Thái Âm']].id, 'dien_trach');
+    if (has('kinh_da_giap_ky')) assert.equal(p['Lộc Tồn'], me); if (has('khong_kiep_giap_menh')) assert.deepEqual([p['Địa Không'], p['Địa Kiếp']].sort(), [...side].sort()); assert.ok(!(has('loc_hop_uyen_uong') && has('song_loc_trieu_vien')));
+  } assert.ok(n > 5);
+});
+test('Thần Sát bổ sung tra đúng', () => {
+  const f = (date, time = '12:00') => buildReport({ date, time, gender: 'male' }).east.systems[0].sections.find((s) => s.id === 'bt_thansat').items.map((i) => `${i.refs[0].split('.')[1]}@${i.value.split('có ở ')[1] || ''}`);
+  const L = f('1995-11-05', '08:35'); assert.ok(L.includes('thien_duc@trụ tháng') && L.includes('nguyet_duc@trụ tháng') && L.includes('hong_loan@trụ giờ')); // tháng Tuất: Thiên Đức và Nguyệt Đức đều là Bính; năm Hợi: Hồng Loan ở Thìn
+});
+test('người dưới 18 tuổi không nhận lời cách cục, tình cảm hay vận nghề nghiệp', () => { for (let i = 0; i < 60; i++) { const L = interpret(buildReport(person(2012, 2022), {}), NOW), s = strings(L).join(' '); assert.equal(L.tuvi.cach.length, 0); for (const v of Object.values(CACH)) assert.ok(!s.includes(v[1])); for (const v of Object.values(SAO_MENH)) assert.ok(!s.includes(v[2]) && !s.includes(v[3])); assert.ok(!/bạn đời|dễ rung động/.test(L.bazi.bt_thansat.flatMap((b) => b.paras).map((p) => p.text).join())); } });

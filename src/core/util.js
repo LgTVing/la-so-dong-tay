@@ -12,6 +12,9 @@ export const D04 = loadJson('data/04_western_astrology_rules.json');
 export const D05 = loadJson('data/05_numerology_rules.json');
 export const D07 = loadJson('data/07_eastern_classical_masters_canon.json');
 export const D08 = loadJson('data/08_special_cases.json');
+export const D09B = loadJson('data/09_luc_hao_ky_mon_28_mansions.json'); // Nhị Thập Bát Tú, Lục Hào, Kỳ Môn
+export const D16 = loadJson('data/16_cach_cuc_tu_vi.json'); // cách cục Tử Vi bổ sung
+export const D17 = loadJson('data/17_than_sat_bo_sung.json'); // Thần Sát bổ sung
 
 export const CAN = D01.heavenly_stems.map((s) => s.name_vi);
 export const CHI = D01.earthly_branches.map((b) => b.name_vi);

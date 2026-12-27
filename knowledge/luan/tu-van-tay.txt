@@ -1,0 +1,119 @@
+# Lời tư vấn cho Phương Tây
+# mat_troi
+aries|Cốt lõi của bạn là khởi động. Bạn thấy mình sống nhất khi được đi trước, và chán nhanh khi mọi thứ đã vào nếp. Điều đáng tập là ở lại thêm một đoạn sau lúc hào hứng
+taurus|Cốt lõi của bạn là giữ cho điều tốt được bền. Bạn chậm quyết mà quyết rồi thì khó lay. Người thương bạn cần biết rằng bạn đổi được, chỉ là cần thời gian
+gemini|Cốt lõi của bạn là hiểu và nối. Bạn cần nhiều câu chuyện, nhiều người, nhiều câu hỏi. Điều đáng tập là chọn một câu hỏi để theo tới cùng
+cancer|Cốt lõi của bạn là che chở. Bạn nhớ lâu, cảm sâu, và làm mọi thứ vì người mình coi là nhà. Điều đáng tập là nói ra lúc mình cần được chăm
+leo|Cốt lõi của bạn là tỏa ra. Bạn cho nhiều khi được trân trọng, và co lại khi bị coi thường. Điều đáng tập là vẫn làm hay khi không có khán giả
+virgo|Cốt lõi của bạn là làm cho tốt hơn. Bạn thấy lỗi trước khi thấy đẹp, với mình còn gắt hơn với người. Điều đáng tập là dừng ở mức đủ tốt
+libra|Cốt lõi của bạn là cân bằng. Bạn nghĩ cho cả hai phía nên quyết chậm. Điều đáng tập là chấp nhận rằng đôi khi có người không vui với lựa chọn của mình
+scorpio|Cốt lõi của bạn là đi tới tận đáy. Bạn không thích nửa vời, trong việc cũng như trong tình. Điều đáng tập là tin người trước khi có đủ bằng chứng
+sagittarius|Cốt lõi của bạn là tìm ý nghĩa. Bạn cần chân trời, cần tin vào điều gì đó lớn hơn mình. Điều đáng tập là để ý những chi tiết nhỏ trên đường
+capricorn|Cốt lõi của bạn là xây. Bạn chịu được đường dài và ít than. Điều đáng tập là cho phép mình vui trước khi tới đích
+aquarius|Cốt lõi của bạn là nghĩ khác. Bạn quan tâm con người nói chung, và đôi khi quên người cụ thể bên cạnh. Điều đáng tập là gần gũi mà không thấy mất tự do
+pisces|Cốt lõi của bạn là cảm. Bạn hòa vào người khác dễ tới mức quên mình đang ở đâu. Điều đáng tập là có một ranh giới mềm mà rõ
+# mat_trang
+aries|Khi buồn, bạn cần làm gì đó ngay. Người bên cạnh không cần khuyên, chỉ cần để bạn xả rồi nguội
+taurus|Khi buồn, bạn cần sự quen thuộc: món ăn, chỗ ngồi, một người ở yên bên cạnh
+gemini|Khi buồn, bạn cần nói. Kể ra được là nhẹ một nửa, kể cho đúng người thì nhẹ hẳn
+cancer|Khi buồn, bạn rút vào trong và mong có người tự nhận ra. Nói sớm một câu sẽ đỡ chờ
+leo|Khi buồn, bạn cần được nhìn thấy và được trấn an rằng mình vẫn quan trọng
+virgo|Khi buồn, bạn dọn dẹp, làm việc, sửa cái này cái kia. Đó là cách bạn xếp lại lòng mình
+libra|Khi buồn, bạn tìm người để cân bằng lại, và khó chịu nhất là không khí căng
+scorpio|Khi buồn, bạn im và giữ kín. Cảm xúc của bạn mạnh hơn điều bạn để lộ nhiều
+sagittarius|Khi buồn, bạn muốn đi. Một chuyến ngắn hoặc một cuốn sách hay kéo bạn lên nhanh
+capricorn|Khi buồn, bạn tự lo và tỏ ra ổn. Người thân có thể không biết bạn đang mệt
+aquarius|Khi buồn, bạn lùi ra để nghĩ. Người khác tưởng bạn lạnh, còn bạn chỉ đang tìm khoảng thở
+pisces|Khi buồn, bạn thấm luôn nỗi buồn của người khác. Âm nhạc, nước, giấc ngủ giúp bạn gột bớt
+# cung_moc
+aries|Ấn tượng đầu là nhanh và thẳng. Người ta nghĩ bạn tự tin hơn bạn thấy
+taurus|Ấn tượng đầu là điềm và dễ chịu. Người ta thường muốn ngồi lại lâu hơn
+gemini|Ấn tượng đầu là lanh lợi, giàu câu chuyện. Người ta dễ bắt chuyện với bạn
+cancer|Ấn tượng đầu là hiền và hơi giữ kẽ. Bạn mở lòng theo từng lớp
+leo|Ấn tượng đầu là nổi bật, kể cả khi bạn không cố
+virgo|Ấn tượng đầu là gọn gàng, kỹ. Người ta tin giao việc cho bạn sớm
+libra|Ấn tượng đầu là nhã nhặn, dễ gần. Ít ai biết bạn đang cân nhắc điều gì
+scorpio|Ấn tượng đầu là kín và có sức nặng. Người ta tò mò về bạn
+sagittarius|Ấn tượng đầu là cởi mở, vui, hơi vội
+capricorn|Ấn tượng đầu là nghiêm và đáng tin. Bạn thường trẻ ra theo năm tháng
+aquarius|Ấn tượng đầu là lạ và thân thiện, gần mà vẫn có khoảng cách
+pisces|Ấn tượng đầu là mềm, mơ màng, khiến người ta muốn kể chuyện
+# mercury
+Fire|Bạn nghĩ nhanh, nói thẳng, quyết bằng cảm hứng. Chuyện quan trọng nên ngủ một đêm rồi trả lời
+Earth|Bạn nghĩ theo việc cụ thể, cần ví dụ và con số. Bạn học chậm lúc đầu và nhớ lâu
+Air|Bạn nghĩ bằng cách trao đổi, nói ra rồi mới biết mình nghĩ gì
+Water|Bạn nghĩ bằng cảm nhận, nhớ không khí hơn nhớ câu chữ
+# venus
+Fire|Trong tình cảm bạn chủ động, thích được rung động, và cần người giữ được nhịp vui
+Earth|Trong tình cảm bạn tin vào hành động, sự có mặt và những thứ sờ được
+Air|Trong tình cảm bạn cần nói chuyện hợp trước, yêu sau
+Water|Trong tình cảm bạn cho nhiều và mong được hiểu mà không cần giải thích
+# mars
+Fire|Khi muốn gì bạn lao vào ngay. Sức bật lớn, nên chia chặng để khỏi hụt hơi
+Earth|Khi muốn gì bạn làm đều. Ít ồn, ít bỏ, và khó bị giục
+Air|Khi muốn gì bạn dùng lý lẽ, dùng người quen, dùng ý tưởng trước khi dùng sức
+Water|Khi muốn gì bạn đi vòng, chờ lúc, làm theo cảm xúc. Lúc giận bạn im lâu hơn bạn nói
+# du
+Fire|Lá số nhiều Lửa: sống nhiệt, nhanh, dễ truyền hứng. Cần người hoặc thói quen giúp hạ nhiệt
+Earth|Lá số nhiều Đất: thực tế, bền, đáng tin. Cần chừa chỗ cho điều chưa có kế hoạch
+Air|Lá số nhiều Khí: sống bằng ý tưởng và trao đổi. Cần kéo mình về cơ thể: ăn, ngủ, đi bộ
+Water|Lá số nhiều Nước: sống bằng cảm xúc và trực giác. Cần ranh giới để khỏi ngập
+# thieu
+Fire|Ít Lửa nên có lúc thiếu hứng để bắt đầu. Đi cùng người nhiệt sẽ kéo bạn lên
+Earth|Ít Đất nên kế hoạch dễ dừng ở ý định. Đặt hạn và con số giúp bạn chạm đất
+Air|Ít Khí nên bạn khó lùi ra để nhìn. Hỏi một người ngoài cuộc thường sáng ra
+Water|Ít Nước nên bạn hay bỏ qua cảm xúc cho tới khi nó dồn lại. Tập gọi tên điều mình thấy
+# ba_truc
+# Mặt Trời (điều mình muốn) và Mặt Trăng (điều mình cần) theo nguyên tố
+cung|Điều bạn muốn và điều bạn cần cùng một ngôn ngữ, nên bên trong khá liền mạch. Người khác đọc bạn dễ. Điểm yếu là bạn ít hiểu vì sao người ta nghĩ khác
+hop|Điều bạn muốn và điều bạn cần khác nhau mà nuôi được nhau. Bạn thường tìm ra cách để cả hai cùng được
+lech|Điều bạn muốn và điều bạn cần nói hai ngôn ngữ. Có lúc đạt được rồi vẫn thấy thiếu, vì phần kia chưa được hỏi tới. Trước khi đặt mục tiêu, nên hỏi thêm: nếu có nó, mình có thấy yên không
+# goc
+conjunction|{a} và {b} nằm chung một chỗ, nên {fa} và {fb} của bạn khó tách. Động tới cái này là động tới cái kia, mạnh khi cùng hướng và rối khi mệt|Ở bạn, {a} và {b} như hai người ở chung phòng: {fa} luôn kéo theo {fb}. Khi thấy mình phản ứng quá mức, thử hỏi xem phần nào đang nói|{a} đứng sát {b}, nên người khác thấy {fa} và {fb} của bạn là một. Bạn hiểu mình hơn khi tập tách hai điều này ra
+sextile|{a} và {b} giúp nhau: {fa} của bạn mở đường cho {fb}. Đây là khả năng có sẵn mà cần chủ động dùng|Giữa {a} và {b} có một cánh cửa khép hờ: đẩy nhẹ thì {fa} và {fb} hỗ trợ nhau, để yên thì không có gì xảy ra|{a} và {b} quen biết nhau. Khi bí ở {fb}, bạn có thể nhờ tới {fa}
+trine|{a} và {b} trôi cùng nhịp, nên bạn dùng {fa} để nuôi {fb} mà không thấy cố. Vì dễ quá nên bạn có thể không biết đó là tài|{a} thuận với {b}. Chỗ {fa} gặp {fb} là nơi bạn làm một mà được hai, và thường bị bạn coi là chuyện đương nhiên|Đường nối giữa {a} và {b} trơn tru: {fa} tự tìm được lối sang {fb}. Nên đem nó vào công việc thay vì để dành cho lúc rảnh
+square|{a} và {b} cọ nhau: {fa} kéo một đằng, {fb} kéo một nẻo. Chỗ này gây bực nhiều nhất và cũng dạy bạn nhiều nhất|Giữa {a} và {b} có ma sát. Mỗi lần {fa} lên tiếng thì {fb} phản đối, nên bạn hay thấy mình tự cản mình. Cho mỗi bên một thời điểm riêng thường gỡ được|{a} vuông với {b}: {fa} và {fb} không chịu nhường nhau. Nhiều người có góc này làm được việc lớn vì họ không ngồi yên nổi
+opposition|{a} và {b} đứng đối nhau: {fa} và {fb} hay thay phiên lấn át. Bạn thường thấy một nửa của mình ở người khác, rồi hoặc mến hoặc bực họ|{a} nhìn thẳng sang {b}. Có giai đoạn bạn sống bằng {fa}, có giai đoạn bằng {fb}. Trưởng thành ở đây là giữ được cả hai trong một ngày
+# so
+# Số chủ đạo: cốt lõi | cái bẫy | chỗ hợp
+1|Bạn sống bằng sự tự quyết. Có người đi trước dọn đường bạn lại thấy khó chịu, tự mở lối thì vui|Bẫy của số này là tưởng nhờ người là yếu|Hợp chỗ cho bạn quyền chịu trách nhiệm trọn một việc
+2|Bạn sống bằng sự hòa hợp. Bạn nghe được điều người ta chưa nói, và giữ được những mối quan hệ người khác làm vỡ|Bẫy của số này là chiều người khác tới lúc không biết mình thích gì|Hợp chỗ cần phối hợp, chăm sóc, đàm phán
+3|Bạn sống bằng sự biểu đạt. Ý tưởng, tiếng cười, câu chuyện là cách bạn thở|Bẫy của số này là vui ở bề mặt để khỏi chạm chuyện khó|Hợp chỗ được nói, được viết, được làm ra cái mới
+4|Bạn sống bằng nền nếp. Cái gì qua tay bạn cũng chắc hơn|Bẫy của số này là coi mọi thay đổi như một mối nguy|Hợp chỗ cần hệ thống, kỹ thuật, sự bền
+5|Bạn sống bằng trải nghiệm. Bạn học qua việc đi, thử, đổi|Bẫy của số này là rời đi đúng lúc sắp có kết quả|Hợp chỗ biến động, tiếp xúc nhiều, ít lặp lại
+6|Bạn sống bằng sự chăm lo. Nhà, người thân, cái đẹp quanh mình rất quan trọng với bạn|Bẫy của số này là lo thay cả phần người khác tới mức bỏ quên mình|Hợp chỗ cần trách nhiệm với con người hoặc thẩm mỹ
+7|Bạn sống bằng sự hiểu. Bạn cần khoảng lặng và khó tin điều chưa tự kiểm|Bẫy của số này là quan sát đời thay vì bước vào|Hợp chỗ nghiên cứu, phân tích, làm sâu một mình
+8|Bạn sống bằng kết quả. Bạn hiểu tiền, quyền và cái giá của chúng|Bẫy của số này là đo giá trị mình bằng thành tích|Hợp chỗ quản lý, kinh doanh, nơi được giao nguồn lực
+9|Bạn sống bằng tầm nhìn rộng. Bạn nghĩ cho nhiều người và khó làm việc mình thấy vô nghĩa|Bẫy của số này là cho đi rồi âm thầm mong được đáp|Hợp chỗ có ích cho cộng đồng, giáo dục, nghệ thuật
+11|Bạn sống bằng trực giác và sức truyền cảm. Bạn bắt được tín hiệu người khác bỏ qua, nên cũng dễ quá tải|Bẫy của số này là kỳ vọng quá cao vào mình rồi tê liệt|Hợp chỗ được truyền cảm hứng, và có lịch nghỉ thật
+22|Bạn sống bằng việc biến điều lớn thành điều có thật. Tầm nhìn đi cùng sức làm|Bẫy của số này là ôm một việc quá to khi chưa có đội|Hợp chỗ xây dựng dài hạn, có người cùng gánh
+33|Bạn sống bằng sự nâng đỡ. Người ta thấy được an ủi khi ở gần bạn|Bẫy của số này là quên rằng mình cũng cần được đỡ|Hợp chỗ dạy, chữa lành, chăm sóc, kèm ranh giới rõ
+# o_trong
+# Số vắng trong biểu đồ ngày sinh, và cách bù
+1|Vắng số 1: khó nói thẳng điều mình muốn. Tập bắt đầu câu bằng chữ tôi
+2|Vắng số 2: dễ bỏ qua cảm xúc của người khác. Tập hỏi thêm một câu trước khi khuyên
+3|Vắng số 3: ít tin vào ý tưởng của mình. Ghi lại ý, đừng chấm điểm ngay
+4|Vắng số 4: ngại việc tỉ mỉ, lặp lại. Dùng danh sách và lịch để chúng nhớ hộ
+5|Vắng số 5: khó giữ mình ở giữa khi mọi thứ kéo hai phía. Đặt một việc cố định mỗi ngày làm mốc
+6|Vắng số 6: chuyện nhà và sáng tạo dễ bị để sau. Đặt lịch cho chúng như đặt lịch làm
+7|Vắng số 7: ít dừng lại rút kinh nghiệm. Mỗi tháng viết vài dòng nhìn lại
+8|Vắng số 8: chuyện tiền và sắp xếp dễ rối. Có một hệ thống đơn giản là đủ
+9|Vắng số 9: ít nghĩ tới bức tranh lớn. Trước việc quan trọng, hỏi nó để làm gì
+# cap_so
+cung|Số ngày sinh trùng tinh thần với số chủ đạo, nên cách bạn làm và điều bạn hướng tới khá nhất quán. Đổi lại, cái bẫy của số ấy cũng nặng hơn
+hop|Số ngày sinh khác số chủ đạo mà cùng nhóm, nên tài lẻ của bạn dễ phục vụ được cho hướng lớn
+khac|Số ngày sinh và số chủ đạo thuộc hai nhóm khác nhau: tài bạn có sẵn không hẳn là tài bạn cần. Người ở thế này thường đi vòng một lần rồi mới thấy hai thứ ấy bổ sung cho nhau
+# ngan
+# Tên ngắn cho chức năng của sao, dùng giữa câu
+Sun|bản sắc của mình
+Moon|cảm xúc
+Mercury|lời nói
+Venus|cách yêu thương
+Mars|sức hành động
+Jupiter|niềm tin
+Saturn|sự nghiêm khắc
+Uranus|nhu cầu tự do
+Neptune|trí tưởng tượng
+Pluto|sức chuyển hóa
+asc|cách xuất hiện
+mc|hướng sự nghiệp

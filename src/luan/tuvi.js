@@ -1,7 +1,7 @@
 // Luận Tử Vi: đánh giá từng cung theo tam phương tứ chính, đọc 12 cung, mạch nối giữa các cung, đại hạn, từng năm.
 import { CAN, m12, slug } from '../core/util.js';
 import { CUNG, starRef, sihuaOf, yearOverlay, HOA, luuNienDaiHan } from '../core/tuvi.js';
-import { SAO, BO, HOA_CUNG, PHU, CUNG_NGAN, D08B, say, join, low, cap } from './content.js';
+import { CACH, SAO, BO, HOA_CUNG, PHU, CUNG_NGAN, D08B, say, join, low, cap } from './content.js';
 
 const K = D08B.tuvi_deep_logic, PW = K.palace_evaluation_weights, BR = Object.fromEntries(Object.entries({ Miếu: 'M', Vượng: 'V', Đắc: 'D', Bình: 'B', Lợi: 'B', 'Bất đắc': 'H', Hãm: 'H' }).map(([a, b]) => [a, K.brightness_multipliers[b].multiplier]));
 const VOID = K.tuan_and_triet_voids.effect_rules.bright_star_hit_by_void_multiplier, SAT = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp'], CAT = ['Tả Phụ', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Văn Xương', 'Văn Khúc'];
@@ -51,8 +51,15 @@ export function readPalace(a, id) {
   return { id, name: nameOf(p), b, v: a.T[b], paras: out, nen: [...new Set(list.map((s) => SAO[s.name].nen))], giu: [...new Set(list.map((s) => SAO[s.name].giu))], mains: list.map((s) => s.name) };
 }
 
+/** Cách mà sách xưa nói nặng lời. */
+export const isHeavy = (x) => x.tone === 'nang_ganh' || ['hinh_tu_giap_an', 'ma_dau_doi_kiem'].includes(x.id);
+/** Lời cho một cách cục: nghĩa đời thường, mặt cần để ý, độ hiếm. */
+export function cachPara(a, x, end = true) {
+  const [name, life, mind] = CACH[x.id], bad = isHeavy(x), sat = x.notes[0].startsWith('Có'), v = a.c.byB[a.c.menh];
+  return { title: name, ...say(`${life}. ${mind}. ${!end ? '' : bad ? 'Sách xưa nói cách này bằng lời khá nặng. Tôi chỉ giữ phần giúp bạn hiểu mình.' : sat ? `Trong lá số của bạn, ${join(x.notes[0].replace('Có sát tinh hội về: ', '').split(', '))} cũng nhìn vào Mệnh, nên nét này cần thời gian và va chạm mới rõ.` : 'Không có sát tinh nào nhìn vào Mệnh, nên nét này khá thuần.'}${end && !bad && (v.tuan || v.triet) ? ' Mệnh có Tuần hoặc Triệt, nên thường thấy rõ hơn ở nửa sau của đời.' : ''}`, [`Điều kiện: ${x.why}`, ...x.notes, x.rate != null && `Khoảng ${String(x.rate).replace('.', ',')} trong 100 lá số có cách này`], ['tvcach.' + x.id]) };
+}
 /** Những mạch nối đáng nói trong cả lá số. */
-export function tuviLinks(a) {
+export function tuviLinks(a, kid = false) {
   const { c, P } = a, out = [], than = c.byB[c.than], menh = P.menh, link = (title, text, why, refs) => out.push({ title, ...say(text, why, refs) }), mm = mainsOf(a, menh.b).list;
   link('Mệnh và Thân', than.b === menh.b ? 'Thân nằm cùng cung Mệnh, nên con người bên trong và cách sống bên ngoài khá thống nhất, đã theo hướng nào thì theo lâu.' : `Thân cư ${nameOf(than)}, nên càng về sau tâm sức càng nghiêng về ${CUNG_NGAN[than.id]}. Lấy ${join(mm.map((s) => s.name))} của Mệnh làm gốc mà nhìn, bạn thường dùng nét ${SAO[mm[0].name].loi} để lo cho phần này.`, [`Cung Thân ở ${than.chi}, trùng cung ${nameOf(than)}`], ['cung.than', cungRef(than), ...mm.map((s) => s.ref)]);
   const tri = [menh, c.byB[m12(menh.b + 4)], c.byB[m12(menh.b + 8)]], best = tri.slice(1).sort((x, y) => a.S[y.b].v - a.S[x.b].v), hold = best[0], weak = best[1];
@@ -60,7 +67,7 @@ export function tuviLinks(a) {
   const L = c.byB[a.locB], Q = c.byB[a.kyB], K2 = c.byB[m12(a.kyB + 6)];
   link('Dòng chảy từ Lộc tới Kỵ', L.b === Q.b ? `Hóa Lộc và Hóa Kỵ cùng ở ${nameOf(L)}, vừa là chỗ được vừa là chỗ bận tâm. Chuyện ${CUNG_NGAN[L.id]} vì vậy hay lên xuống, được rồi lại lo.` : `Hóa Lộc ở ${nameOf(L)}, Hóa Kỵ ở ${nameOf(Q)}. Có thể đọc là điều thuận thường đến qua ${CUNG_NGAN[L.id]}, còn tâm sức lại dồn nhiều vào ${CUNG_NGAN[Q.id]}. Kỵ chiếu sang ${nameOf(K2)}, nên phần ấy cũng dễ bị ảnh hưởng.`, [`${c.sihua.loc} hóa Lộc, ${c.sihua.ky} hóa Kỵ theo can năm ${CAN[c.yc]}`], ['hoa.loc', 'hoa.ky', cungRef(L), cungRef(Q)]);
   const fk = c.byB[c.pos[sihuaOf(CAN.indexOf(menh.can)).ky]]; if (fk.b !== menh.b) link('Điều hay để tâm', `Can của cung Mệnh đưa Hóa Kỵ sang ${nameOf(fk)}. Theo cách đọc phi hóa, ${CUNG_NGAN[fk.id]} là chuyện bạn dễ nghĩ tới nhiều nhất, dù có nói ra hay không.${fk.b === a.kyB ? ' Kỵ của năm sinh cũng ở đây, nên nét này càng đậm.' : ''}`, [`Can ${menh.can} làm ${sihuaOf(CAN.indexOf(menh.can)).ky} hóa Kỵ`], ['tv.phi_hoa', 'hoa.ky', cungRef(fk)]);
-  for (const x of c.patterns) link(x.name.replace(/ \(.*/, ''), `Lá số có tổ hợp này. ${x.summary.replace(/càng rèn luyện càng thành công/i, 'càng rèn càng rõ')} ${x.notes[0].startsWith('Có') ? `Tuy vậy, ${low(x.notes[0])}, nên đường đi có thể gồ ghề hơn sách tả.` : 'Không có sát tinh hội về nên nét này khá thuần.'}`, [x.why, ...x.notes], ['tvcach.' + x.id]);
+  if (!kid) c.patterns.slice(0, 4).forEach((x, i) => out.push({ ...cachPara(a, x, !i), cach: true }));
   const pairs = c.palaces.filter((p) => p.stars.filter((s) => SAT.includes(s.name)).length >= 2); if (pairs[0]) link(`Nhiều sát tinh ở ${nameOf(pairs[0])}`, `${join(pairs[0].stars.filter((s) => SAT.includes(s.name)).map((s) => s.name))} cùng tụ ở ${nameOf(pairs[0])}. Chuyện ${CUNG_NGAN[pairs[0].id]} vì vậy thường nhiều biến động hơn các mặt khác. Gặp lúc này, chậm một nhịp và hỏi thêm người ngoài cuộc thường có ích.`, [], [cungRef(pairs[0]), ...pairs[0].stars.filter((s) => SAT.includes(s.name)).map((s) => s.ref)]);
   return out;
 }

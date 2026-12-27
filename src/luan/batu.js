@@ -36,7 +36,7 @@ export function analyzeBazi(bz, birth) {
   for (const h of HANH) E[h] *= 100 / total; for (const g in god) god[g] *= 100 / total;
   const share = Object.fromEntries(Object.entries(el).map(([g, h]) => [g, E[h]])), support = share.ty + share.an, G = (id) => god[id] || 0;
   const root = names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === me)), monthRel = mod(HANH.indexOf(chiHanh(P.month.chi)) - i0, 5);
-  const a = { P, names, dm, me, el, groupOf, E, share, god: G, support, root, monthRel, cmd, commanderShown: names.some((n) => n !== 'day' && P[n].can === cmd.can), notes, birth };
+  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, commanderShown: names.some((n) => n !== 'day' && P[n].can === cmd.can), notes, birth };
   a.use = resolveUse(a, bz); return a;
 }
 

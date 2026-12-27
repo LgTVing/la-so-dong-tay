@@ -15,6 +15,8 @@ const parseDate = (s, name) => {
   return d;
 };
 
+/** Nơi dùng nông lịch Trung Quốc, tính theo UTC+8. Khác lịch Việt Nam ở vài năm, ví dụ Tết 1985. */
+const SINO = /^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Macau|Macao|Taipei|Singapore|Kuala_Lumpur|Kuching)$/;
 /** input: {date:'YYYY-MM-DD', time?:'HH:mm', gender?, lat?, lng?, timezone?, name?} */
 export function makeBirth(input) {
   const date = parseDate(input.date, 'Ngày sinh'); if (date.y < 1900 || date.y > 2100) throw new InputError('Chỉ hỗ trợ năm 1900 đến 2100');
@@ -26,11 +28,11 @@ export function makeBirth(input) {
   const clock = { ...date, h: known ? +tm[1] : 12, mi: known ? +tm[2] : 0 };
   const build = (o = {}) => {
     const tz = T.resolveOffset(clock, place), off = o.offsetMin ?? tz.offsetMin, utc = Date.UTC(date.y, date.m - 1, date.d, clock.h, clock.mi) - off * 6e4;
-    const zi = o.ziAt23 !== false, lunarDate = known && clock.h === 23 && zi ? T.fromJdn(T.jdn(date.y, date.m, date.d) + 1) : date, calendarTz = isVN ? T.calendarInUse(date, place) : 7;
+    const zi = o.ziAt23 !== false, lunarDate = known && clock.h === 23 && zi ? T.fromJdn(T.jdn(date.y, date.m, date.d) + 1) : date, calendarTz = isVN ? T.calendarInUse(date, place) : SINO.test(input.timezone) ? 8 : 7;
     const shift = known && hasPlace ? T.trueSolarShift(utc, off, lng) : null;
     return {
       input, clock, hourKnown: known, utc, lat: hasPlace ? lat : null, lng: hasPlace ? lng : null, gender: input.gender || null, isVN, tz: { ...tz, offsetMin: off },
-      solarShift: shift, solarClock: shift == null ? null : T.wall(utc, off + Math.round(shift)), dayStart: Date.UTC(date.y, date.m - 1, date.d) - off * 6e4, dayEnd: Date.UTC(date.y, date.m - 1, date.d, 23, 59) - off * 6e4,
+      solarShift: shift, solarClock: shift == null ? null : T.wall(utc, off + shift), dayStart: Date.UTC(date.y, date.m - 1, date.d) - off * 6e4, dayEnd: Date.UTC(date.y, date.m - 1, date.d, 23, 59) - off * 6e4,
       lunarDate, calendarTz, lunar: T.solarToLunar(lunarDate, calendarTz), hourBranch: known ? Math.floor(((clock.h + 1) % 24) / 2) : null,
     };
   };

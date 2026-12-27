@@ -1,5 +1,5 @@
 // Tử Vi Đẩu Số: an sao và các tầng hạn. Không chấm điểm.
-import { D01, D03, D07, D08, CAN, CHI, m12, byGroup, pillar, napAm, slug, item, loadJson } from './util.js';
+import { D01, D03, D07, D08, D16, CAN, CHI, m12, byGroup, pillar, napAm, slug, item, loadJson } from './util.js';
 import { solarToLunar, lunarText, isoDate } from './time.js';
 
 const D09 = loadJson('data/09_do_sang_sao.json');
@@ -94,7 +94,7 @@ export function calcTuVi({ lunar, h, gender }, opt = {}) {
   return chart;
 }
 
-// ---------- 12 tổ hợp trong data/07, viết thành luật ----------
+// ---------- Cách cục: 12 tổ hợp trong data/07 và 37 tổ hợp trong data/16 ----------
 const GOOD = ['Miếu', 'Vượng', 'Đắc'];
 function findPatterns(c) {
   const p = c.pos, me = c.menh, tri = [me, m12(me + 4), m12(me + 8)], quad = [...tri, m12(me + 6)];
@@ -115,7 +115,24 @@ function findPatterns(c) {
     ma_dau_doi_kiem: [me === 6 && p['Kình Dương'] === 6, 'Mệnh ở Ngọ có Kình Dương'],
     hinh_tu_giap_an: [p['Liêm Trinh'] === p['Thiên Tướng'] && p['Kình Dương'] === p['Thiên Tướng'], 'Liêm Trinh, Thiên Tướng, Kình Dương cùng một cung'],
   };
-  return D07.tu_vi_toan_thu_12_classic_patterns.filter((x) => rules[x.id][0]).map((x) => ({ id: x.id, name: x.name_vi, why: rules[x.id][1], summary: x.summary, notes: [sat.length ? `Có sát tinh hội về: ${sat.join(', ')}` : 'Không có sát tinh hội về Mệnh', voided ? 'Cung Mệnh gặp Tuần hoặc Triệt' : null].filter(Boolean) }));
+  // 37 cách bổ sung trong data/16. Điều kiện viết theo Toàn Thư, xem cột trigger của file đó.
+  const L = m12(me - 1), R = m12(me + 1), at = (n, b) => p[n] === b, here = (...a) => a.every((n) => p[n] === me), giap = (a, b) => (at(a, L) && at(b, R)) || (at(a, R) && at(b, L)), H = (k) => p[c.sihua[k]], loc = [p['Lộc Tồn'], H('loc')], dien = m12(me + 3), hop = m12(1 - me), blank = (b) => c.byB[b].tuan || c.byB[b].triet, sat4 = ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh'].some((n) => p[n] === me), dim = (n) => ['Hãm', 'Bất đắc'].includes(br(n)), ma = p['Thiên Mã'], khoi = p['Thiên Khôi'], viet = p['Thiên Việt'];
+  Object.assign(rules, {
+    tam_ky_gia_hoi: ['loc', 'quyen', 'khoa'].every((k) => quad.includes(H(k))), van_que_van_hoa: here('Văn Xương', 'Văn Khúc'), ta_huu_dong_cung: here('Tả Phụ', 'Hữu Bật'),
+    ta_huu_giap_menh: giap('Tả Phụ', 'Hữu Bật'), xuong_khuc_giap_menh: giap('Văn Xương', 'Văn Khúc'), khoi_viet_giap_menh: giap('Thiên Khôi', 'Thiên Việt'), nhat_nguyet_giap_menh: giap('Thái Dương', 'Thái Âm') && !voided,
+    tu_phu_dong_cung: here('Tử Vi', 'Thiên Phủ'), quan_than_khanh_hoi: here('Tử Vi') && (inn(quad, 'Tả Phụ', 'Hữu Bật') || giap('Tả Phụ', 'Hữu Bật')), cuc_huong_ly_minh: here('Tử Vi') && me === 6 && !sat4,
+    nhat_xuat_phu_tang: here('Thái Dương') && me === 3, kim_xan_quang_huy: here('Thái Dương') && me === 6, nguyet_lang_thien_mon: here('Thái Âm') && me === 11, nguyet_sinh_thuong_hai: dien === 0 && at('Thái Âm', 0),
+    nhat_nguyet_dong_lam: here('Thái Dương', 'Thái Âm'), nhat_nguyet_chieu_bich: at('Thái Dương', dien) && at('Thái Âm', dien), nhat_nguyet_phan_boi: inn(quad, 'Thái Dương', 'Thái Âm') && dim('Thái Dương') && dim('Thái Âm'),
+    tho_tinh_nhap_mieu: here('Thiên Lương') && me === 6, anh_tinh_nhap_mieu: here('Phá Quân') && [0, 6].includes(me), that_sat_trieu_dau: here('Thất Sát') && [0, 6, 2, 8].includes(me), hung_tu_trieu_nguyen: here('Liêm Trinh') && [7, 8].includes(me) && !sat4,
+    tham_hoa_tuong_phung: here('Tham Lang', 'Hỏa Tinh') && !dim('Tham Lang'), tham_linh_tuong_phung: here('Tham Lang', 'Linh Tinh') && !dim('Tham Lang'), tham_vu_dong_hanh: here('Tham Lang', 'Vũ Khúc'), vu_khuc_thu_vien: here('Vũ Khúc') && me === 3,
+    khoi_viet_cung_menh: (khoi === me && quad.includes(viet)) || (viet === me && quad.includes(khoi)), song_loc_trieu_vien: loc.every((b) => quad.includes(b)) && !loc.every((b) => b === me), loc_hop_uyen_uong: loc.every((b) => b === me), minh_loc_am_loc: loc.includes(me) && loc.includes(hop) && hop !== me,
+    loc_ma_giao_tri: quad.includes(ma) && loc.includes(ma) && !blank(ma), co_luong_gia_hoi: here('Thiên Cơ', 'Thiên Lương'), khong_kiep_thu_menh: here('Địa Không') || here('Địa Kiếp'), khong_kiep_giap_menh: giap('Địa Không', 'Địa Kiếp'), hoa_linh_giap_menh: giap('Hỏa Tinh', 'Linh Tinh'),
+    kinh_da_giap_ky: H('ky') === me && giap('Kình Dương', 'Đà La'), ma_lac_khong_vong: quad.includes(ma) && blank(ma), cu_hoa_kinh: here('Cự Môn') && inn(quad, 'Hỏa Tinh', 'Kình Dương'),
+  });
+  // Cách hiếm đứng trước. Khi hai cách trùng ý thì giữ cách chặt hơn.
+  const cover = { quan_than_khanh_hoi: ['ta_huu_giap_menh'], loc_hop_uyen_uong: ['song_loc_trieu_vien'] }, notes = [sat.length ? `Có sát tinh hội về: ${sat.join(', ')}` : 'Không có sát tinh hội về Mệnh', voided ? 'Cung Mệnh gặp Tuần hoặc Triệt' : null].filter(Boolean);
+  const got = [...D07.tu_vi_toan_thu_12_classic_patterns.filter((x) => rules[x.id][0]).map((x) => ({ id: x.id, name: x.name_vi, why: rules[x.id][1], summary: x.summary })), ...D16.patterns.filter((x) => rules[x.id]).map((x) => ({ id: x.id, name: x.name_vi, hanzi: x.hanzi, tone: x.tone, why: x.trigger, summary: x.trigger }))], hide = new Set(got.flatMap((x) => cover[x.id] || []));
+  return got.filter((x) => !hide.has(x.id)).map((x) => ({ ...x, rate: D16.tan_suat[x.id] ?? null, notes })).sort((x, y) => (x.rate ?? 99) - (y.rate ?? 99));
 }
 
 const starText = (s) => s.name + (s.bright ? ` (${s.bright})` : '') + (s.hoa ? ` ${s.hoa}` : '');
@@ -139,7 +156,7 @@ function sectionsOf(c) {
     { id: 'tv_cung', title: '12 cung', note: 'Đọc một cung cùng cung đối và hai cung tam hợp của nó.', items: c.palaces.map(pal) },
     { id: 'tv_hoa', title: 'Tứ Hóa năm sinh', note: '', items: Object.keys(HOA).map((k) => item(HOA[k], `${c.sihua[k]} tại cung ${where(c.sihua[k]).name}`, `Can năm ${CAN[c.yc]}: bốn sao biến hóa là ${Object.values(c.sihua).filter((x) => typeof x === 'string').join(', ')}`, ['hoa.' + k, starRef(c.sihua[k]), 'cung.' + where(c.sihua[k]).id])) },
     { id: 'tv_phihoa', title: 'Phi hóa từ mỗi cung', note: 'Can của từng cung cũng làm bốn sao biến hóa. Kỹ thuật này cho thấy cung nào ảnh hưởng tới cung nào.', items: c.palaces.map((p) => { const t = sihuaOf(CAN.indexOf(p.can)); return item(`${p.name} (can ${p.can})`, Object.keys(HOA).map((k) => `${HOA[k].slice(4)} → ${where(t[k]).name.replace(' (Giao Hữu)', '')}`).join(', '), `Can ${p.can}: ${Object.keys(HOA).map((k) => `${t[k]} ${HOA[k]}`).join(', ')}`, ['tv.phi_hoa', 'cung.' + p.id]); }) },
-    { id: 'tv_cach', title: 'Tổ hợp sao khớp với sách', note: 'Chỉ kiểm tra 12 tổ hợp có trong data/07. Tên gọi cổ thường nói mạnh, nên đọc kèm phần điều kiện.', items: c.patterns.map((p) => item(p.name, p.summary, `${p.why}. ${p.notes.join('. ')}`, 'tvcach.' + p.id)) },
+    { id: 'tv_cach', title: 'Tổ hợp sao khớp với sách', note: `Kiểm tra ${D07.tu_vi_toan_thu_12_classic_patterns.length + D16.patterns.length} tổ hợp. Tên gọi cổ thường nói mạnh, nên đọc kèm phần điều kiện.`, items: c.patterns.map((p) => item(p.name, p.summary, `${p.why}. ${p.notes.join('. ')}${p.rate != null ? `. Khoảng ${String(p.rate).replace('.', ',')} trong 100 lá số có tổ hợp này` : ''}`, 'tvcach.' + p.id)) },
   ];
 }
 

@@ -27,9 +27,9 @@ Chatbot chạy ngay ở chế độ tra cứu. Muốn trả lời bằng AI: sao
 
 Kiểm thử: `npm test`. Đo truy hồi: `npm run eval:rag`.
 
-Tài liệu của app: [thiết kế](docs/11_thiet_ke_app.md), [bộ luận giải](docs/14_luan_giai.md), [danh sách phương pháp](docs/12_danh_sach_phuong_phap.md), [RAG và chatbot](docs/13_rag_va_chatbot.md), [kiểm tra dữ liệu](docs/10_kiem_tra_du_lieu.md).
+Tài liệu của app: [thiết kế](docs/11_thiet_ke_app.md), [bộ luận giải](docs/14_luan_giai.md), [danh sách phương pháp](docs/12_danh_sach_phuong_phap.md), [RAG và chatbot](docs/13_rag_va_chatbot.md), [kiểm tra dữ liệu](docs/10_kiem_tra_du_lieu.md), [đánh giá dữ liệu ngoài](docs/16_danh_gia_du_lieu_ngoai.md), [Nhị Thập Bát Tú, Lục Hào, Kỳ Môn](docs/17_nhi_thap_bat_tu_luc_hao_ky_mon.md).
 
-Ghi công: `iztro` (MIT, bảng độ sáng sao), `astronomy-engine` (MIT), `sqlite-vec` (MIT/Apache-2.0), `multilingual-e5-small` (MIT), phông Be Vietnam Pro và Literata (SIL OFL), `lasotuvi` (MIT, bảng độ sáng và quy tắc sao phái Việt), Wikisource (Cùng Thông Bảo Giám, Chu Dịch, Truyện Kiều), Wikimedia Commons (tranh Tarot Rider–Waite–Smith 1909, phạm vi công cộng).
+Ghi công: `iztro` (MIT, bảng độ sáng sao), `astronomy-engine` (MIT), `sqlite-vec` (MIT/Apache-2.0), `multilingual-e5-small` (MIT), phông Be Vietnam Pro và Literata (SIL OFL), `lasotuvi` (MIT, bảng độ sáng và quy tắc sao phái Việt), `TuViMCP` của Manh Ha Nguyen (Apache-2.0, điều kiện cách cục Tử Vi, đã sửa đổi), `yeji-bazi-rules` (MIT, bảng Thần Sát), `tu-vi-dau-so-research` (MIT, cách đối chiếu nhiều cung), `BaziQA` (MIT) và bộ kiểm của `cardmove` (CC BY 4.0) dùng để kiểm phần tính, Wikisource (Trích Thiên Tủy, Tử Vi Đẩu Số Toàn Thư, Cùng Thông Bảo Giám, Chu Dịch, Truyện Kiều), Wikimedia Commons (tranh Tarot Rider–Waite–Smith 1909, phạm vi công cộng).
 
 > Phần kiến trúc phía dưới là bản thiết kế ban đầu. App hiện tách riêng Đông và Tây, không chấm điểm tổng hợp.
 

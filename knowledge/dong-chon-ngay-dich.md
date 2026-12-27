@@ -8,6 +8,9 @@ Lưu ý: Giống nhau cho mọi người, không xét ngày sinh.
 Ngày ứng với sáu thần còn lại. Theo tục lệ hay tránh cho việc lớn, việc thường ngày thì không kiêng.
 ## tn.gio_hoang_dao | Giờ Hoàng Đạo | giờ tốt
 Sáu canh trong ngày ứng với các thần Hoàng Đạo, tính theo chi của ngày.
+## tn.nhi_thap_bat_tu | Nhị Thập Bát Tú | 28 tú, hai mươi tám sao, 二十八宿, sao của ngày
+Hai mươi tám chòm sao thay nhau trực ngày, hết 28 ngày thì quay lại từ đầu. Bảy sao mỗi phương, gắn với Thanh Long, Huyền Vũ, Bạch Hổ, Chu Tước. Sách chọn ngày xưa có bài ca nói sao nào hợp xây sửa, cưới hỏi, mở việc.
+Lưu ý: Giống nhau cho mọi người, không xét ngày sinh. Bài ca xưa dùng lời dọa rất nặng, app chỉ giữ ý khen hay kiêng việc gì.
 ## hdao.thanh_long | Thanh Long | 青龍 hoàng đạo
 Thần Hoàng Đạo thứ nhất. Tục lệ gắn với việc khởi đầu, gặp gỡ.
 ## hdao.minh_duong | Minh Đường | 明堂
@@ -78,6 +81,28 @@ Tung ba đồng xu sáu lần, mỗi lần cho một hào từ dưới lên. T�
 Hào đại diện cho người hỏi.
 ## lh.ung | Hào Ứng | ứng
 Hào đại diện cho phía bên kia hoặc sự việc. Luôn cách hào Thế ba vị trí.
+## lh.dung_than | Dụng Thần (Lục Hào) | dụng thần lục hào, hào chính, 用神 lục hào
+Hào đại diện cho chuyện đang hỏi. Hỏi việc làm thì nhìn hào Quan Quỷ, hỏi tiền thì nhìn Thê Tài, hỏi giấy tờ thì nhìn Phụ Mẫu, hỏi chính mình thì nhìn hào Thế.
+Lưu ý: Khác Dụng Thần trong Bát Tự, vốn là hành mà lá số cần.
+## lh.nguyen_than | Nguyên Thần | 原神, hào đỡ
+Hào sinh cho Dụng Thần. Đang động và có sức thì chuyện được đỡ. Yếu hoặc bị cản thì khó giúp được.
+## lh.ky_than | Kỵ Thần (Lục Hào) | 忌神, hào cản, cừu thần
+Hào khắc Dụng Thần. Khi Nguyên Thần cùng động thì sức của Kỵ Thần chảy sang Nguyên Thần trước, sách gọi là tham sinh quên khắc.
+## lh.phuc_than | Phục Thần | 伏神, phi thần, hào ẩn
+Khi sáu hào không có loại đang cần, sách tìm nó ở quẻ thuần đứng đầu cung, coi như đang nằm khuất dưới hào cùng vị trí.
+## lh.vuong_suy | Hào mạnh hay yếu | vượng suy lục hào, nguyệt kiến, nhật thần
+Sức của hào xét theo tháng và ngày hỏi: được cùng hành hoặc được sinh thì mạnh, bị khắc hoặc bị xung thì yếu.
+## lh.tuan_khong | Tuần Không trong quẻ | hào không vong, 旬空
+Mỗi tuần mười ngày có hai chi vắng mặt. Hào mang chi ấy gọi là rơi vào Tuần Không: còn sức thì đọc là chưa tới lúc, yếu thì đọc là chưa có gì chắc.
+## lh.nguyet_pha | Nguyệt Phá | tháng xung, 月破
+Hào bị tháng xung. Trong tháng thì khó đứng vững, qua tháng thì nhẹ hơn.
+## lh.hao_hoa | Hào hóa | hồi đầu sinh, hồi đầu khắc, tiến thần, thoái thần
+Hào động đổi thành hào mới, và hào mới quay lại tác động lên chính nó: nuôi, cản, tiến lên hoặc lùi lại.
+## lh.xung_hop | Quẻ lục xung và lục hợp | lục xung lục hợp trong quẻ, quẻ xung, quẻ hợp
+Lục xung là ba cặp hào đối nhau đều xung, việc mau đến mau tan. Lục hợp là ba cặp đều hợp, việc gắn lại và đi chậm.
+## lh.ung_ky | Ứng kỳ | khi nào ứng, thời điểm, 應期
+Cách sách đoán ngày tháng dễ thấy rõ: hào không thì chờ được lấp, hào hợp thì chờ xung, hào động thì chờ hợp.
+Lưu ý: Có nhiều cách tính khác nhau, nên coi là dịp để nhìn lại.
 ## lh.phu_mau | Phụ Mẫu (Lục Hào) | lục thân phụ mẫu
 Hào sinh cho cung. Chỉ giấy tờ, nhà cửa, xe cộ, cha mẹ, việc học.
 ## lh.huynh_de | Huynh Đệ (Lục Hào) | lục thân huynh đệ

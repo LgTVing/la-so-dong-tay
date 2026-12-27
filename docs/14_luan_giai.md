@@ -59,14 +59,44 @@ Mục Xem theo ngày có hai bài riêng, Đông và Tây không gộp. Code n�
 - Ngày trước khi sinh thì chỉ có dữ kiện, không có lời giải.
 - Việc chữa bệnh trong sách chọn ngày không được đưa vào lời gợi ý. Lời văn nhắc theo bác sĩ.
 
-## 5. Quy tắc lời văn
+## 5. Lời tư vấn
+
+Phần này do app tự suy luận từ các phép tính ở trên, không trích sách. Code ở `src/luan/tuvan.js`, `tay.js`, `duyen.js`.
+
+| Bước | App làm gì |
+|---|---|
+| Xếp dạng | Mỗi cung Tử Vi vào một trong bốn dạng: thuận, vừa được vừa hao, lặng, cần tự gỡ. Dựa vào phần nâng và phần làm nặng, so với mốc giữa của lá số ngẫu nhiên |
+| Tìm nguồn | Sức đến từ bản cung hay từ các cung chiếu, có sát tinh hay trợ tinh đi cùng, có Tuần, Triệt không |
+| Đọc theo cặp | Sáu cặp cung đối nhau, mỗi cặp bốn trường hợp |
+| Nối | Chỗ khỏe trong tam phương tứ chính đỡ được gì cho chỗ yếu |
+| Dòng chảy Bát Tự | Ấn, Tỷ Kiếp, Thực Thương, Tài, Quan Sát nuôi nhau thành vòng. App tìm chỗ nghẽn, chỗ hụt, chỗ thông |
+| Lĩnh vực | Sức bên trong (Bát Tự) gặp hoàn cảnh (Tử Vi), mỗi lĩnh vực chín kịch bản và ba bộ việc nên thử |
+| Đối chiếu nhiều cung | Mỗi lĩnh vực xét 3 đến 4 cung liên quan, nêu phía nâng đỡ, phía cần để ý và độ chắc. Cách đếm do app tự đặt |
+| Cách cục | 49 tổ hợp sao, luật ở `src/core/tuvi.js`, danh sách ở `data/16`. Độ hiếm đo bằng `node tools/hieu-chinh-cach-cuc.js` |
+| Vận và năm | Lời đổi theo tuổi và theo việc vận đi lên hay chùng xuống so với vận trước. Mỗi năm có các tháng nhẹ và các tháng nên chậm |
+
+- Trong một bài, câu dùng chung không lặp lại. Hai người khác nhau trùng khoảng 40% số câu trong phần mười hai cung.
+- Người dưới 18 tuổi không nhận lời tư vấn về nghề, tiền, đôi lứa. Người từ 65 tuổi không nhận lời về đường nghề.
+- Bộ mẫu theo từng dạng lá số nằm ở [docs/15](15_bo_luan_mau.md), tạo bằng `node tools/bo-luan-mau.js`.
+
+### Xem duyên hai người
+
+Đông và Tây là hai bài riêng. App không nói nên hay không nên, và không cho phần trăm.
+
+- **Đông:** Nhật Chủ, chi ngày, tuổi, hành mỗi người cần, cung Mệnh, cung Phu Thê, Hóa Lộc và Hóa Kỵ của người này rơi vào cung nào của người kia, các năm cả hai cùng thuận hoặc cùng nên chậm.
+- **Tây:** góc chiếu giữa hai bản đồ sao, nguyên tố Mặt Trời, số chủ đạo.
+- **Mức của từng mặt** so với 2.500 cặp ngẫu nhiên, lưu ở `data/15_nguong_duyen.json`. Cách cho điểm từng dấu hiệu là do app tự đặt.
+- Có người dưới 18 tuổi thì app chỉ xem theo hướng bạn bè, gia đình.
+- Thông tin người thứ hai không được lưu vào máy.
+
+## 6. Quy tắc lời văn
 
 - Dùng "thường", "dễ", "có thể", "gợi". Danh sách từ bị cấm nằm ở `STRONG` trong `src/luan/content.js`.
 - Mỗi lần chạy `npm test`, mọi câu luận của 600 người giả lập được quét qua danh sách đó.
 - Không đoán bệnh, tai nạn, cái chết, ly hôn. Cung Tật Ách chỉ nói về giữ sức.
 - Người dưới 18 tuổi có lời riêng: việc học, bạn bè, gia đình. Không nói chuyện vay vốn hay hôn nhân.
 
-## 6. Sửa nội dung
+## 7. Sửa nội dung
 
 | File trong `knowledge/luan/` | Nội dung |
 |---|---|
@@ -76,9 +106,16 @@ Mục Xem theo ngày có hai bài riêng, Đông và Tây không gộp. Code n�
 | `bat-tu.txt` | Nhật Chủ, mùa sinh, năm hành, Thập Thần, tổ hợp, quan hệ can chi |
 | `cau-noi.txt` | Câu nối Bát Tự với Tử Vi, gợi ý theo lĩnh vực |
 | `ngay.txt` | Lời cho từng ngày, cả Đông và Tây |
+| `tu-van-cung.txt`, `tu-van-chung.txt` | Lời tư vấn cho 12 cung, câu suy luận chung, sáu cặp cung đối |
+| `tu-van-linh-vuc.txt`, `tu-van-bat-tu.txt` | Kịch bản theo lĩnh vực, từng trụ, dòng chảy năm nhóm, vận theo tuổi |
+| `cach-cuc.txt` | 49 cách cục: nghĩa đời thường, mặt cần để ý |
+| `nhat-chu-mua.txt` | Mười can theo bốn mùa, thơ Trích Thiên Tủy và dịch ý |
+| `sao-menh.txt`, `van-cung.txt` | Chân dung 14 sao ở Mệnh, đại hạn qua 12 cung theo ba mức |
+| `luc-hao.txt`, `ky-mon.txt`, `nhi-thap-bat-tu.txt` | Lời cho quẻ theo chuyện hỏi, bàn Kỳ Môn, sao của ngày. Cách tính ở [docs/17](17_nhi_thap_bat_tu_luc_hao_ky_mon.md) |
+| `tu-van-tay.txt`, `duyen.txt` | Chiêm tinh, Thần số học, xem duyên hai người |
 
 Sửa lời xong thì khởi động lại app. Muốn chatbot tìm được lời mới, chạy thêm `npm run build:kb`. Đổi trọng số thì chạy `node tools/hieu-chinh-luan.js` trước khi chạy `npm test`.
 
-## 7. Độ sáng sao trong file dữ liệu mới
+## 8. Độ sáng sao trong file dữ liệu mới
 
 Bảng độ sáng 14 chính tinh trong `data/08_bazi_tuvi_deep_classical_tables.json` khác cả bảng phái Việt và bảng của `iztro` mà app đang có. So 168 ô: trùng hệt phái Việt 76 ô, trùng `iztro` 131 ô, và cùng phía sáng hay tối với phái Việt ở 148 ô. Bộ luận dùng **hệ số** của file mới, còn **bảng độ sáng** vẫn theo phái đang chọn trong app để khớp với bàn lá số.

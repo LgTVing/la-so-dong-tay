@@ -1,11 +1,12 @@
 // Dựng đồ thị tri thức: nút lấy từ knowledge/*.md và data/*.json, cạnh lấy từ quan hệ có cấu trúc.
 import fs from 'node:fs';
-import { ROOT, D01, D02, D03, D04, D07, D08, CAN, CHI, HANH, slug, canRef, chiRef, chiKey, quaiRef, pad, m12, loadJson } from '../core/util.js';
+import { ROOT, D01, D02, D03, D04, D07, D08, D16, D17, CAN, CHI, HANH, slug, canRef, chiRef, chiKey, quaiRef, pad, m12, loadJson } from '../core/util.js';
 import { CHINH_TINH, starRef } from '../core/tuvi.js';
+import { TU28 } from '../core/trachnhat.js';
 import { D10, D12, hexFromLines } from '../core/kinhdich.js';
 import { SCENES, sceneRef, D11 } from '../core/kieu.js';
 import { D13 } from '../core/tarot.js';
-import { SAO, BO, HOA_CUNG, BT as LBT } from '../luan/content.js';
+import { SAO, BO, HOA_CUNG, BT as LBT, TV, CACH, MUA, SAO_MENH, KM } from '../luan/content.js';
 
 /** Trọng số khi đi qua cạnh. Cạnh nhóm rất yếu để không kéo mọi thứ về một nút trung tâm. */
 export const REL = {
@@ -27,7 +28,7 @@ export function parseKnowledge(text, file) {
   }
   return out;
 }
-const SYSTEM_VI = { chung: 'Chung', bazi: 'Bát Tự', tuvi: 'Tử Vi', trachnhat: 'Trạch Nhật', kinhdich: 'Kinh Dịch', kieu: 'Truyện Kiều', western: 'Chiêm tinh', numerology: 'Thần số học', tarot: 'Tarot' };
+const SYSTEM_VI = { chung: 'Chung', bazi: 'Bát Tự', tuvi: 'Tử Vi', trachnhat: 'Trạch Nhật', kinhdich: 'Kinh Dịch', kieu: 'Truyện Kiều', western: 'Chiêm tinh', numerology: 'Thần số học', tarot: 'Tarot', kymon: 'Kỳ Môn' };
 export { SYSTEM_VI };
 
 export function buildGraph() {
@@ -42,7 +43,12 @@ export function buildGraph() {
   for (const t of D01.solar_terms_24) add({ ...E, id: 'tiet.' + slug(t.name_vi), system: 'bazi', title: 'Tiết ' + t.name_vi, aliases: [t.name_vi], what: `Mốc Mặt Trời ở ${t.sun_longitude_deg} độ hoàng đạo. ${t.type === 'Jie' ? `Mở đầu tháng ${CHI[t.bazi_month_branch_index]} của Bát Tự.` : `Nằm giữa tháng ${CHI[t.bazi_month_branch_index]} của Bát Tự.`}${t.name_vi === 'Lập Xuân' ? ' Đây cũng là lúc Bát Tự đổi năm.' : ''}`, source: 'data/01' });
   for (const s of D07.tu_binh_chan_thuyen_ten_structures) add({ ...E, id: 'cachcuc.' + s.id, system: 'bazi', title: `Cách ${s.ten_god}`, aliases: ['cách cục ' + s.ten_god], what: `Cách cục khi tháng sinh ứng với ${s.ten_god}. ${s.rule}`, note: 'Từ "kỵ", "phá cách" là thuật ngữ về cấu trúc lá số, không phải lời đoán.', source: 'data/07, Tử Bình Chân Thuyên' });
   for (const p of D07.tu_vi_toan_thu_12_classic_patterns) add({ ...E, id: 'tvcach.' + p.id, system: 'tuvi', title: p.name_vi, aliases: ['cách ' + p.name_vi], what: `Tổ hợp sao trong Tử Vi. Điều kiện: ${p.trigger}`, read: p.summary, note: 'Sách xưa mô tả bằng lời mạnh. Nên xét thêm sát tinh, Tuần, Triệt và độ sáng của sao.', source: 'data/07' });
+  for (const p of D16.patterns) add({ ...E, id: 'tvcach.' + p.id, system: 'tuvi', title: p.name_vi, aliases: ['cách ' + p.name_vi, p.hanzi], what: `Tổ hợp sao trong Tử Vi. Điều kiện: ${p.trigger}. Khoảng ${String(D16.tan_suat[p.id]).replace('.', ',')} trong 100 lá số có cách này.`, read: `${CACH[p.id][1]}. ${CACH[p.id][2]}.`, note: p.note ? p.note + '.' : '', source: 'data/16, ' + p.sources.join(' và ') });
+  for (const x of D17.items) add({ ...E, id: 'thansat.' + x.id, system: 'bazi', title: x.name_vi, aliases: [x.hanzi], what: `Nhãn phụ trong Bát Tự. ${x.rule}.`, read: `Người có nhãn này thường được đọc là ${TV.bt.than_sat[x.id][0]}.`, note: 'Thần Sát chỉ tô thêm màu, không đổi kết luận từ ngũ hành và Thập Thần.', source: 'data/17' });
   for (const t of D07.hiep_ky_bien_phuong_thu_trach_nhat.twelve_officers_kien_tru.list) add({ ...E, id: 'truc.' + slug(t.name_vi), system: 'trachnhat', title: 'Trực ' + t.name_vi, aliases: ['ngày ' + t.name_vi], what: `Trực thứ ${t.index + 1} trong 12 Trực, là ngày có chi đứng sau chi tháng ${t.index} bậc.`, read: `Tục lệ hay dùng cho: ${t.good_for.join(', ').toLowerCase()}. Hay tránh: ${t.avoid.join(', ').toLowerCase()}.`, source: 'data/07, Hiệp Kỷ Biện Phương Thư' });
+  for (const t of TU28) add({ ...E, id: t.ref, system: 'trachnhat', title: `Sao ${t.full}`, aliases: [`sao ${t.name} 28 tú`, `ngày sao ${t.name}`], what: `Sao thứ ${t.index + 1} trong Nhị Thập Bát Tú, hình ${t.animal}, phương ${t.quadrant}. ${t.good.length ? `Sách khen cho ${t.good.join(', ')}. ` : ''}${t.bad.length ? `Sách kiêng ${t.bad.join(', ')}.` : ''}`, read: `Ngày này hợp để ${t.tip}.`, source: 'data/09' });
+  for (const [n, [nick, use, mind]] of Object.entries(KM.mon)) add({ ...E, id: 'km.mon_' + slug(n), system: 'kymon', title: `Cửa ${n}`, aliases: [n + ' môn', nick], what: `Một trong tám cửa của Kỳ Môn, còn gọi là ${nick}.`, read: `${use}. Nên nhớ: ${mind}.`, source: 'knowledge/luan/ky-mon.txt' });
+  for (const [n, [t]] of Object.entries(KM.than)) add({ ...E, id: 'km.than_' + slug(n), system: 'kymon', title: `${n} (thần Kỳ Môn)`, aliases: [`${n} kỳ môn`], what: `Một trong tám thần của Kỳ Môn. Gợi ${t}.`, source: 'knowledge/luan/ky-mon.txt' });
   for (const h of D10.hexagrams) add({ ...E, id: 'que.' + pad(h.number), system: 'kinhdich', title: 'Quẻ ' + h.name_vi, aliases: [h.name_vi, h.hanzi, 'quẻ số ' + h.number], what: `Quẻ số ${h.number}, gồm ${D10.trigrams[h.upper - 1].name_vi} trên và ${D10.trigrams[h.lower - 1].name_vi} dưới. Tượng: ${h.image.toLowerCase()}.`, read: `Ý chính: ${h.idea}. Lời quẻ: ${D12.hexagrams[h.number - 1].gist}.`, quote: D12.hexagrams[h.number - 1].text, source: 'https://zh.wikisource.org/wiki/周易' });
   for (const s of SCENES) add({ ...E, id: sceneRef(s), system: 'kieu', title: `Kiều: ${s.title}`, aliases: [s.title], what: `Truyện Kiều câu ${s.from} đến ${s.to}. ${s.scene}`, read: `Gợi suy ngẫm: ${s.reflect}`, source: 'https://vi.wikisource.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u' });
   for (const c of D13.cards) add({ id: 'tarot.' + c.id, school: 'west', system: 'tarot', title: `${c.name_vi} (${c.name_en})`, aliases: ['lá ' + c.name_vi, c.name_en, 'tarot ' + c.name_vi], what: `Lá Tarot, ${c.group}. Chiều xuôi: ${c.upright}`, read: `Chiều ngược: ${c.reversed} Việc nhỏ gợi ý: ${c.action}`, source: 'data/13' });
@@ -60,6 +66,10 @@ export function buildGraph() {
   for (const [k, v] of Object.entries(HOA_CUNG)) { const [h, c] = k.split('.'); addL({ id: `luan.hoa_${h}.${c}`, system: 'tuvi', title: `${HN[h]} ở cung ${PN[c]}`, aliases: [`${HN[h]} nhập ${PN[c]}`], what: v + '.' }, ['hoa.' + h, 'cung.' + c]); }
   for (const [k, [t, v]] of Object.entries(LBT.to_hop)) addL({ id: 'luan.' + 'tohop.' + k, system: 'bazi', title: t, aliases: [t.toLowerCase()], what: v + '.' }, ['bt.thap_than']);
 
+  for (const c of CAN) for (const [m, v] of Object.entries({ x: 'xuân', h: 'hạ', t: 'thu', d: 'đông' })) addL({ id: `luan.mua.${slug(c)}_${m}`, system: 'bazi', title: `Can ngày ${c} sinh mùa ${v}`, aliases: [`${c} sinh mùa ${v}`, `người ${c} mùa ${v}`], what: MUA.mua[`${slug(c)}.${m}`][0] + '.' }, [canRef(CAN.indexOf(c)), 'goc.dieu_hau']);
+  for (const [s, v] of Object.entries(SAO_MENH)) addL({ id: `luan.chandung.${slug(s)}`, system: 'tuvi', title: `Người có ${s} thủ Mệnh`, aliases: [`mệnh ${s}`, `tính cách ${s}`], what: v.slice(0, 2).join('. ') + '.', read: v.slice(2).join('. ') + '.' }, [starRef(s), 'cung.menh']);
+  for (const c of CAN) { const n = nodes.get(canRef(CAN.indexOf(c))), [han, y] = MUA.tho[slug(c)]; if (!n.quote) { n.quote = han + '。'; n.read.push(`Trích Thiên Tủy tả can này: ${y}.`); } }
+
   // ----- Cạnh -----
   for (const [id, to] of luan) for (const x of to) link(id, 'lien_quan', x);
   const pairs = (list, rel, ref) => list.forEach(([a, b]) => link(ref(a), rel, ref(b)));
@@ -71,7 +81,7 @@ export function buildGraph() {
   BI.three_harmonies.forEach(({ branches: [a, b, c] }) => pairs([[a, b], [b, c], [a, c]], 'tam_hop', chiRef)); [BI.punishments.ungrateful_triple, BI.punishments.bullying_triple].forEach(([a, b, c]) => pairs([[a, b], [b, c], [a, c]], 'hinh', chiRef)); link(chiRef(0), 'hinh', chiRef(3));
   for (const [g, ids] of Object.entries({ 'bt.nhat_chu': ['bt.thap_than', 'tru.day', 'goc.phu_uc'], 'tru.month': ['goc.cach_cuc', 'goc.dieu_hau', 'lich.tiet_khi'], 'bt.dung_than': ['goc.cach_cuc', 'goc.phu_uc', 'goc.dieu_hau'], 'bt.dai_van': ['bt.luu_nien', 'tru.month'], 'bt.luu_nien': ['bt.luu_nguyet'], 'bt.luu_nguyet': ['bt.luu_nhat'], 'tru.hour': ['lich.gio_mat_troi'], 'tru.year': ['tiet.lap_xuan'], 'tv.la_so': ['cung.menh', 'cung.than', 'tv.cuc', 'tv.tam_phuong', 'tv.do_sang'], 'tv.dai_han': ['tv.cuc', 'tv.tieu_han'], 'tv.luu_nien': ['tv.tieu_han', 'tv.luu_nguyet', 'tv.tu_hoa'], 'tv.luu_nguyet': ['tv.luu_nhat'], 'tn.hoang_dao': ['tn.hac_dao', 'tn.gio_hoang_dao'], 'mh.the_dung': ['mh.dung_sinh_the', 'mh.ty_hoa', 'mh.the_khac_dung', 'mh.the_sinh_dung', 'mh.dung_khac_the', 'mh.hao_dong'], 'mh.que_chu': ['mh.que_ho', 'mh.que_bien'], 'lh.the': ['lh.ung'], 'west.natal': ['west.asc', 'west.mc', 'planet.sun', 'planet.moon', 'west.house_systems', 'west.tropical'], 'west.asc': ['west.chart_ruler', 'house.1'], 'west.mc': ['house.10'], 'west.transit': ['west.retrograde', 'west.orb'], 'west.profection': ['west.solar_return'], 'numidx.life_path': ['numidx.phillips', 'numidx.pinnacle'], 'numidx.pinnacle': ['numidx.challenge'], 'numidx.personal_year': ['numidx.personal_month'], 'numidx.personal_month': ['numidx.personal_day'], 'numidx.grid': ['numidx.arrows'], 'lich.am_lich': ['lich.thang_nhuan', 'lich.mui_gio'], 'lich.mui_gio': ['lich.gio_mat_troi'], 'app.hai_truong_phai': ['app.khi_khac_nhau', 'app.nguyen_tac'] })) for (const x of ids) link(g, 'lien_quan', x);
   // Nhóm
-  const GROUP = { than: 'bt.thap_than', truongsinh: 'bt.truong_sinh', thansat: 'method.bat_tu', quanhe: 'method.bat_tu', tru: 'method.bat_tu', goc: 'bt.dung_than', bt: 'method.bat_tu', napam: 'method.bat_tu', tiet: 'lich.tiet_khi', cung: 'tv.la_so', tv: 'method.tu_vi', tvcach: 'method.tu_vi', hoa: 'tv.tu_hoa', truc: 'method.trach_nhat', tn: 'method.trach_nhat', mh: 'method.mai_hoa', lh: 'method.luc_hao', que: 'method.mai_hoa', quai: 'method.mai_hoa', kieu: 'method.boi_kieu', tarot: 'method.tarot', west: 'method.chiem_tinh', sign: 'method.chiem_tinh', planet: 'method.chiem_tinh', house: 'west.house_systems', aspect: 'west.orb', dignity: 'method.chiem_tinh', num: 'method.than_so_hoc', numidx: 'method.than_so_hoc', case: 'app.nguyen_tac' };
+  const GROUP = { than: 'bt.thap_than', truongsinh: 'bt.truong_sinh', thansat: 'method.bat_tu', quanhe: 'method.bat_tu', tru: 'method.bat_tu', goc: 'bt.dung_than', bt: 'method.bat_tu', napam: 'method.bat_tu', tiet: 'lich.tiet_khi', cung: 'tv.la_so', tv: 'method.tu_vi', tvcach: 'method.tu_vi', hoa: 'tv.tu_hoa', truc: 'method.trach_nhat', tn: 'method.trach_nhat', mh: 'method.mai_hoa', lh: 'method.luc_hao', km: 'method.ky_mon', tu: 'tn.nhi_thap_bat_tu', que: 'method.mai_hoa', quai: 'method.mai_hoa', kieu: 'method.boi_kieu', tarot: 'method.tarot', west: 'method.chiem_tinh', sign: 'method.chiem_tinh', planet: 'method.chiem_tinh', house: 'west.house_systems', aspect: 'west.orb', dignity: 'method.chiem_tinh', num: 'method.than_so_hoc', numidx: 'method.than_so_hoc', case: 'app.nguyen_tac' };
   for (const id of nodes.keys()) { const g = GROUP[id.split('.')[0]]; if (g) link(id, 'thuoc_nhom', g); if (id.startsWith('sao.')) link(id, 'thuoc_nhom', 'method.tu_vi'); }
   D07.hiep_ky_bien_phuong_thu_trach_nhat.twelve_yellow_black_path_gods.list.forEach((g) => link('hdao.' + slug(g.name_vi), 'lien_quan', g.type === 'hoang_dao' ? 'tn.hoang_dao' : 'tn.hac_dao'));
   // Bát Tự
@@ -86,6 +96,7 @@ export function buildGraph() {
   const PAL = D03.palaces_clockwise_from_menh; PAL.forEach((p, i) => { if (i < 6) link('cung.' + p.id, 'xung_chieu', 'cung.' + PAL[i + 6].id); link('cung.' + p.id, 'tam_hop', 'cung.' + PAL[(i + 4) % 12].id); });
   Object.entries(D03.four_transformations_sihua.nam_phai_toan_thu).forEach(([c, t]) => { for (const k of ['loc', 'quyen', 'khoa', 'ky']) link(canRef(+c), 'hoa_thanh', starRef(t[k])); });
   for (const p of D07.tu_vi_toan_thu_12_classic_patterns) for (const n of [...CHINH_TINH, 'Kình Dương', 'Văn Xương', 'Lộc Tồn']) if ((p.trigger + p.name_vi).includes(n)) link('tvcach.' + p.id, 'gom_sao', starRef(n));
+  for (const p of D16.patterns) for (const n of [...CHINH_TINH, 'Tả Phụ', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Thiên Khôi', 'Thiên Việt', 'Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp', 'Lộc Tồn', 'Thiên Mã']) if (p.trigger.includes(n)) link('tvcach.' + p.id, 'gom_sao', starRef(n));
   // Kinh Dịch
   for (const t of D10.trigrams) link(quaiRef(t.name_vi), 'thuoc_hanh', 'hanh.' + slug(t.element));
   for (const h of D10.hexagrams) { const id = 'que.' + pad(h.number), U = D10.trigrams[h.upper - 1], L = D10.trigrams[h.lower - 1], b = L.lines + U.lines; link(id, 'gom_quai', quaiRef(U.name_vi)); link(id, 'gom_quai', quaiRef(L.name_vi)); link(id, 'que_ho', hexFromLines(b.slice(1, 4) + b.slice(2, 5)).ref); }

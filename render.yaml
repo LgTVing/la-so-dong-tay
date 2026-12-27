@@ -8,7 +8,7 @@ services:
     healthCheckPath: /api/options
     envVars:
       - key: NODE_VERSION
-        value: 22.14.0
+        value: 24.14.1
       - key: HOST
         value: 0.0.0.0
       - key: ANTHROPIC_API_KEY

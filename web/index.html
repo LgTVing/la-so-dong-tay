@@ -11,6 +11,8 @@
 </head>
 <body>
 <main id="start" class="start">
+  <div id="pond" class="pond" aria-hidden="true"></div>
+  <div id="lilies" class="lilies" aria-hidden="true"></div>
   <div class="start-form">
     <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M6 6h20v20H6zM6 11h20M6 21h20M11 6v5M11 21v5M21 6v5M21 21v5M11 11v10M21 11v10"/></svg>Lá số Đông và Tây</p>
     <h1>Đọc lá số của bạn, có căn cứ từng câu</h1>
@@ -46,11 +48,13 @@
     <p class="fine">Ý nghĩa trong app là truyền thống văn hóa, chưa có bằng chứng khoa học cho thấy dự báo được tương lai. Thông tin bạn nhập chỉ lưu trên máy này.</p>
   </div>
   <aside class="start-side">
+    <button type="button" class="motion"></button>
     <div id="sky"></div>
     <div class="free"><div id="rack" class="rack" aria-hidden="true"></div><h2>Xem ngay, không cần ngày sinh</h2>
       <ul>
         <li><button type="button" data-guest="east.kieu"><strong>Bói Kiều</strong><span>Mở Truyện Kiều, gặp câu nào đọc câu ấy</span></button></li>
-        <li><button type="button" data-guest="east.cast"><strong>Gieo quẻ</strong><span>Tung ba đồng xu, đọc một trong 64 quẻ</span></button></li>
+        <li><button type="button" data-guest="east.cast"><strong>Gieo quẻ</strong><span>Tung ba đồng xu, đọc quẻ theo đúng chuyện đang hỏi</span></button></li>
+        <li><button type="button" data-guest="east.kymon"><strong>Kỳ Môn</strong><span>Chọn giờ và hướng cho một việc định làm</span></button></li>
         <li><button type="button" data-guest="west.tarot"><strong>Tarot</strong><span>Rút một lá cho hôm nay hoặc trải nhiều lá</span></button></li>
       </ul>
     </div>
@@ -63,9 +67,10 @@
     <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5"/><path d="M6 6h20v20H6zM6 11h20M6 21h20M11 6v5M11 21v5M21 6v5M21 21v5M11 11v10M21 11v10"/></svg>Lá số Đông và Tây</p>
     <div id="who" class="who"><div id="whoText"></div><button type="button" id="edit" class="plain small"></button></div>
     <nav id="menu" aria-label="Phương pháp"></nav>
+    <button type="button" class="motion"></button>
   </aside>
   <main class="reading" id="panel" tabindex="-1">
-    <header class="head"><div><p id="school" class="school"></p><h1 id="title"></h1><p id="intro" class="lead"></p><button type="button" id="openChat"></button></div><div id="emblem" class="emblem" aria-hidden="true"></div></header>
+    <header class="head"><div id="headBg" class="head-bg" aria-hidden="true"></div><div class="head-text"><p id="school" class="school"></p><h1 id="title"></h1><p id="intro" class="lead"></p><button type="button" id="openChat"></button></div><div id="orna" class="orna" aria-hidden="true"></div><div id="emblem" class="emblem" aria-hidden="true"></div></header>
     <section id="cases" aria-label="Lưu ý về cách tính"></section>
     <div id="content"></div>
   </main>

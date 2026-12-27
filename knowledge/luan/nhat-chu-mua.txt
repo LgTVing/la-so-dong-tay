@@ -1,0 +1,54 @@
+# Nhật Chủ theo mùa sinh. x: xuân, h: hạ, t: thu, d: đông. Ý về mùa dựa trên cách nhìn của Cùng Thông Bảo Giám, lời do app tự viết.
+# mua
+giap.x|Cây lớn vào xuân, nhựa đang lên. Bạn nhiều kế hoạch và tin mình làm được. Điều thiếu thường là sự tỉa bớt: cây muốn cao thì cành phụ nên ít đi
+giap.h|Cây lớn giữa hè, tán rộng mà khát nước. Bạn cho bóng mát cho nhiều người, còn mình thì dễ khô. Nạp lại bằng học hỏi, nghỉ ngơi trước khi thấy cạn
+giap.t|Cây lớn vào thu gặp dao cưa. Bạn bị việc đời đẽo gọt sớm, đau mà thành hình. Gọt để thành đồ dùng khác với bị chặt bỏ, nên hãy chọn người thợ, tức là chọn thầy và chọn nơi học, nơi làm
+giap.d|Cây lớn giữa đông, gốc còn mà lá đã rụng. Bên trong bạn đang tích, bên ngoài ít ai thấy. Thứ cần nhất là hơi ấm: người thân, niềm vui, một việc làm mình háo hức
+at.x|Hoa cỏ gặp xuân, chỗ nào cũng mọc được. Bạn khéo, dễ thương, dễ hòa. Nên chọn một giàn để leo, kẻo tươi tốt mà tản mát
+at.h|Hoa cỏ giữa hè, rực rỡ mà nhanh héo. Bạn đẹp nhất khi có người chăm. Đừng xấu hổ vì mình cần được chăm
+at.t|Hoa cỏ vào thu, gió sắc. Bạn mềm mà sống giữa chỗ cứng, nên học được cách uốn mình. Uốn thì được, gãy thì không, và bạn biết rõ ranh giới ấy hơn người khác nghĩ
+at.d|Hoa cỏ mùa đông, sống bằng rễ. Bạn lặng, bền, dễ bị xem nhẹ. Tới mùa ấm, bạn nở đúng chỗ người ta không ngờ
+binh.x|Mặt trời mùa xuân, ấm vừa. Ai cũng dễ chịu khi có bạn. Sức của bạn đang lên, nên dùng để khởi việc hơn là để làm vui lòng mọi người
+binh.h|Mặt trời mùa hè, sáng gắt. Bạn mạnh, nhanh, khó giấu cảm xúc. Có nước bên cạnh mới thành mưa: hãy giữ gần mình một người điềm tĩnh
+binh.t|Mặt trời mùa thu, dịu dần. Bạn sáng theo kiểu ấm áp, hợp gặt hái và chỉ dẫn. Lúc thấy mình không còn hăng như trước, đó là chín, chưa phải tắt
+binh.d|Mặt trời mùa đông, ai cũng mong. Bạn quý ở chỗ hiếm, nhưng trời lạnh thì mặt trời cũng mệt. Chia sức cho đúng người
+dinh.x|Ngọn đèn giữa xuân, có củi mới. Bạn được nuôi bởi sự học và lòng tốt của người khác. Củi còn ướt thì khói nhiều, nên kiên nhẫn với giai đoạn đầu
+dinh.h|Ngọn đèn giữa hè, cháy khỏe mà ít ai cần đèn ban ngày. Bạn giỏi mà thấy mình thừa là vì đứng nhầm chỗ. Tìm nơi còn tối
+dinh.t|Ngọn đèn mùa thu, gần với lò rèn. Bạn hợp rèn giũa: rèn mình, rèn người, làm ra vật sắc. Để ý gió, tức là lời bàn tán quanh mình
+dinh.d|Ngọn đèn đêm đông, nhỏ mà quý. Người ta nhớ bạn vì sự ấm. Che gió cho mình trước, rồi hãy đi soi cho người
+mau.x|Núi vào xuân, cây rễ xuyên vào đất. Bạn bị người khác dựa vào nhiều. Đất tơi ra thì tốt, nứt ra thì nên nghỉ
+mau.h|Núi giữa hè, đất khô và nóng. Bạn vững tới mức ít ai dám khuyên. Một cơn mưa, tức là một điều mới lạ, sẽ có ích hơn thêm một tảng đá
+mau.t|Núi vào thu, trong lòng có quặng. Của quý của bạn nằm sâu, phải đào mới ra. Cho người khác thấy một góc, họ mới biết mà đào tiếp
+mau.d|Núi mùa đông, tuyết phủ. Bạn im và chắc, bên trong lạnh hơn vẻ ngoài. Cần lửa: bạn bè, tiếng cười, một nơi ấm để về
+ky.x|Ruộng vườn mùa xuân, đang bị cày xới. Bạn mệt vì ai cũng gieo vào mình một việc. Chọn hạt mà nhận
+ky.h|Ruộng vườn mùa hạ, đất ấm và cần nước. Bạn chăm chỉ, nuôi được nhiều thứ cùng lúc. Có nước, tức là có thời gian thư thả, thì mới ra hoa
+ky.t|Ruộng vườn mùa thu, vừa gặt xong. Bạn hay cho đi phần ngon nhất. Giữ lại giống cho vụ sau
+ky.d|Ruộng vườn mùa đông, đất nghỉ. Bạn cần khoảng lặng để màu mỡ trở lại. Nghỉ ở đây là làm việc, đừng thấy có lỗi
+canh.x|Kim loại vào xuân, giữa rừng cây. Bạn nhiều việc để cắt gọt, dễ cùn vì dùng liên tục. Mài lại bằng nghỉ ngơi và người thầy tốt
+canh.h|Kim loại giữa lò lửa mùa hè. Bạn được rèn sớm, có khi quá nóng. Nước nguội đúng lúc làm nên lưỡi dao, nên sau mỗi đợt căng hãy có một quãng hạ nhiệt
+canh.t|Kim loại mùa thu, đúng mùa của mình. Bạn sắc, thẳng, trọng nghĩa. Sắc mà không có việc để cắt thì cắt vào người gần
+canh.d|Kim loại mùa đông, lạnh và trong. Bạn nghĩ rõ, nói gọn, người ngoài thấy xa. Một chút lửa, tức là sự nồng nhiệt, làm bạn trở nên gần gũi
+tan.x|Châu ngọc mùa xuân, lẫn trong đất và cỏ. Bạn tinh mà chưa được đặt đúng chỗ. Lau mình cho sáng trước, người mua sẽ tới sau
+tan.h|Châu ngọc mùa hè, sợ nóng. Bạn nhạy với lời nặng và không khí căng. Nước mát, tức là sáng tạo và sự dịu dàng, giữ được độ bóng của bạn
+tan.t|Châu ngọc mùa thu, sáng nhất trong năm. Bạn có gu và biết giá trị của mình. Đừng để sự hoàn hảo làm bạn chậm trao nó đi
+tan.d|Châu ngọc mùa đông, trong mà lạnh. Đẹp để ngắm, khó lại gần. Cho người thân thấy cả lúc bạn không bóng bẩy
+nham.x|Sông lớn vào xuân, nước chia cho muôn cây. Bạn nhiều ý, giúp nhiều người, dễ vơi. Đắp một con đê, tức là đặt giới hạn, thì sông mới sâu
+nham.h|Sông lớn mùa hè, nước bốc hơi. Bạn làm nhiều mà thấy ít đọng lại. Tìm nguồn: ngủ, đọc, bạn cũ, quê nhà
+nham.t|Sông lớn mùa thu, nguồn dồi dào và trong. Bạn thông minh, có người đỡ. Nước trong thì nên có thuyền, tức là một mục đích rõ
+nham.d|Sông lớn mùa đông, nước đầy và mạnh. Bạn khó bị giữ lại. Sức ấy thành thủy điện hay thành lũ là do con đê bạn tự xây
+quy.x|Mưa sương mùa xuân, tưới gì cũng tốt. Bạn dịu và làm người khác lớn lên. Nhớ rằng mưa cũng cần mây, đừng cho tới khô
+quy.h|Mưa sương mùa hè, vừa rơi đã tan. Bạn nhạy và nhanh mệt. Ở gần người hiểu mình, chỗ mát của bạn mới giữ được
+quy.t|Mưa sương mùa thu, trong và sâu. Bạn hiểu chuyện, nhớ lâu, giỏi việc cần chữ nghĩa. Đừng để buồn man mác thành thói quen
+quy.d|Mưa sương mùa đông, gần thành băng. Bạn nghĩ sâu mà khó tan ra thành lời. Một chút nắng mỗi ngày, nghĩa đen lẫn nghĩa bóng, giúp nhiều
+# tho
+# Trích Thiên Tủy, phần thiên can, có rút gọn. Nguyên văn theo Wikisource, riêng câu cuối của can Mậu theo bản trong FOR-BAZI vì Wikisource chép lỗi. Dịch ý do app viết.
+giap|甲木參天，脱胎要火。春不容金，秋不容土。火熾乘龍，水蕩騎虎。地潤天和，植立千古|Cây Giáp vươn trời, muốn lớn lên thì cần lửa. Xuân chưa chịu được kim, thu chưa gánh nổi đất. Lửa mạnh thì tìm chỗ ẩm, nước tràn thì bám gốc bền. Đất ẩm trời hòa, cây đứng mãi
+at|乙木雖柔，刲羊解牛。懷丁抱丙，跨雞乘猴。虛濕之地，騎馬亦憂。籐蘿繫甲，可春可秋|Cây Ất mềm mà làm được việc cứng. Có lửa trong lòng thì đi qua được cả chỗ khó. Đất quá ẩm lạnh thì đáng lo. Dây leo tựa được cây lớn, xuân hay thu đều sống
+binh|丙火猛烈，欺霜侮雪。能煆庚金，逢辛反怯。土眾成慈，水猖顯節|Lửa Bính mạnh, coi thường sương tuyết. Rèn được thép cứng mà gặp châu ngọc lại mềm lòng. Đất nhiều thì thành hiền, nước dữ thì lộ khí tiết
+dinh|丁火柔中，內性昭融。抱乙而孝，合壬而忠。旺而不烈，衰而不窮|Lửa Đinh dịu, trong lòng sáng ấm. Biết ơn người nuôi mình, trung với người mình theo. Lúc thịnh không gắt, lúc suy không tắt
+mau|戊土固重，既中且正。靜翕動闢，萬物司命。水旺物生，火燥物病|Đất Mậu dày và ngay thẳng. Lúc yên thì khép, lúc động thì mở, muôn vật nhờ vào. Đủ nước thì vật sinh, quá nóng thì vật héo
+ky|己土卑濕，中正蓄藏。不愁木盛，不畏水旺。火少火晦，金多金明|Đất Kỷ thấp và ẩm, giữ được nhiều thứ trong lòng. Không ngại cây rậm, không sợ nước đầy. Làm dịu lửa, làm sáng kim
+canh|庚金帶煞，剛強為最。得水而清，得火而銳。土潤則生，土乾則脆|Kim Canh cứng cỏi bậc nhất. Gặp nước thì trong, gặp lửa thì sắc. Đất ẩm nuôi được nó, đất khô làm nó giòn
+tan|辛金軟弱，溫潤而清。畏土之疊，樂水之盈。能扶社稷，能救生靈|Kim Tân mềm, ấm và trong. Sợ bị đất vùi, thích có nước rửa. Nhỏ mà giúp được việc lớn
+nham|壬水汪洋，能洩金氣。剛中之德，周流不滯。通根透癸，沖天奔地|Nước Nhâm mênh mông, làm dịu được sự cứng. Đức nằm ở chỗ trong mềm có cứng, chảy mãi không ngừng. Đủ nguồn thì xông trời lướt đất
+quy|癸水至弱，達於天津。龍德而運，功化斯神。不畏火土，不論庚辛|Nước Quý yếu nhất mà lên tới tận trời. Gặp thời thì hóa thành mưa, công lớn khó thấy. Không ngại lửa đất, không kén nguồn nuôi

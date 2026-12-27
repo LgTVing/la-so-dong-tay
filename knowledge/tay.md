@@ -193,3 +193,7 @@ Số bậc thầy, gắn với trực giác và truyền cảm hứng. Cũng man
 Số bậc thầy, gắn với việc biến ý tưởng lớn thành hiện thực. Cũng mang tính của số 4.
 ## num.33 | Số 33 | số ba mươi ba, số bậc thầy
 Số bậc thầy, gắn với chữa lành và dạy dỗ. Cũng mang tính của số 6. Một số phái không dùng.
+## duyen.tay | Synastry, xem duyên theo Phương Tây | synastry, hợp cung hoàng đạo
+@system western
+So lá số chiêm tinh của hai người: hành tinh của người này đứng thế nào với hành tinh của người kia. Hay xét Mặt Trời, Mặt Trăng, Sao Kim, Sao Hỏa, Sao Thủy và Sao Thổ.
+Lưu ý: Chỉ so cung Mặt Trời thì rất sơ sài. Xem ở mục Xem duyên bên Phương Tây.

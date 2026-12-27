@@ -1,0 +1,466 @@
+{
+ "metadata": {
+  "title": "Cách cục Tử Vi bổ sung cho 12 cách trong data/07",
+  "note": "Điều kiện do app viết lại sau khi so Tử Vi Đẩu Số Toàn Thư (Wikisource, phạm vi công cộng) với TuViMCP (Apache-2.0). Lời bình của TuViMCP không được dùng. tan_suat là phần trăm lá số ngẫu nhiên có cách này, do tools/hieu-chinh-cach-cuc.js đo.",
+  "sac_thai": {
+   "nang": "nét nâng",
+   "hai_mat": "hai mặt",
+   "nang_ganh": "nét nặng"
+  }
+ },
+ "tan_suat": {
+  "tu_phu_trieu_vien": 11,
+  "co_nguyet_dong_luong": 12,
+  "sat_pha_tham": 25,
+  "phu_tuong_trieu_vien": 14,
+  "nhat_nguyet_tinh_minh": 8.6,
+  "cu_nhat_dong_cung": 5.8,
+  "duong_luong_xuong_loc": 4.8,
+  "minh_chau_xuat_hai": 0.9,
+  "co_cu_dong_lam": 5.9,
+  "thach_trung_an_ngoc": 0.5,
+  "ma_dau_doi_kiem": 1.7,
+  "hinh_tu_giap_an": 2.7,
+  "tam_ky_gia_hoi": 4.9,
+  "van_que_van_hoa": 1.5,
+  "ta_huu_dong_cung": 1.3,
+  "ta_huu_giap_menh": 2.8,
+  "xuong_khuc_giap_menh": 2.7,
+  "khoi_viet_giap_menh": 3.2,
+  "nhat_nguyet_giap_menh": 1.9,
+  "tu_phu_dong_cung": 1.3,
+  "quan_than_khanh_hoi": 2,
+  "cuc_huong_ly_minh": 0.6,
+  "nhat_xuat_phu_tang": 1,
+  "kim_xan_quang_huy": 0.6,
+  "nguyet_lang_thien_mon": 0.9,
+  "nguyet_sinh_thuong_hai": 0.8,
+  "nhat_nguyet_dong_lam": 1.4,
+  "nhat_nguyet_chieu_bich": 1.4,
+  "nhat_nguyet_phan_boi": 7.9,
+  "tho_tinh_nhap_mieu": 1,
+  "anh_tinh_nhap_mieu": 1.4,
+  "that_sat_trieu_dau": 2.9,
+  "hung_tu_trieu_nguyen": 1.3,
+  "tham_hoa_tuong_phung": 0.3,
+  "tham_linh_tuong_phung": 0.3,
+  "tham_vu_dong_hanh": 1.5,
+  "vu_khuc_thu_vien": 0.8,
+  "khoi_viet_cung_menh": 10,
+  "song_loc_trieu_vien": 10,
+  "loc_hop_uyen_uong": 0.6,
+  "minh_loc_am_loc": 1.3,
+  "loc_ma_giao_tri": 4.6,
+  "co_luong_gia_hoi": 1.4,
+  "khong_kiep_thu_menh": 16,
+  "khong_kiep_giap_menh": 2.8,
+  "hoa_linh_giap_menh": 1.5,
+  "kinh_da_giap_ky": 0.8,
+  "ma_lac_khong_vong": 10,
+  "cu_hoa_kinh": 0.9
+ },
+ "patterns": [
+  {
+   "id": "tam_ky_gia_hoi",
+   "name_vi": "Tam Kỳ Gia Hội",
+   "hanzi": "科權祿拱",
+   "tone": "nang",
+   "trigger": "Hóa Lộc, Hóa Quyền, Hóa Khoa đủ cả ba trong tam phương tứ chính của Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "van_que_van_hoa",
+   "name_vi": "Văn Quế Văn Hoa",
+   "hanzi": "文桂文華",
+   "tone": "nang",
+   "trigger": "Văn Xương và Văn Khúc cùng ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ],
+   "note": "Bản TuViMCP nhận cả trường hợp hội chiếu, app chỉ nhận đồng cung"
+  },
+  {
+   "id": "ta_huu_dong_cung",
+   "name_vi": "Tả Hữu Đồng Cung",
+   "hanzi": "左右同宮",
+   "tone": "nang",
+   "trigger": "Tả Phụ và Hữu Bật cùng ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "ta_huu_giap_menh",
+   "name_vi": "Tả Hữu Giáp Mệnh",
+   "hanzi": "輔弼夾命",
+   "tone": "nang",
+   "trigger": "Tả Phụ và Hữu Bật ở hai cung kề bên Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "xuong_khuc_giap_menh",
+   "name_vi": "Xương Khúc Giáp Mệnh",
+   "hanzi": "昌曲夾命",
+   "tone": "nang",
+   "trigger": "Văn Xương và Văn Khúc ở hai cung kề bên Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "khoi_viet_giap_menh",
+   "name_vi": "Khôi Việt Giáp Mệnh",
+   "hanzi": "魁鉞夾命",
+   "tone": "nang",
+   "trigger": "Thiên Khôi và Thiên Việt ở hai cung kề bên Mệnh",
+   "sources": [
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nhat_nguyet_giap_menh",
+   "name_vi": "Nhật Nguyệt Giáp Mệnh",
+   "hanzi": "日月夾命",
+   "tone": "nang",
+   "trigger": "Thái Dương và Thái Âm ở hai cung kề bên Mệnh, Mệnh không gặp Tuần, Triệt",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "tu_phu_dong_cung",
+   "name_vi": "Tử Phủ Đồng Cung",
+   "hanzi": "紫府同宮",
+   "tone": "nang",
+   "trigger": "Tử Vi và Thiên Phủ cùng ở cung Mệnh, chỉ xảy ra ở Dần hoặc Thân",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ],
+   "note": "TuViMCP ghi Sửu hoặc Mùi, không khớp cách an sao"
+  },
+  {
+   "id": "quan_than_khanh_hoi",
+   "name_vi": "Quân Thần Khánh Hội",
+   "hanzi": "君臣慶會",
+   "tone": "nang",
+   "trigger": "Tử Vi ở Mệnh, Tả Phụ và Hữu Bật cùng nằm trong tam phương tứ chính hoặc kẹp hai bên",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ],
+   "note": "Gộp hai cách Quân Thần Khánh Hội và Phụ Bật Củng Chủ của Toàn Thư"
+  },
+  {
+   "id": "cuc_huong_ly_minh",
+   "name_vi": "Cực Hướng Ly Minh",
+   "hanzi": "極向離明",
+   "tone": "nang",
+   "trigger": "Tử Vi ở Mệnh tại Ngọ, không có Kình, Đà, Hỏa, Linh đồng cung",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nhat_xuat_phu_tang",
+   "name_vi": "Nhật Xuất Phù Tang",
+   "hanzi": "日出扶桑",
+   "tone": "nang",
+   "trigger": "Thái Dương ở Mệnh tại Mão",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "kim_xan_quang_huy",
+   "name_vi": "Kim Xán Quang Huy",
+   "hanzi": "金燦光輝",
+   "tone": "nang",
+   "trigger": "Thái Dương ở Mệnh tại Ngọ",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nguyet_lang_thien_mon",
+   "name_vi": "Nguyệt Lãng Thiên Môn",
+   "hanzi": "月朗天門",
+   "tone": "nang",
+   "trigger": "Thái Âm ở Mệnh tại Hợi",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nguyet_sinh_thuong_hai",
+   "name_vi": "Nguyệt Sinh Thương Hải",
+   "hanzi": "月生滄海",
+   "tone": "nang",
+   "trigger": "Thái Âm ở cung Điền Trạch tại Tý",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ],
+   "note": "TuViMCP xét cung Mệnh, app theo Toàn Thư"
+  },
+  {
+   "id": "nhat_nguyet_dong_lam",
+   "name_vi": "Nhật Nguyệt Đồng Lâm",
+   "hanzi": "日月同臨",
+   "tone": "hai_mat",
+   "trigger": "Thái Dương và Thái Âm cùng ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nhat_nguyet_chieu_bich",
+   "name_vi": "Nhật Nguyệt Chiếu Bích",
+   "hanzi": "日月照璧",
+   "tone": "nang",
+   "trigger": "Thái Dương và Thái Âm cùng ở cung Điền Trạch",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "nhat_nguyet_phan_boi",
+   "name_vi": "Nhật Nguyệt Phản Bối",
+   "hanzi": "日月反背",
+   "tone": "nang_ganh",
+   "trigger": "Thái Dương và Thái Âm đều Hãm hoặc Bất đắc, cả hai chiếu về Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "tho_tinh_nhap_mieu",
+   "name_vi": "Thọ Tinh Nhập Miếu",
+   "hanzi": "壽星入廟",
+   "tone": "nang",
+   "trigger": "Thiên Lương ở Mệnh tại Ngọ",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "anh_tinh_nhap_mieu",
+   "name_vi": "Anh Tinh Nhập Miếu",
+   "hanzi": "英星入廟",
+   "tone": "nang",
+   "trigger": "Phá Quân ở Mệnh tại Tý hoặc Ngọ",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "that_sat_trieu_dau",
+   "name_vi": "Thất Sát Triều Đẩu",
+   "hanzi": "七殺朝斗",
+   "tone": "nang",
+   "trigger": "Thất Sát ở Mệnh tại Tý, Ngọ, Dần hoặc Thân",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "hung_tu_trieu_nguyen",
+   "name_vi": "Hùng Tú Triều Nguyên",
+   "hanzi": "雄宿朝元",
+   "tone": "nang",
+   "trigger": "Liêm Trinh ở Mệnh tại Mùi hoặc Thân, không có Kình, Đà, Hỏa, Linh đồng cung",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "tham_hoa_tuong_phung",
+   "name_vi": "Tham Hỏa Tương Phùng",
+   "hanzi": "貪火相逢",
+   "tone": "hai_mat",
+   "trigger": "Tham Lang và Hỏa Tinh cùng ở cung Mệnh, Tham Lang không Hãm",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ],
+   "note": "TuViMCP nhận cả hội chiếu, app theo Toàn Thư là cùng thủ Mệnh"
+  },
+  {
+   "id": "tham_linh_tuong_phung",
+   "name_vi": "Tham Linh Tương Phùng",
+   "hanzi": "貪鈴並守",
+   "tone": "hai_mat",
+   "trigger": "Tham Lang và Linh Tinh cùng ở cung Mệnh, Tham Lang không Hãm",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "tham_vu_dong_hanh",
+   "name_vi": "Tham Vũ Đồng Hành",
+   "hanzi": "貪武同行",
+   "tone": "hai_mat",
+   "trigger": "Tham Lang và Vũ Khúc cùng ở cung Mệnh, chỉ xảy ra ở Sửu hoặc Mùi",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "vu_khuc_thu_vien",
+   "name_vi": "Vũ Khúc Thủ Viên",
+   "hanzi": "武曲守垣",
+   "tone": "nang",
+   "trigger": "Vũ Khúc ở Mệnh tại Mão",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "khoi_viet_cung_menh",
+   "name_vi": "Tọa Quý Hướng Quý",
+   "hanzi": "坐貴向貴",
+   "tone": "nang",
+   "trigger": "Thiên Khôi hoặc Thiên Việt ở Mệnh, sao còn lại trong tam phương tứ chính",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "song_loc_trieu_vien",
+   "name_vi": "Song Lộc Triều Viên",
+   "hanzi": "雙祿朝垣",
+   "tone": "nang",
+   "trigger": "Lộc Tồn và Hóa Lộc cùng chiếu về Mệnh, không cùng ngồi một chỗ ở Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "loc_hop_uyen_uong",
+   "name_vi": "Lộc Hợp Uyên Ương",
+   "hanzi": "祿合鴛鴦",
+   "tone": "nang",
+   "trigger": "Lộc Tồn và Hóa Lộc cùng ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "minh_loc_am_loc",
+   "name_vi": "Minh Lộc Ám Lộc",
+   "hanzi": "明祿暗祿",
+   "tone": "nang",
+   "trigger": "Một Lộc ở Mệnh, Lộc còn lại ở cung lục hợp với Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "loc_ma_giao_tri",
+   "name_vi": "Lộc Mã Giao Trì",
+   "hanzi": "祿馬交馳",
+   "tone": "nang",
+   "trigger": "Thiên Mã cùng cung với Lộc Tồn hoặc Hóa Lộc, trong tam phương tứ chính của Mệnh, không gặp Tuần, Triệt",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "co_luong_gia_hoi",
+   "name_vi": "Cơ Lương Gia Hội",
+   "hanzi": "機梁加會",
+   "tone": "nang",
+   "trigger": "Thiên Cơ và Thiên Lương cùng ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "khong_kiep_thu_menh",
+   "name_vi": "Không Kiếp Thủ Mệnh",
+   "hanzi": "命裡逢空",
+   "tone": "nang_ganh",
+   "trigger": "Địa Không hoặc Địa Kiếp ở cung Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  },
+  {
+   "id": "khong_kiep_giap_menh",
+   "name_vi": "Không Kiếp Giáp Mệnh",
+   "hanzi": "劫空夾命",
+   "tone": "nang_ganh",
+   "trigger": "Địa Không và Địa Kiếp ở hai cung kề bên Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "hoa_linh_giap_menh",
+   "name_vi": "Hỏa Linh Giáp Mệnh",
+   "hanzi": "火鈴夾命",
+   "tone": "nang_ganh",
+   "trigger": "Hỏa Tinh và Linh Tinh ở hai cung kề bên Mệnh",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "kinh_da_giap_ky",
+   "name_vi": "Kình Đà Giáp Kỵ",
+   "hanzi": "羊陀夾忌",
+   "tone": "nang_ganh",
+   "trigger": "Hóa Kỵ ở Mệnh, Kình Dương và Đà La ở hai cung kề bên",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "ma_lac_khong_vong",
+   "name_vi": "Mã Lạc Không Vong",
+   "hanzi": "馬落空亡",
+   "tone": "nang_ganh",
+   "trigger": "Thiên Mã chiếu về Mệnh và gặp Tuần hoặc Triệt",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư"
+   ]
+  },
+  {
+   "id": "cu_hoa_kinh",
+   "name_vi": "Cự Hỏa Kình",
+   "hanzi": "巨火擎羊",
+   "tone": "nang_ganh",
+   "trigger": "Cự Môn ở Mệnh, Hỏa Tinh và Kình Dương cùng chiếu về",
+   "sources": [
+    "Tử Vi Đẩu Số Toàn Thư",
+    "TuViMCP, cach_cuc.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+# viec
+# Việc định làm: mã | tên | cửa hợp nhất | cửa hợp vừa | thần hợp | việc này cần gì. Cửa theo data/09 và cách dùng trong Kỳ Môn Thống Tông, bỏ phần binh trận
+cong_viec|Xin việc, bắt đầu việc mới|Khai|Hưu,Sinh|Trực Phù,Cửu Thiên|sự mở lối và người có quyền quyết
+buon_ban|Buôn bán, ký kết|Sinh|Khai,Hưu|Lục Hợp,Trực Phù|sự sinh lời và chỗ hai bên cùng thuận
+gap_go|Gặp gỡ, nhờ vả, hòa giải|Hưu|Khai,Sinh|Lục Hợp,Thái Âm,Trực Phù|sự thong thả và lòng tin
+hoc_thi|Thi cử, giấy tờ, nộp hồ sơ|Cảnh|Khai,Hưu|Trực Phù,Thái Âm|sự rõ ràng và chữ nghĩa
+noi|Thuyết trình, quảng bá|Cảnh|Kinh,Khai|Cửu Thiên,Trực Phù|tiếng nói được nghe thấy
+di_xa|Đi xa, chuyển chỗ|Khai|Hưu,Sinh|Cửu Thiên,Lục Hợp|đường thoáng và sức đi
+tranh_dua|Thi đấu, đòi lại phần mình|Thương|Khai,Kinh|Cửu Thiên,Trực Phù|sự mạnh dạn đúng lúc
+tap_trung|Học kín, nghỉ ngơi, làm việc sâu|Đỗ|Hưu|Cửu Địa,Thái Âm|sự yên và kín
+# mon
+Hưu|cửa nghỉ|Người ta dễ dịu lại ở hướng này, hợp ngồi nói chuyện, xin gặp người trên, làm lành|vội vàng thì phí mất cái hay của nó
+Sinh|cửa sinh sôi|Hợp việc cần lớn lên: buôn bán, gieo trồng, mở quan hệ có lợi cho cả hai|đừng tính lời quá sớm
+Thương|cửa va chạm|Có sức bật và sự sắc bén, hợp thi đấu, đòi lại điều chính đáng|dễ nói nặng, dễ xước xát tay chân, nên đi đứng cẩn thận
+Đỗ|cửa đóng|Kín và yên, hợp nghiên cứu, làm việc sâu, giữ chuyện riêng|xin gặp ai ở hướng này thường khó được trả lời ngay
+Cảnh|cửa sáng|Hợp chữ nghĩa, hình ảnh, thi cử, đưa điều mình làm ra cho người khác thấy|sáng nhanh mà chóng tàn, nên chốt lại bằng giấy
+Tử|cửa khép|Tên nghe nặng nhưng chỉ có nghĩa là khép lại: hợp kết thúc, dọn dẹp, tưởng nhớ|chưa hợp khởi đầu điều mới
+Kinh|cửa giật mình|Tiếng vang lớn, hợp nói để gây chú ý, tranh luận có lý lẽ|dễ hồi hộp và dễ hiểu nhầm lời nhau
+Khai|cửa mở|Thoáng và chính danh, hợp khởi việc, nhận chức, lên đường|điều riêng tư nói ở đây khó giữ kín
+# than
+Trực Phù|có người đứng đầu hoặc người hiểu chuyện đỡ
+Đằng Xà|hay nghĩ quanh, tin đồn, điều chưa rõ
+Thái Âm|có sự giúp đỡ kín đáo, hợp bàn riêng
+Lục Hợp|dễ hợp ý, dễ có người đứng giữa nối hai bên
+Câu Trần|việc hay bị níu, đi chậm mà chắc thì hơn
+Bạch Hổ|không khí căng, nên nhẹ lời và nhẹ tay
+Chu Tước|lời nói đi nhanh, nên soát lại chữ trước khi gửi
+Huyền Vũ|có điều chưa nói hết, nên hỏi kỹ và giữ đồ cẩn thận
+Cửu Địa|chậm, vững, hợp giữ và nuôi
+Cửu Thiên|bay cao, hợp mở rộng và đi xa
+# ky
+Ất|Có Ất kỳ, sách ví như mặt trời: sự mềm mỏng giúp gỡ việc
+Bính|Có Bính kỳ, sách ví như mặt trăng sáng: thêm uy tín và hơi ấm
+Đinh|Có Đinh kỳ, sách ví như sao: thêm sự tinh tế, hợp tin tức và giấy tờ
+mo|Kỳ rơi vào chỗ sách gọi là nhập mộ, nên phần giúp ấy còn bị giữ lại, đến chậm
+# cach
+# Tổ hợp can trời trên can đất: mã | tên | lời | điểm nghiêng
+mau_binh|Thanh Long Phản Thủ|việc lớn quay đầu về phía mình, nét thuận được sách nhắc nhiều|1.5
+binh_mau|Phi Điểu Điệt Huyệt|như chim về đúng tổ, làm ít mà được nhiều|1.5
+at_tan|Thanh Long Đào Tẩu|điều mình muốn giữ dễ tuột tay, nên giữ chặt giấy tờ và lời hẹn|-1.5
+tan_at|Bạch Hổ Xương Cuồng|sức đẩy quá tay, nên bớt nóng và tránh quyết trong lúc giận|-1.5
+dinh_quy|Chu Tước Đầu Giang|tin nhắn, giấy tờ dễ thất lạc, nên xác nhận lại hai lần|-1
+quy_dinh|Đằng Xà Yêu Kiều|lo hão nhiều hơn chuyện thật, nên hỏi thẳng|-1
+canh_binh|Thái Bạch Nhập Huỳnh|người ngoài dễ chen vào, nên khóa cửa và khóa miệng|-1
+binh_canh|Huỳnh Nhập Thái Bạch|hợp lui lại hơn là bước tới|-0.8
+canh_quy|Đại Cách|tìm người dễ không gặp, nên gọi trước|-1.2
+canh_nham|Tiểu Cách|dễ lạc đường hoặc lạc ý, nên ghi ra giấy|-1
+canh_ky|Hình Cách|dễ vướng thủ tục, nên mang đủ giấy|-1
+thien_don|Thiên Độn|Bính kỳ, cửa Sinh và Đinh ở dưới gặp nhau, sách coi là chỗ rất hợp để xin gặp, trình việc|1.6
+dia_don|Địa Độn|Ất kỳ, cửa Khai và Kỷ ở dưới gặp nhau, hợp dựng nền và làm việc kín|1.6
+nhan_don|Nhân Độn|Đinh kỳ, cửa Hưu và Thái Âm gặp nhau, hợp hòa giải, kết thân, tìm người giỏi|1.6
+# sao
+Thiên Bồng|táo bạo, tính trước đường lui
+Thiên Nhậm|bền và hiền, hợp việc dài hơi
+Thiên Xung|nhanh, hợp làm gọn một việc
+Thiên Phụ|chữ nghĩa, thầy dạy, sự nâng đỡ
+Thiên Anh|sáng và nóng, hợp nói, ít hợp giữ
+Thiên Nhuế|hợp học và kết bạn, nên đi chậm
+Thiên Trụ|giữ vững, hợp phòng hơn mở
+Thiên Tâm|sáng suốt, hợp tính toán và sắp đặt
+Thiên Cầm|ở giữa, dung hòa mọi phía
+# chung
+off|Giờ này sách gọi là Ngũ Bất Ngộ Thời, can giờ khắc can ngày. Tục lệ tránh khởi việc lớn, việc thường ngày thì không sao
+still|Sao đứng yên tại chỗ, sách gọi là phục ngâm. Hợp giữ, thu, chờ hơn là khởi
+kong|Hướng này rơi vào Tuần Không của giờ, nên dễ đến mà không gặp hoặc hứa mà chưa làm
+ep|Cửa lấn cung, sách gọi là môn bức, nên việc làm được mà tốn sức hơn
+hinh|Can ở đây rơi vào chỗ sách gọi là kích hình, nên tránh ép mình và ép người
+ma|Có Thiên Mã, hợp chuyện cần di chuyển

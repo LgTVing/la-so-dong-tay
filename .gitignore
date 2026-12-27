@@ -13,6 +13,9 @@ desktop.ini
 # Large cached ML models (downloaded automatically on demand; >100MB exceeds GitHub limit)
 db/models/
 
+# External downloaded corpora & third-party datasets (staged locally for reference/curation)
+data/external/
+
 # Python & Node (for future backend/app code)
 __pycache__/
 *.py[cod]

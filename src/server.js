@@ -7,8 +7,12 @@ import { buildReport, buildTiming, searchDays, tuviBoard, InputError } from './c
 import { readingOf } from './core/readings.js';
 import { interpret } from './luan/index.js';
 import { interpretDay } from './luan/ngay.js';
+import { westEssay } from './luan/tay.js';
+import { matchPair, TYPES as KINDS } from './luan/duyen.js';
 import { PAIRS } from './core/kieu.js';
 import { CARDS, SPREADS } from './core/tarot.js';
+import { VIEC } from './luan/ky-mon.js';
+import { CHU_DE } from './luan/luc-hao.js';
 import { PURPOSES } from './core/trachnhat.js';
 import { KnowledgeBase } from './rag/search.js';
 import { SYSTEM_VI } from './rag/graph.js';
@@ -35,10 +39,12 @@ const routes = {
   'POST /api/chart': async (b) => view(buildReport(b.input || {}, optionsOf(b))),
   'POST /api/tuvi': async (b) => tuviBoard(buildReport(b.input || {}, optionsOf(b)), b.year),
   'POST /api/luan': async (b) => { const y = Math.trunc(+b.year); if (b.year != null && !(y >= 1900 && y <= 2100)) throw new InputError('Năm xem từ 1900 đến 2100'); const rep = buildReport(b.input || {}, optionsOf(b)); return interpret(rep, nowVN(), b.year == null ? {} : { from: y, count: 1 }); },
-  'POST /api/reading': async (b) => readingOf(b.kind === 'time' && !b.clock ? { kind: 'time', clock: nowVN() } : b.kind === 'coins' && !b.date ? { ...b, date: nowVN() } : b),
+  'POST /api/tuvan': async (b) => { const rep = buildReport(b.input || {}, optionsOf(b)), L = interpret(rep, nowVN()); return { bazi: L.bazi, tuvi: L.tuvi, links: L.links.tuvi, west: westEssay(rep, nowVN()) }; },
+  'POST /api/duyen': async (b) => { const type = b.type || 'tinh'; if (!KINDS[type]) throw new InputError('Loại quan hệ không hợp lệ'); return matchPair(buildReport(b.a || {}, optionsOf(b)), buildReport(b.b || {}, optionsOf(b)), { type, name: String(b.name || '').trim().slice(0, 30), today: nowVN() }); },
+  'POST /api/reading': async (b) => readingOf(b.kind === 'time' && !b.clock ? { kind: 'time', clock: nowVN() } : b.kind === 'coins' && !b.date ? { ...b, date: nowVN() } : b.kind === 'kymon' ? { ...b, now: (({ y, m, d, h }) => ({ iso: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, h }))(nowVN()) } : b),
   'POST /api/timing': async (b) => { const rep = buildReport(b.input || {}, optionsOf(b)), t = buildTiming(rep, b.date, b.days), [y, m, d] = b.date.split('-').map(Number); return { ...t, luan: interpretDay(rep, { y, m, d }, t) }; },
   'POST /api/days': async (b) => ({ days: searchDays(buildReport(b.input || {}), b.query || {}) }),
-  'GET /api/options': async () => ({ purposes: PURPOSES, kieuPairs: PAIRS, tarot: { cards: [...CARDS.keys()], spreads: SPREADS }, today: nowVN(), nodes: kb.nodes.size, edges: +kb.db.prepare('SELECT count(*) n FROM edges').get().n }),
+  'GET /api/options': async () => ({ purposes: PURPOSES, topics: CHU_DE.map(({ id, name }) => ({ id, name })), kymon: VIEC.map(({ id, name }) => ({ id, name })), kieuPairs: PAIRS, tarot: { cards: [...CARDS.keys()], spreads: SPREADS }, today: nowVN(), nodes: kb.nodes.size, edges: +kb.db.prepare('SELECT count(*) n FROM edges').get().n }),
   'POST /api/search': async (b) => { const q = String(b.q || '').slice(0, 300).trim(); if (!q) return { east: [], west: [], both: [] }; const r = await kb.search(q, { k: 10 }), f = (l) => l.map((n) => ({ id: n.id, title: n.title, system: SYSTEM_VI[n.system], what: n.what })); return { east: f(r.east), west: f(r.west), both: f(r.both) }; },
 };
 async function chat(req, res) {

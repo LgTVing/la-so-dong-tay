@@ -1,5 +1,5 @@
 // Bàn lá số Tử Vi: 12 cung, sao theo hành, sao lưu của năm xem, Tuần Triệt, đường tam hợp.
-import { h, svg, api, hooks, $ } from './ui.js';
+import { h, svg, api, hooks, calm, $ } from './ui.js';
 import { icon } from './icons.js';
 
 const CELL = { 5: [1, 1], 6: [1, 2], 7: [1, 3], 8: [1, 4], 9: [2, 4], 10: [3, 4], 11: [4, 4], 0: [4, 3], 1: [4, 2], 2: [4, 1], 3: [3, 1], 4: [2, 1] };
@@ -21,7 +21,8 @@ export function drawBoard(board, items, { input, onSchool, tuviSchool }) {
   const print = () => { document.body.classList.add('print-board'); const off = () => { document.body.classList.remove('print-board'); removeEventListener('afterprint', off); }; addEventListener('afterprint', off); window.print(); };
   const bar = h('div', { class: 'controls sheet' }, h('div', { class: 'field' }, h('label', { for: 'tvYear' }, 'Năm xem'), h('div', { class: 'stepper' }, step(-1), years, step(1))), h('div', { class: 'field' }, h('span', { class: 'lab' }, h('label', { for: 'tvSchool' }, 'Phái an sao'), h('button', { type: 'button', class: 'why', title: 'Hai phái khác nhau thế nào', 'aria-label': 'Hai phái khác nhau thế nào', onclick: () => hooks.openNotes({ label: 'Phái an sao', refs: ['tv.phai', 'tv.luu_nien_dai_han', 'tv.sao_luu'] }) }, icon('info', 16))), school), h('label', { class: 'check' }, luu, 'Hiện sao lưu của năm'), h('div', { class: 'acts end' }, h('button', { type: 'button', class: 'plain', onclick: zoom }, icon('zoom'), 'Phóng to'), h('button', { type: 'button', class: 'plain', onclick: print }, icon('print'), 'In')));
 
-  function pick(b) { picked = b; const k = data.palaces.findIndex((p) => p.b === b); paint(); hooks.openNotes(items[k]); }
+  function pick(b) { picked = b; paint(); if (matchMedia('(max-width:760px)').matches) toEssay(); }
+  const toEssay = () => { if (dlg.open) dlg.close(); const p = data.palaces.find((x) => x.b === picked), a = document.getElementById('cung-' + p.id); if (!a) return hooks.openNotes(items[data.palaces.indexOf(p)]); a.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); a.classList.add('hit'); setTimeout(() => a.classList.remove('hit'), 2400); };
   function paint() {
     const o = data.overlay, rel = picked == null ? [] : [mod(picked + 4, 12), mod(picked + 8, 12)], opp = picked == null ? null : mod(picked + 6, 12);
     grid.replaceChildren(...data.palaces.map((p, k) => {
@@ -40,7 +41,7 @@ export function drawBoard(board, items, { input, onSchool, tuviSchool }) {
   function mid() {
     const i = data.info, o = data.overlay, line = (k, v, x) => h('div', {}, h('dt', {}, k), h('dd', {}, v, x && h('small', {}, x))), g = svg('svg', { viewBox: '0 0 200 200', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
     if (picked != null) { const P = [picked, mod(picked + 4, 12), mod(picked + 8, 12)].map(inner), q = inner(mod(picked + 6, 12)); g.append(svg('path', { d: `M${P[0]}L${P[1]}L${P[2]}Z`, class: 'tri' }), svg('path', { d: `M${P[0]}L${q}`, class: 'opp' })); }
-    return h('div', { class: 'mid' }, g, h('h3', {}, 'Lá số Tử Vi'), h('dl', {}, i.pillars.map(([k, v, x]) => line(k, v, x)), line('Tuổi', i.amDuong, i.thuanLy), line('Bản mệnh', i.menh), line('Cục', i.cuc, i.relation), line('Mệnh chủ', i.menhChu), line('Thân chủ', i.thanChu), line('Năm xem', `${o.year} ${o.pillar}`, o.age > 0 ? `${o.age} tuổi mụ` : 'trước khi sinh')));
+    return h('div', { class: 'mid' }, g, h('h3', {}, 'Lá số Tử Vi'), h('dl', {}, i.pillars.map(([k, v, x]) => line(k, v, x)), line('Tuổi', i.amDuong, i.thuanLy), line('Bản mệnh', i.menh), line('Cục', i.cuc, i.relation), line('Mệnh chủ', i.menhChu), line('Thân chủ', i.thanChu), line('Năm xem', `${o.year} ${o.pillar}`, o.age > 0 ? `${o.age} tuổi mụ` : 'trước khi sinh')), picked != null && h('div', { class: 'mid-act' }, h('button', { type: 'button', class: 'primary small', onclick: toEssay }, `Đọc luận cung ${data.palaces.find((p) => p.b === picked).name.replace(' (Giao Hữu)', '')}`)));
   }
   function badges() { // Tuần, Triệt đặt ở ranh giới hai cung
     const out = []; for (const [key, name] of [['tuan', 'Tuần'], ['triet', 'Triệt']]) { const [a, b] = data.palaces.filter((p) => p[key]).map((p) => CELL[p.b]); const same = data.palaces.filter((p) => p.tuan && p.triet).length === 2; out.push(h('span', { class: 'badge ' + key, style: `left:${((a[1] + b[1]) / 2 - .5) * 25}%;top:${((a[0] + b[0]) / 2 - .5) * 25}%;${same ? `margin-left:${key === 'tuan' ? -30 : 30}px` : ''}` }, name)); } return out;

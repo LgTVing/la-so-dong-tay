@@ -1,0 +1,118 @@
+# chu_de
+# Chuyện muốn hỏi: mã | tên | hào đại diện | nhóm lời kết | vì sao chọn hào ấy. Phân loại theo Bốc Phệ Chính Tông, thiên Thập bát luận
+viec_lam|Công việc, xin việc, thăng tiến|Quan Quỷ|viec|chỉ chức vụ và trách nhiệm
+tien_bac|Tiền bạc, buôn bán|Thê Tài|tien|chỉ tiền của và hàng hóa
+tinh_nu|Tình cảm, người ấy là nữ|Thê Tài|tinh|được sách dùng để chỉ người phụ nữ mình hỏi tới
+tinh_nam|Tình cảm, người ấy là nam|Quan Quỷ|tinh|được sách dùng để chỉ người đàn ông mình hỏi tới
+tinh_chung|Tình cảm, chưa có ai cụ thể|Ứng|tinh|chỉ phía bên kia khi chưa rõ là ai
+hoc_thi|Học hành, thi cử|Phụ Mẫu|hoc|chỉ bài vở, chữ nghĩa, thầy dạy
+giay_nha|Giấy tờ, nhà cửa, xe cộ|Phụ Mẫu|giay|chỉ văn bản và những thứ che chở mình
+gia_dinh|Cha mẹ, người lớn trong nhà|Phụ Mẫu|nguoi|chỉ người nuôi dưỡng, người bề trên
+con_cai|Con cái, học trò|Tử Tôn|nguoi|chỉ người nhỏ hơn mà mình chăm
+ban_be|Anh chị em, bạn thân|Huynh Đệ|nguoi|chỉ người ngang vai với mình
+doi_tac|Đối tác, người chưa thân|Ứng|doi_tac|chỉ phía bên kia khi chưa có tình thân
+di_lai|Đi lại, chuyển chỗ|Thế|di|chỉ chính bạn, người sẽ lên đường
+tim_do|Tìm đồ thất lạc|Thê Tài|do_vat|chỉ đồ đạc, của cải
+ban_than|Chính mình trong thời gian tới|Thế|minh|chỉ chính người đang hỏi
+khac|Việc khác|Thế|minh|chỉ chính người đang hỏi, dùng khi việc không thuộc nhóm nào rõ
+# dau
+# Dấu hiệu quanh hào chính
+lam_nguyet|hào này trùng với tháng đang hỏi, tức là đúng mùa của nó, sức đang đầy
+nguyet_pha|tháng này xung thẳng vào hào, sách gọi là Nguyệt Phá, nên trong tháng thì việc khó đứng vững, qua tháng sẽ dễ thở hơn
+vuong|hào cùng hành với tháng, có mùa đỡ lưng
+thang_sinh|tháng sinh cho hào, giống như làm việc lúc trời thuận
+huu|hào đang phải nuôi tháng, sức bị rút bớt, làm được nhưng mau mệt
+tu|hào lấn lên tháng mà không thắng nổi, tốn sức vào chỗ khó lay chuyển
+thang_khac|tháng khắc hào, hoàn cảnh chung chưa ủng hộ
+lam_nhat|hào trùng với ngày hỏi, nên có sức ngay lúc này
+ngay_giup|ngày hỏi cùng hành, thêm một tay đỡ
+ngay_sinh|ngày hỏi sinh cho hào, chuyện gần trước mắt có chỗ dựa
+ngay_khac|ngày hỏi khắc hào, việc trước mắt có áp lực
+ngay_hop|ngày hỏi hợp với hào, việc được giữ lại, có thể là gắn bó mà cũng có thể là chưa gỡ ra được
+am_dong|hào đứng yên nhưng ngày xung tới, sách gọi là ám động, tức là bên dưới đã có chuyển động mà chưa ai nói ra
+nhat_pha|hào vốn yếu lại bị ngày xung, nên dễ tan ý định giữa chừng
+khong_cho|hào rơi vào Tuần Không nhưng còn sức, nên đọc là chưa tới lúc, đừng đọc là không có
+khong_trong|hào rơi vào Tuần Không lúc đang yếu, nên việc này hiện chưa có gì chắc để nắm
+tien|hào động và tiến lên một bậc, việc có đà đi tới
+thoai|hào động rồi lùi một bậc, đầu hăng mà sau dễ chùng
+hoi_sinh|hào động rồi quay lại nuôi chính nó, càng làm càng có sức
+hoi_khac|hào động rồi quay lại cản chính nó, nên coi chừng tự mình làm khó mình
+hoa_hop|hào động rồi gặp hợp, việc có người giữ tay lại, thường là để chốt
+hoa_xung|hào động rồi gặp xung, dễ đổi ý hoặc phải làm lại
+phuc_ngam|hào động mà về đúng chỗ cũ, nghĩ nhiều, xoay nhiều, việc chưa nhích
+dong_hanh|hào động và đổi sang cùng một hành, thay hình thức nhiều hơn thay bản chất
+hao|hào động và phải nuôi điều mới, có đổi thay và có tốn kém
+# phuc
+0|Phía trên nó là một hào cùng hành, nên muốn lộ ra không khó, chỉ cần có người nhắc tới
+1|Nó phải nuôi cái đang che nó, nên bạn dễ bỏ công mà người khác hưởng phần thấy được
+2|Nó lấn được cái đang che nó, nên có thể tự bật ra khi đủ lúc
+3|Nó bị cái ở trên đè xuống, nên cần gỡ chuyện đang che trước đã
+4|Cái ở trên lại nuôi nó, nên việc còn ẩn mà có gốc, chờ thêm thường có ích
+# than
+phu_mau|giấy tờ, người lớn, nơi ở
+huynh_de|người ngang vai, sự chia phần
+tu_ton|niềm vui, người nhỏ tuổi, sự gỡ rối
+the_tai|tiền, đồ vật, chuyện thực tế
+quan_quy|công việc, khuôn phép, nỗi lo
+# thu
+thanh_long|không khí vui và lịch sự, việc dễ nói bằng lời nhẹ
+chu_tuoc|lời qua tiếng lại, tin tức, giấy bút
+cau_tran|sự chậm và chắc, thường dính tới nhà đất hoặc thủ tục
+dang_xa|điều vướng trong đầu, lo xa hơn mức cần
+bach_ho|sự gấp gáp, thẳng và mạnh tay
+huyen_vu|điều chưa nói ra, nên hỏi lại cho rõ
+# the_ung
+0|Bạn và phía bên kia ngang sức, cùng một kiểu nghĩ, dễ hiểu nhau mà cũng dễ giành nhau
+1|Bạn đang bỏ ra nhiều hơn cho phía bên kia. Điều đó đáng khi bạn vui lòng, và nên dừng khi bạn thấy cạn
+2|Bạn có phần chủ động hơn phía bên kia. Lợi thế này dùng nhẹ tay sẽ bền hơn
+3|Phía bên kia đang có sức ép lên bạn. Nên nói rõ giới hạn của mình trước khi bàn tới kết quả
+4|Phía bên kia đang mang điều có ích tới cho bạn. Nhận cho đàng hoàng và nói lời cảm ơn là đủ
+hop|Bạn và phía bên kia hợp nhau, dễ ngồi lại và dễ tìm điểm chung
+xung|Bạn và phía bên kia đang nhìn về hai hướng. Chưa hẳn là xấu, chỉ là cần nói rõ hơn bình thường
+# que
+xung|Các hào đối nhau từng cặp, sách gọi là lục xung: việc mau đến, mau đi, hợp với chuyện cần dứt hơn chuyện cần giữ
+hop|Các hào hợp nhau từng cặp, sách gọi là lục hợp: việc gắn lại, đi chậm mà bền, chuyện muốn dứt thì lâu hơn
+xung_xung|Quẻ xung lại đổi sang quẻ xung: lòng người và tình thế đều chưa yên, nên chờ thêm một nhịp
+hop_hop|Quẻ hợp đổi sang quẻ hợp: đầu đuôi đều gắn, việc muốn giữ thì thuận
+xung_hop|Đang xung mà đổi thành hợp: việc tưởng tan lại có thể nối
+hop_xung|Đang hợp mà đổi thành xung: lúc đầu êm, về sau nên giữ kỹ kẻo lỏng ra
+ra_xung|Quẻ sau là quẻ lục xung: việc về sau đi nhanh và dễ tách
+ra_hop|Quẻ sau là quẻ lục hợp: việc về sau có chỗ gắn lại
+# ung_ky
+cho_khong|Hào đang rơi vào Tuần Không, nên sách chờ tới lúc hào ấy được lấp đầy
+cho_pha|Hào đang bị tháng xung, nên sách chờ tới lúc chính hào ấy có mặt
+cho_mo|Hào đang bị giữ lại vì gặp hợp, nên sách chờ ngày xung để mở ra
+cho_hop|Hào đang động, nên sách chờ ngày hợp để nó dừng và thành hình
+cho_dong|Hào đang yên, nên sách chờ ngày xung để nó chuyển mình
+# ket
+# Lời kết theo nhóm chuyện. t nghiêng thuận, p lẫn lộn, n nên thận trọng: lời | hai việc nên thử
+viec.t|Quẻ nghiêng về phía thuận cho công việc. Chỗ bạn nhắm tới có thật và sức của bạn với tới được|Nói rõ mong muốn với người có quyền quyết trong tuần này|Chuẩn bị sẵn một việc đã làm được để đưa ra
+viec.p|Chuyện công việc còn để ngỏ. Có điểm đỡ và có điểm vướng, bước đi của bạn sẽ làm nghiêng cán cân|Hỏi thẳng điều kiện hoặc tiêu chí còn thiếu|Giữ thêm một phương án song song
+viec.n|Lúc này đường công việc còn nhiều chỗ cản. Quẻ nhắc giữ sức và sửa nền trước khi xin thêm trách nhiệm|Hoãn các quyết định khó rút lại|Tìm một người trong nghề để hỏi ý
+tien.t|Dòng tiền trong quẻ có gốc và có người đỡ. Việc đang tính có cơ sở để làm|Viết rõ số tiền, thời hạn, phần của mỗi bên|Lấy lại một phần vốn trước khi mở rộng
+tien.p|Tiền có tới mà chưa đều. Quẻ gợi làm phần nhỏ trước để xem thật hư|Thử với số tiền mà nếu hụt bạn vẫn ngủ ngon|Đặt sẵn mức dừng
+tien.n|Chuyện tiền đang yếu chỗ dựa. Sách khuyên giữ hơn là đuổi theo|Khoan bỏ thêm tiền vào việc này|Rà lại các khoản đang cho nợ và đang nợ
+tinh.t|Người bên kia trong quẻ có sức và có lòng. Mối này có chỗ để lớn lên nếu hai người cùng muốn|Chủ động một lời hẹn cụ thể|Nói điều bạn quý ở người ấy
+tinh.p|Tình cảm trong quẻ có thật nhưng chưa định hình. Thời gian và sự rõ ràng sẽ trả lời tốt hơn quẻ|Hỏi người ấy đang mong gì, rồi nghe hết câu|Đừng ép nhau đặt tên cho mối quan hệ quá sớm
+tinh.n|Phía bên kia trong quẻ đang mỏng sức hoặc chưa sẵn lòng. Điều đó không nói gì về giá trị của bạn|Lùi một bước để xem ai là người bước tới|Dành buổi tối này cho người vốn thương bạn
+hoc.t|Hào chỉ bài vở khá vững, công học của bạn đang có chỗ đọng lại|Giữ lịch ôn như hiện tại, đừng đổi cách vào phút cuối|Làm thử một đề đúng giờ thật
+hoc.p|Kiến thức có mà chưa đều. Quẻ gợi vá chỗ hổng thay vì học thêm cái mới|Chọn hai phần yếu nhất để ôn trước|Nhờ một người giỏi hơn chấm thử
+hoc.n|Lúc này đầu óc hoặc điều kiện học đang bị chia nhỏ. Nên gỡ thứ gây xao nhãng trước|Bớt một việc đang chiếm giờ học|Ngủ đủ trong tuần thi
+giay.t|Chuyện giấy tờ, chỗ ở có nền tốt, dễ đi tới chỗ xong|Đọc lại toàn bộ văn bản một lượt trước khi ký|Giữ bản sao ở hai nơi
+giay.p|Giấy tờ đi được mà còn thiếu một mảnh. Tìm ra mảnh đó thì nhanh hẳn|Gọi hỏi nơi nhận còn thiếu gì|Ghi lại ngày hẹn và tên người phụ trách
+giay.n|Giấy tờ đang dễ trễ hoặc phải làm lại. Đi chậm mà kỹ sẽ đỡ hơn chạy đua|Khoan đặt cọc hoặc ký khi còn điều chưa rõ|Hỏi người có chuyên môn về pháp lý
+nguoi.t|Người bạn hỏi tới đang có sức và có người đỡ. Bạn có thể bớt lo một phần|Gọi cho người ấy một cuộc, hỏi chuyện thường ngày|Giữ nếp chăm nhau đang có
+nguoi.p|Người ấy có chỗ ổn và có chỗ mỏi. Sự có mặt của bạn sẽ có ích hơn lời khuyên|Hỏi người ấy cần giúp gì, thay vì đoán|Chia việc với người thân khác
+nguoi.n|Quẻ cho thấy người ấy đang cần thêm chỗ dựa. Đây là lời nhắc quan tâm, không phải lời báo điều gì|Sắp xếp gặp mặt sớm|Chuyện sức khỏe thì cùng người ấy đi gặp bác sĩ
+doi_tac.t|Phía bên kia có thiện ý và có sức làm. Có thể tiến thêm một bước|Đề nghị một việc nhỏ làm chung trước|Ghi thỏa thuận ra giấy ngay từ đầu
+doi_tac.p|Phía bên kia còn đang cân nhắc. Lời của họ và việc của họ chưa khớp hẳn|Hẹn một mốc trả lời rõ ràng|Hỏi thêm người từng làm với họ
+doi_tac.n|Phía bên kia lúc này khó là chỗ dựa. Nên để ngỏ cửa mà chưa giao việc lớn|Tránh ứng tiền trước|Tìm thêm một lựa chọn khác
+di.t|Người lên đường trong quẻ khỏe và được đỡ. Chuyến đi có nhiều nét thuận|Chốt lịch và báo cho người ở nơi đến|Chừa nửa ngày trống cho điều bất ngờ
+di.p|Đi được, và cũng có lý do để chờ. Chuẩn bị kỹ sẽ làm chuyến đi khác hẳn|Kiểm lại giấy tờ và chỗ ở|Tính trước một đường về
+di.n|Quẻ nhắc chưa vội. Có việc ở đây cần xong đã, hoặc bạn cần nghỉ trước khi đi|Dời lịch nếu dời được|Nếu vẫn đi thì đi cùng người quen đường
+do_vat.t|Món đồ trong quẻ còn sức, nghĩa là dễ có dịp gặp lại|Tìm lại nơi bạn dùng nó lần cuối|Hỏi người cùng nhà hoặc cùng phòng
+do_vat.p|Món đồ như đang bị che. Có thể ở ngay chỗ đã tìm mà chưa lật lên|Tìm lại lần hai, chậm hơn, từng ngăn một|Nhờ một người khác nhìn giúp
+do_vat.n|Dấu vết của món đồ khá mờ. Nên lo phần thay thế song song|Khóa thẻ, đổi mật khẩu nếu có liên quan|Báo nơi giữ đồ thất lạc
+minh.t|Bạn trong quẻ đang có sức và có người đỡ. Đây là lúc nên làm điều đã định|Chọn một việc quan trọng và làm phần đầu tiên hôm nay|Nhận lời giúp khi có người ngỏ ý
+minh.p|Bạn đang ở giữa: có sức, và cũng có thứ níu lại. Chưa cần quyết hết một lần|Viết ra điều níu bạn lại, xem cái nào gỡ được|Đặt một mốc để xem lại sau hai tuần
+minh.n|Quẻ cho thấy bạn đang mỏi hoặc bị ép từ nhiều phía. Bớt gánh lúc này là khôn ngoan|Bỏ hoặc hoãn một việc trong tuần|Nói với một người bạn tin về điều đang nặng

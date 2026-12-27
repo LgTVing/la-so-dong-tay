@@ -1,0 +1,151 @@
+# Mỗi lĩnh vực: 9 kịch bản. b là sức bên trong theo Bát Tự, t là hoàn cảnh theo Tử Vi; 0 thấp, 1 vừa, 2 cao.
+# n_ là nhóm Thập Thần dày nhất đem vào lĩnh vực này. s0, s1, s2 là ba bước nên làm khi mức chung thấp, vừa, cao.
+# career
+b0t0|Sức bạn dành cho việc đang mỏng mà hoàn cảnh cũng chưa mở. Lúc này cố leo dễ thành cố chịu. Giữ một việc đủ sống, và dùng thời gian còn lại để học thứ sẽ cần cho chặng sau, là cách ít hối tiếc hơn
+b0t1|Chỗ làm không tệ, nhưng bạn dễ thấy mình phải gồng để theo. Có thể công việc đúng mà nhịp chưa đúng. Trước khi nghĩ tới đổi việc, thử đổi cách nhận việc: ít đầu mục hơn, làm trọn hơn
+b0t2|Cơ hội đến trước khi bạn thấy sẵn sàng. Dạng này hay được giao quá tay rồi tự nghi ngờ mình. Nhận cũng được, miễn là xin kèm người hỗ trợ và thời gian học việc ngay từ đầu
+b1t0|Bạn làm được, nhưng nơi bạn đứng chưa cho thấy điều đó. Vấn đề nghiêng về chỗ hơn là về người. Nên làm ra vài kết quả nhìn thấy được, rồi đem nó tới nơi khác hỏi thử
+b1t1|Trong và ngoài đều ở mức vừa, nên sự nghiệp của bạn đi theo lựa chọn nhiều hơn theo số. Người ở dạng này tiến nhanh khi có một mục tiêu đủ cụ thể để nói không với những thứ còn lại
+b1t2|Hoàn cảnh đang tốt hơn bạn nghĩ về mình. Người quanh bạn có thể đã thấy bạn làm được trước khi bạn tin. Nhận một việc hơi rộng hơn vai hiện tại là bước hợp lý
+b2t0|Bạn có sức mà chỗ đứng chật. Cảm giác quen thuộc là làm nhiều nhưng không ai thấy, dễ sinh bực với người trên. Dạng này hợp ra làm riêng một phần, hoặc tìm nơi trả công theo kết quả
+b2t1|Sức của bạn đang nhỉnh hơn cơ hội. Vì vậy bạn nên chủ động tạo việc, thay vì chờ được giao. Người ở thế này thường đi lên bằng một dự án tự đề xuất
+b2t2|Sức bên trong và hoàn cảnh cùng thuận ở chuyện công việc. Rủi ro nằm ở chỗ quá nhiều cửa mở. Chọn một cửa để đi sâu thì đáng hơn đứng giữa nhiều cửa
+n_ty|Bạn làm việc bằng sự tự lập, nên hợp nơi giao kết quả thay vì giao cách làm. Điểm dễ vấp là khó nhờ, thành ra ôm hết
+n_thuc|Bạn làm việc bằng ý tưởng và sản phẩm. Sếp hợp với bạn là người cho thử, còn nơi nhiều quy trình dễ làm bạn cụt hứng
+n_tai|Bạn nhìn việc qua kết quả và con số, nên hợp phần kinh doanh, vận hành, quản lý nguồn lực. Để ý lúc việc chiếm luôn cả bữa cơm
+n_quan|Bạn làm việc bằng trách nhiệm, càng được tin càng cố. Điểm dễ vấp là nhận lỗi thay người khác và chậm xin quyền lợi
+n_an|Bạn làm việc bằng hiểu biết, nên mạnh ở chuyên môn, cố vấn, giảng dạy. Điểm dễ vấp là chuẩn bị mãi mà chưa bắt đầu
+s0|Ghi ra ba việc đang làm bạn mệt nhất và bớt đi một|Dành vài giờ mỗi tuần cho một kỹ năng bán được|Hẹn gặp một người đi trước năm năm trong nghề bạn thích
+s1|Viết mục tiêu nghề nghiệp trong một câu có thời hạn|Chọn một việc làm bạn được nhớ tới và làm nó tốt hẳn|Sáu tháng một lần xem lại mình đang tiến hay chỉ đang bận
+s2|Chọn một hướng chính, tạm gác các hướng còn lại|Xin quyền tương xứng với việc đang gánh|Kèm một người để có thể giao bớt phần đã thạo
+# finance
+b0t0|Tiền bạc đang là phần tốn sức, kiếm khó mà giữ cũng khó. Mục tiêu hợp lý lúc này là an toàn: ít nợ, ít khoản cố định, có quỹ dự phòng nhỏ. Làm được ba điều đó thì tâm trí nhẹ hẳn, việc khác mới tiến được
+b0t1|Tiền có vào, nhưng bạn không thật thoải mái với nó, hoặc ngại nói tới. Người ở dạng này hay để người khác quyết thay chuyện tiền. Học vài điều cơ bản về ngân sách cho riêng mình sẽ đổi được cảm giác ấy
+b0t2|Dịp về tiền có, trong khi sức quản lý chưa theo kịp. Tiền tới nhanh hơn kinh nghiệm thì hay đi nhanh. Nên để khoản lớn nằm yên một thời gian trước khi quyết dùng vào đâu
+b1t0|Bạn biết tính, nhưng dòng tiền quanh bạn hay gián đoạn. Có thể nguồn thu đang dựa vào một chỗ. Mở thêm một nguồn nhỏ, dù ít, sẽ làm phần này bớt căng
+b1t1|Chuyện tiền ở mức cân. Đủ thì có đủ, còn dư hay không là do thói quen. Khoản tiết kiệm tự động nhỏ mà đều thường tạo khác biệt lớn sau vài năm
+b1t2|Hoàn cảnh tạo điều kiện để bạn gây dựng. Chỗ cần thêm là kế hoạch dài hơn một năm, vì tiền không có đích thường lẫn vào chi tiêu
+b2t0|Bạn có đầu óc làm ra tiền mà kết quả chưa xứng, có thể do chọn sai lúc, sai người góp vốn, hoặc trả giá cho sự vội. Xem lại những lần hụt trước, chúng thường giống nhau ở một điểm
+b2t1|Khả năng xoay xở của bạn tốt hơn mặt bằng chung. Để nó thành của để dành, cần một ranh giới giữa tiền làm ăn và tiền sống
+b2t2|Cả khả năng lẫn dịp đều thuận về tiền. Người ở dạng này ít thua vì kém, thường thua vì chủ quan. Giữ nguyên tắc không đặt hết vào một chỗ là đủ
+n_ty|Tiền của bạn hay đi qua bạn bè, người thân. Rộng rãi là nét đẹp, còn cho vay hay góp chung thì nên có giấy và có giới hạn
+n_thuc|Bạn làm ra tiền từ tay nghề và ý tưởng, nên đầu tư vào kỹ năng thường sinh lợi hơn các kênh lạ
+n_tai|Bạn nhạy với cơ hội, và vì nhạy nên dễ thấy cái gì cũng đáng thử. Giới hạn số việc làm cùng lúc sẽ giữ được lãi thật
+n_quan|Bạn coi tiền là trách nhiệm, hay lo cho người khác trước. Nên có một khoản mang tên mình, dùng cho mình
+n_an|Bạn ít để tiền lên trước, đôi khi ngại đòi phần xứng đáng. Tập nói rõ mức giá của mình là một bài đáng học
+s0|Liệt kê mọi khoản cố định và cắt một khoản|Gom đủ một tháng chi tiêu làm quỹ dự phòng|Khoản nào đòi quyết gấp thì để qua một tuần
+s1|Tách tài khoản để dành khỏi tài khoản tiêu|Đặt một mục tiêu có con số và ngày|Mỗi quý xem lại tiền đang đi đâu
+s2|Tăng khoản để dành trước khi tăng mức sống|Chia nhỏ các chỗ đặt tiền|Nhờ người có chuyên môn xem lại trước quyết định lớn
+# love
+b0t0|Chuyện tình cảm có thể từng làm bạn mệt, nên bạn giữ khoảng cách để khỏi đau. Điều này dễ hiểu. Chưa cần tìm ai vội, trước hết hãy có vài mối quan hệ an toàn để nhớ lại cảm giác được là mình
+b0t1|Người hợp thì vẫn có, chỉ là bạn dễ nghi ngờ mình có đáng không. Nghi ngờ lâu sẽ thành thử lòng người ta. Hỏi thẳng một câu thường nhẹ hơn đoán mười câu
+b0t2|Bạn được thương nhiều hơn bạn nhận ra. Dạng này hay vô tình đẩy người tốt đi vì không quen được chăm. Tập nhận một điều nhỏ mà không vội đáp trả là bước đầu
+b1t0|Bạn có lòng, nhưng thời điểm và người gặp hay lệch. Đổi nơi gặp gỡ, đổi cách bắt đầu thường hiệu quả hơn là hạ hay nâng tiêu chuẩn
+b1t1|Tình cảm của bạn cần nuôi như một thói quen. Không tự nhiên bùng lên, mà cũng không tự nhiên mất. Hai người chịu nói chuyện đều thì mối quan hệ dày lên theo năm
+b1t2|Bạn có duyên gặp người chịu xây cùng. Phần của bạn là đừng để công việc hay sự cả nể chen vào quá lâu
+b2t0|Bạn yêu nhiều và cho nhiều, còn bên kia hoặc hoàn cảnh chưa theo kịp. Dấu hiệu cần để ý là khi bạn luôn là người làm hòa trước. Cho vừa phải cũng là cách tôn trọng mình
+b2t1|Bạn biết cách thương, và mối quan hệ của bạn khá lên khi bạn thôi cố sửa người kia. Giữ sự ấm áp đó, và để họ có phần tự lớn
+b2t2|Cả lòng mình lẫn hoàn cảnh cùng thuận cho chuyện đôi lứa. Dạng này ít trắc trở lớn, nên thử thách thật nằm ở sự đều đều. Giữ những điều mới nhỏ là đủ
+n_ty|Bạn thương như bạn đồng hành, cần được ngang hàng. Người hợp với bạn chịu được việc bạn có đời sống riêng
+n_thuc|Bạn thương bằng lời nói, món quà, sự chăm chút. Khi không được đáp lại đúng kiểu, bạn buồn nhanh, nên nói ra mình thích được thương thế nào
+n_tai|Bạn thương bằng việc lo toan. Người kia có thể cần nghe thêm một câu dịu dàng bên cạnh những điều bạn đã làm
+n_quan|Bạn coi tình cảm là lời hứa. Người chưa sẵn sàng dễ thấy áp lực, nên cho nhau thời gian ở đoạn đầu
+n_an|Bạn thương bằng sự thấu hiểu và chờ đợi. Chờ quá lâu mà không nói thì người kia không biết bạn đang chờ
+s0|Nối lại với một người bạn làm mình thấy an toàn|Viết ra ba điều mình cần ở một mối quan hệ|Đi chậm: để ý hành động trong ba tháng đầu
+s1|Hẹn một buổi mỗi tuần không bàn việc nhà|Nói điều mình thích, đừng chờ người kia đoán|Khi giận, hẹn giờ nói lại thay vì im lặng
+s2|Cảm ơn nhau về một việc cụ thể|Bàn chuyện dài hạn lúc cả hai đang vui|Giữ bạn bè và sở thích riêng cho mỗi người
+# family
+b0t0|Chuyện nhà có thể là chỗ bạn hao nhiều mà ít nói với ai. Bạn không cần gỡ hết mọi mối trong nhà. Chọn một người để giữ tình cảm cho tốt trước, các mối khác tính sau
+b0t1|Nhà vẫn là chỗ để về, dù không phải lúc nào bạn cũng thấy được hiểu. Ở gần thì chọn chuyện nhẹ, ở xa thì gọi đều, như vậy dễ hơn là mong một cuộc nói chuyện giải quyết hết
+b0t2|Gia đình đỡ bạn khá nhiều. Bạn có thể áy náy vì nhận hơn cho. Người thân thường không tính sổ, họ chỉ mong bạn ổn và nói thật
+b1t0|Bạn muốn vun vào nhưng trong nhà mỗi người một ý. Vai hòa giải lâu ngày sẽ mệt. Nên giúp mọi người nói chuyện với nhau, thay vì chuyển lời giúp
+b1t1|Chuyện nhà lúc êm lúc bận, đúng như phần lớn gia đình. Chia việc rõ và có bữa ăn chung đều đặn là hai thứ nhỏ mà giữ được nhiều
+b1t2|Nhà là nền tốt của bạn. Có thể dựa vào nó để làm việc lớn, và nhớ rằng nền cũng cần được chăm lại
+b2t0|Bạn là người gánh cho nhà. Ai cũng quen dựa vào bạn nên ít hỏi bạn có mệt không. Nói ra giới hạn của mình từ sớm sẽ đỡ hơn là chịu tới lúc bực
+b2t1|Bạn có sức giữ nhà ấm, và cách bạn cư xử ảnh hưởng tới không khí chung khá nhiều. Lúc bạn dịu, cả nhà cùng dịu
+b2t2|Sức của bạn và nền nhà cùng tốt. Dạng này hay thành chỗ tụ của họ hàng, bạn bè. Vui, và cũng nên giữ vài buổi chỉ có người trong nhà
+n_ty|Trong nhà bạn hay là người có ý riêng, nói thẳng. Ý đúng mà giọng gắt thì người nhà nghe giọng trước
+n_thuc|Bạn đem không khí vui vào nhà. Lúc bạn im, mọi người nhận ra ngay
+n_tai|Bạn lo cho nhà bằng việc cụ thể, tiền nong, đồ đạc. Có khi người nhà chỉ cần bạn ngồi lại lâu hơn một chút
+n_quan|Bạn thấy mình có bổn phận với gia đình, đôi khi gánh quá phần của một người con hay người anh chị
+n_an|Bạn gắn bó với cha mẹ, coi trọng gốc gác. Để ý lúc sự gắn bó ấy làm bạn ngại quyết chuyện của mình
+s0|Chọn một người trong nhà để nói chuyện thật|Đặt giới hạn cho một việc bạn vẫn gánh thay|Giữ một khoảng riêng, dù chỉ là một buổi mỗi tuần
+s1|Một bữa cơm cố định trong tuần|Chuyện tiền của chung ghi ra giấy|Hỏi cha mẹ về thời trẻ của họ
+s2|Rủ người nhà cùng làm một việc dài hơi|Chia bớt việc cho người trẻ hơn|Lưu lại ảnh, chuyện kể của ông bà
+# friends
+b0t0|Bạn có thể thấy mình ít người thật hiểu. Ít bạn không phải là thất bại. Tham gia một nhóm có việc làm chung sẽ dễ thân hơn những buổi gặp chỉ để nói chuyện
+b0t1|Bạn bè có đó, nhưng bạn hay chờ được rủ. Thử là người mở lời trước vài lần, bạn sẽ biết ai cũng đang chờ như mình
+b0t2|Bạn được người khác giúp khá nhiều. Đáp lại bằng thứ mình có, kể cả chỉ là sự lắng nghe, thì vòng này bền
+b1t0|Bạn đối đãi tử tế mà đôi khi gặp người chưa tử tế lại. Lọc bớt là việc nên làm, không có gì phải áy náy
+b1t1|Mạng lưới của bạn đủ dùng. Chăm vài mối quan trọng sẽ hơn là mở thêm nhiều mối mới
+b1t2|Người quanh bạn là một nguồn lực thật. Nói rõ mình đang tìm gì, họ sẽ biết đường giúp
+b2t0|Bạn cho nhiều, nhóm quanh bạn nhận nhiều. Nếu bớt lại một chút mà ai đó rời đi, thì bạn cũng vừa biết thêm một điều
+b2t1|Bạn hay là người kết nối. Vai này đáng quý và tốn sức, nên chọn nhóm mà bạn cũng được nạp lại
+b2t2|Sức của bạn và người quanh bạn cùng tốt. Rất hợp làm việc nhóm, mở việc chung, miễn là vai và tiền rõ từ đầu
+n_ty|Bạn chọn bạn theo sự ngang hàng và thẳng thắn, mất lòng rồi thì khó quay lại
+n_thuc|Bạn dễ mến, nói chuyện có duyên. Có khi vui với nhiều người mà vẫn thấy thiếu một người để kể thật
+n_tai|Bạn giữ quan hệ qua công việc và sự giúp đỡ cụ thể. Thử vài mối không liên quan tới việc
+n_quan|Bạn đáng tin nên hay được nhờ. Tập trả lời "để tôi xem lại lịch" trước khi nhận
+n_an|Bạn thân chậm và thân lâu. Người mới cần biết rằng im lặng của bạn không phải lạnh nhạt
+s0|Vào một nhóm có việc làm chung|Nhắn cho một người bạn cũ|Bớt một mối làm mình kiệt sức
+s1|Giữ liên lạc đều với ba người quan trọng|Giao việc kèm hạn và cách kiểm|Nói không sớm khi không giúp được
+s2|Nói rõ điều mình đang tìm|Giới thiệu hai người có ích cho nhau|Làm chung thì ghi vai và tiền từ đầu
+# travel
+b0t0|Đổi chỗ lúc này dễ đem theo cả nỗi mệt. Nếu chưa có lý do rõ, ở yên và làm tốt chỗ cũ thêm một thời gian sẽ lợi hơn
+b0t1|Bạn hợp những chuyến ngắn hơn là thay đổi lớn. Đi để nhìn khác đi, rồi về áp dụng, là cách dùng vừa sức
+b0t2|Bên ngoài đang mở hơn bạn tưởng. Bạn có thể ngại, nên thử với một chuyến có người đi cùng hoặc một khóa học ngắn ở nơi khác
+b1t0|Bạn đi được, nhưng nơi đến hay phát sinh. Chuẩn bị dư ra về giờ giấc, tiền, giấy tờ thì phần lớn chuyện vặt sẽ qua
+b1t1|Ở hay đi đều được. Hãy để mục đích quyết định, đừng để cảm giác chán quyết định thay
+b1t2|Mỗi lần ra ngoài thường có thêm một mối, một ý. Nên coi đi lại là một phần của công việc, không chỉ là nghỉ
+b2t0|Bạn muốn đi, muốn đổi, trong khi hoàn cảnh còn níu. Dùng sức ấy để chuẩn bị: ngoại ngữ, tiền, giấy tờ, để khi cửa mở thì đi được ngay
+b2t1|Bạn có máu dịch chuyển. Công việc cho đi lại sẽ hợp, còn ngồi một chỗ quá lâu làm bạn cùn đi
+b2t2|Sức bên trong và bên ngoài cùng hợp với chuyện ra ngoài. Nếu đang phân vân về học xa hay làm xa, đây là phần của lá số ủng hộ bạn tìm hiểu kỹ
+n_ty|Bạn đi một mình được, và thường học được nhiều nhất trong những chuyến như vậy
+n_thuc|Bạn đi để thấy cái mới, về có chuyện để kể, để làm
+n_tai|Bạn đi thường gắn với việc, với cơ hội. Nhớ chừa một ngày không làm gì
+n_quan|Bạn đi khi được giao, ít khi tự cho phép mình đi. Đôi khi nên phá lệ
+n_an|Bạn đi để học. Nơi có thầy, có sách, có lịch sử thường hợp bạn hơn nơi đông vui
+s0|Đi gần, đi ngắn, có người quen|Viết ra lý do thật khiến mình muốn đổi chỗ|Hoãn việc dời nhà nếu đang quyết lúc bực
+s1|Mỗi quý một chuyến ra khỏi chỗ quen|Kiểm giấy tờ, tiền dự phòng trước khi đi|Hỏi người đã sống ở nơi mình muốn tới
+s2|Tìm hiểu một cơ hội ở nơi khác|Học ngôn ngữ hoặc kỹ năng nơi ấy cần|Giữ một mối ở quê nhà để có chỗ về
+# health
+b0t0|Đây là phần nên đặt lên trước các kế hoạch khác. Sức của bạn đang bị rút nhiều hơn nạp. Giấc ngủ, bữa ăn, đi bộ là ba thứ nhỏ mà thay đổi rõ trong vài tuần. Có dấu hiệu lạ thì nên gặp bác sĩ, lá số không nói được điều đó
+b0t1|Sức của bạn lên xuống theo việc và theo tâm trạng. Giữ giờ ngủ cố định thường kéo theo các thứ khác ổn dần
+b0t2|Nếp sống quanh bạn thuận để chăm sức, chỉ thiếu việc bạn cho mình quyền nghỉ. Nghỉ đúng lúc không làm chậm bạn lại
+b1t0|Sức bạn vừa phải mà việc quanh bạn nhiều. Khó bớt việc thì bớt việc chen ngang: tắt thông báo, gộp họp, về đúng giờ vài hôm trong tuần
+b1t1|Phần này ở mức cân. Giữ đều quan trọng hơn làm nhiều, nên chọn môn vận động mình thích đủ để còn làm sau một năm
+b1t2|Nền sống khá ổn. Đây là lúc xây thói quen tốt, vì xây lúc khỏe dễ hơn lúc đã mệt
+b2t0|Bạn khỏe và hay ỷ vào điều đó trong lúc hoàn cảnh đòi hỏi nhiều. Người khỏe thường đi khám muộn, nên đặt lịch sẵn mỗi năm
+b2t1|Sức làm việc của bạn tốt. Chia theo đợt, sau đợt dồn thì nghỉ thật, sẽ bền hơn chạy đều ở mức cao
+b2t2|Sức và nếp sống cùng thuận. Giữ nguyên là đủ, và để ý người thân có thể không theo kịp nhịp của bạn
+n_ty|Bạn hay cố chịu, ít kêu. Có một người được phép nhắc bạn dừng thì tốt
+n_thuc|Bạn dễ ăn ngủ theo hứng. Một khung giờ cố định sẽ giúp nhiều
+n_tai|Bạn mệt vì lo toan. Viết việc ra giấy trước khi ngủ giúp đầu nhẹ hơn
+n_quan|Bạn mệt vì tự ép. Thử hỏi việc này có thật cần hôm nay không
+n_an|Bạn mệt vì nghĩ. Vận động nhẹ giúp bạn hơn là nằm nghỉ thêm
+s0|Ngủ đủ trong hai tuần trước khi tính chuyện khác|Đi khám nếu có điều gì kéo dài|Bớt một việc đang nhận vì nể
+s1|Cố định giờ ngủ và giờ dậy|Chọn một môn vận động nhẹ, đều|Mỗi tuần một buổi không màn hình
+s2|Giữ lịch khám định kỳ|Thêm một môn rèn sức bền|Rủ người thân cùng tập
+# lien_cung
+# Đối chiếu các cung liên quan. t: phần lớn khỏe, p: lẫn lộn, n: phần lớn mỏng
+career.t|Các cung liên quan tới nghề đều đỡ nhau: con người, vai trò, đồng tiền và môi trường cùng một hướng. Đây là lúc nên nghĩ lớn hơn một bậc
+career.p|Các cung liên quan tới nghề không cùng ý. Chỗ khỏe nên được đem ra làm mặt tiền, chỗ mỏng thì tìm người bù. Đừng ép mình giỏi đều
+career.n|Các cung liên quan tới nghề cùng nhắc đi chậm. Nên đổi câu hỏi từ làm sao lên nhanh thành làm sao đứng được lâu
+finance.t|Kiếm, giữ và chỗ để cất đều ổn. Người có thế này nên lo chuyện dùng tiền cho đáng hơn là chuyện thiếu
+finance.p|Kiếm và giữ của bạn không khỏe ngang nhau. Biết mình yếu ở khâu nào rồi đặt một cái khóa ngay ở khâu đó, thế là đủ
+finance.n|Cả kiếm lẫn giữ đều đang tốn sức. Đơn giản hóa là cách khôn: ít tài khoản, ít khoản vay, ít quyết định
+love.t|Con người bạn, cách bạn yêu và sự yên trong lòng cùng thuận. Bạn có nhiều thứ để cho mà không cạn
+love.p|Trong ba phần làm nên một mối quan hệ, có phần bạn vững và có phần còn mỏng. Phần mỏng thường là thứ hai người cãi nhau nhiều nhất, và thật ra nó nằm ở mỗi người trước khi nằm ở mối quan hệ
+love.n|Chuyện tình cảm sẽ nhẹ hơn khi bạn lo cho sự yên của mình trước. Một người ổn vừa vừa gặp một người ổn vừa vừa đã là nền tốt
+family.t|Cha mẹ, nếp nhà và chỗ ở cùng đỡ bạn. Có gốc như vậy thì đi xa cũng không sợ
+family.p|Có phần của gia đình làm bạn yên, có phần làm bạn nặng. Tách hai phần ấy ra, bạn sẽ thương nhà dễ hơn
+family.n|Phần gốc gác cần nhiều công chữa lành. Bạn có thể là người đầu tiên trong nhà làm khác đi, và như vậy đã là nhiều
+friends.t|Bạn bè, người ngang hàng và công việc nối được với nhau. Cơ hội của bạn hay tới qua một người quen
+friends.p|Có nhóm người đỡ bạn thật và có nhóm chỉ đi ngang. Cho mỗi nhóm một chỗ đúng thì không ai làm bạn thất vọng
+friends.n|Lúc này nên thu nhỏ vòng quen. Hai người tin được hơn hai mươi người biết tên
+travel.t|Ra ngoài, con người bạn và chỗ để về cùng ổn. Bạn đi được xa vì biết mình có nơi quay lại
+travel.p|Có lực đẩy đi mà cũng có lực giữ lại. Đi có thời hạn, có ngày về, sẽ hợp hơn đi hẳn
+travel.n|Chuyện đổi chỗ chưa có nhiều chỗ dựa. Chuẩn bị thêm một mùa, chuyến đi sẽ khác hẳn
+health.t|Sức, tinh thần và nếp sống cùng đỡ nhau. Giữ được như hiện tại đã là một thành tích
+health.p|Cơ thể và tâm trí của bạn không mệt cùng lúc, nên cái này hay che cho cái kia. Để ý phần im lặng hơn
+health.n|Cả sức lẫn lòng đang cần nghỉ. Bớt trước, thêm sau. Có dấu hiệu lạ thì gặp bác sĩ, đừng tra lá số

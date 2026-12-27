@@ -1,0 +1,61 @@
+# Câu suy luận dùng chung. Mỗi khóa có vài cách nói, app chọn theo lá số để các bài không giống nhau.
+# Trong ngoặc nhọn là chỗ điền: {cung} {sao} {doi} {gan} {cung_doi}
+# nguon
+dong_long|Sức của cung này có cả ở trong lẫn ở ngoài: bản thân {cung} đứng được, các cung chiếu về cũng đỡ. Khi trong ngoài cùng hướng, kết quả thường đến đều chứ không nhờ một lần may|Cung {cung} vừa có gốc vừa có người đẩy. Vì hai nguồn cùng chiều nên phần này ít lên xuống theo hoàn cảnh|Bên trong đã vững, bên ngoài lại thuận theo. Tôi coi đây là chỗ có thể dựa vào khi các phần khác chưa ổn|Ở {cung}, cái bạn có và cái hoàn cảnh đưa tới gặp nhau. Dấu hiệu dễ nhận là việc thuộc phần này thường xong mà ít cần cố
+tu_than|Bản thân cung {cung} khỏe mà các cung chiếu về lại yếu. Suy ra phần này bạn làm được bằng sức mình, nhưng ít khi được dọn đường|{cung} tự đứng được, còn xung quanh thì chưa giúp gì nhiều. Vì vậy kết quả đến chậm hơn sức thật của bạn, và dễ khiến bạn nghĩ mình chưa đủ giỏi|Cung {cung} có lực từ bên trong mà bên ngoài chưa kịp tiếp sức. Kết quả ở phần này thường đến muộn hơn công bỏ ra, nên giữ sức bền sẽ có lợi hơn là bung hết một lần|Lực của {cung} nằm ở bạn, ít nằm ở xung quanh. Nên coi trọng thứ mình tự làm ra ở phần này, hơn là chờ được giúp
+nho_ngoai|Bản thân cung {cung} không mạnh, nhưng các cung chiếu về lại tốt. Suy ra phần này lên được nhờ người, nhờ chỗ, nhờ thời điểm nhiều hơn nhờ cố một mình|{cung} mượn sức từ bên ngoài. Chọn đúng nơi và đúng người thì nhẹ đi hẳn, chọn sai thì cố mấy cũng ì|Gốc hơi mỏng mà gió lại thuận. Ở thế này, biết nhờ đúng lúc là một kỹ năng, không phải điểm yếu|{cung} giống cây trồng ở đất tốt: tự nó chưa khỏe, nhưng đất nuôi được. Ai và nơi nào ở quanh bạn quyết định khá nhiều phần này
+don_doc|Cả bản thân cung lẫn các cung chiếu về đều chưa đỡ được nhiều. Tôi đọc đây là phần cần xây từ từ, và không nên đặt cược lớn vào nó sớm|{cung} đang thiếu chỗ bám ở cả trong và ngoài. Điều hợp lý là hạ kỳ vọng ở phần này, rồi lấy chỗ mạnh khác bù sang|Trong ngoài đều mỏng, nên đi từng bước nhỏ sẽ thật hơn một kế hoạch lớn|{cung} là phần ít được tiếp sức. Vì vậy thành quả nhỏ ở đây đáng quý hơn thành quả lớn ở chỗ khác, và nên được bạn công nhận
+# sang_toi
+sang_sat|{sao} sáng mà lại đứng cạnh sát tinh. Hai điều này cộng lại thường thành tài thật nhưng hay bị thử, càng làm được càng gặp việc khó hơn|{sao} sáng, bên cạnh có sao gây va chạm. Tôi đọc là năng lực đã có, phần cần học là giữ bình tĩnh khi bị cản|Cung có {sao} sáng cùng sát tinh thì hiếm khi êm mà cũng hiếm khi tầm thường. Bạn làm được việc người khác ngại, đổi lại thần kinh hay căng|{sao} cho năng lực, sát tinh cho áp lực. Có áp lực thì năng lực mới lộ, nên đừng tránh hết việc khó, chỉ cần chọn việc khó đáng làm
+toi_cat|{sao} không sáng, bù lại có sao trợ giúp đi cùng. Nghĩa là phần khó của sao này có người hoặc có hoàn cảnh đỡ, miễn là bạn chịu nhận giúp đỡ|{sao} hơi tối mà bên cạnh có quý nhân. Chỗ này tự làm một mình thì nặng, làm cùng người khác thì sáng ra|{sao} yếu mà không đơn độc. Trong đời thường, chỗ này hay có người chìa tay đúng lúc bạn định bỏ
+toi_sat|{sao} không sáng và lại thêm sát tinh, nên mặt khó của sao dễ lộ trước mặt tốt. Biết trước điều này thì đỡ tự trách khi mọi thứ chưa như ý|{sao} ở chỗ yếu, bên cạnh có thêm sao gây xáo trộn. Vì thế nên làm chậm và chia nhỏ, đừng để dồn thành một lần|{sao} mờ, lại có sát tinh khuấy thêm. Tôi không khuyên né phần này, tôi khuyên làm nó khi đang khỏe và có người đi cùng
+sang_cat|{sao} sáng và có sao trợ giúp đi cùng, nên mặt tốt của sao dễ thành việc cụ thể|{sao} vừa sáng vừa có người đỡ. Phần này thường bộc lộ sớm và người quanh bạn cũng thấy|{sao} sáng, sao đi cùng lại thuận, nên phần này ít cần giải thích: người khác nhìn việc bạn làm là hiểu|Sao chủ {sao} khỏe và có phụ tá. Cái khó duy nhất của thế này là quen được thuận rồi ngại thử điều mới
+# hai_giong
+khac|Ở đây có hai chính tinh khác chất, một bên {a}, một bên {b}. Vì vậy ở phần này bạn dễ thấy hai nhịp đi song song. Cách dùng ổn là chia vai cho từng chất: lúc cần xoay chuyển thì dùng nét chủ động, lúc cần ổn định thì dùng nét điềm tĩnh|Hai chính tinh kéo theo hai hướng, một bên {a}, một bên {b}. Người ngoài có thể thấy khó đoán, còn với bạn đó là hai công cụ dùng cho hai lúc khác nhau|{a}, còn {b}. Hai chất này cùng ngồi một cung nên bạn hay tự tranh luận với mình trước khi quyết. Đặt hạn cho cuộc tranh luận ấy là đủ
+cung|Hai chính tinh cùng chất nên nét này đậm gấp đôi, được thì rõ mà quá đà cũng rõ|Hai chính tinh cùng một giọng, vì vậy phần này của bạn khá nhất quán, và cũng khó đổi nếu chỉ dùng lý lẽ|Hai sao cùng tính ngồi chung nên kéo mạnh về một phía, dễ tạo đà nhanh mà ít có lực hãm tự nhiên để nhắc mình dừng lại
+# khong
+vo_sang|Cung không có chính tinh nên giống căn phòng nhận ánh sáng từ cửa sổ đối diện. Cung {doi} tốt lên thì chỗ này cũng sáng theo|Không có sao chủ nên phần này ít định kiến, dễ uốn. Môi trường và người đi cùng để lại dấu ấn rõ hơn bình thường|Cung trống chính tinh thường bị hiểu là thiếu. Tôi đọc là chỗ còn để ngỏ, ai vào ở thì nó mang màu người đó
+tuan_triet|Tuần hoặc Triệt đóng ở đây làm mọi thứ chậm lại một nhịp. Tôi thường đọc là lần đầu hay trượt, lần thứ hai mới thành, nên đừng kết luận sớm từ lần đầu|Có Tuần hoặc Triệt nên cái dễ thì bớt dễ, cái khó cũng bớt khó. Kết quả cuối cùng thường nằm ở khoảng giữa điều bạn mong và điều bạn sợ|Gặp Tuần hoặc Triệt, chuyện ở đây hay đổi hình dạng giữa đường: muốn thế này, thành thế kia, mà cái thành ra lại dùng được|Tuần hoặc Triệt giống một lớp màn. Người khác nhìn vào phần này của bạn thường đoán sai, và bạn cũng cần lâu hơn để tự hiểu nó
+# hoa
+loc_ky|Trong lá số của bạn, Hóa Lộc đặt ở cung {a}, còn Hóa Kỵ đặt ở cung {b}. Hai nét này đi thành cặp từ năm sinh: chỗ dễ có dịp thuận nằm ở {a}, còn chỗ hay làm bạn bận tâm nằm ở {b}, nên khi vui ở chỗ này thì nhớ ngó sang chỗ kia
+than|Cung này cũng là nơi Thân đóng, nên càng về sau bạn càng sống nhiều bằng phần này. Những gì gieo ở đây lúc trẻ thường có dịp gặt
+# mo_bai
+manh|Nhìn cả tam phương thì đây là một trong những chỗ khỏe của lá số|Đây là phần tôi sẽ dựa vào đầu tiên nếu tư vấn cho bạn|So với các cung khác của chính bạn, phần này đứng ở nhóm trên|Nếu ví lá số là một ngôi nhà, đây là một trong những cây cột|Phần này đỡ được cho các phần khác, nên tôi đọc nó trước
+giua|Phần này của lá số ở mức giữa, nên cách bạn sống ảnh hưởng tới nó nhiều hơn sao|Đây là chỗ không nghiêng hẳn về bên nào, tức là còn nhiều chỗ để tự chọn|Cung này ở khoảng giữa so với các cung khác của bạn|Phần này chưa ngã ngũ, và đó là tin tốt cho người chịu làm|Sao ở đây nói vừa đủ, phần còn lại do bạn viết
+yeu|Đây là phần cần chăm hơn trong lá số, và biết sớm thì có lợi|So với các cung khác của chính bạn, chỗ này mỏng hơn, nên tôi sẽ nói kỹ về cách giữ|Phần này xin bạn đọc chậm: nó yếu hơn các cung khác, nhưng cũng là chỗ thay đổi được nhiều nhất nếu để tâm|Ở đây bạn dễ thấy mình kém người khác, trong khi thật ra chỉ là xuất phát sau|Chỗ này nên được bạn đối xử nhẹ tay
+# la_so
+song|Nhìn cả mười hai cung, lá số này nhiều chỗ vừa được vừa hao. Người có lá số như vậy ít sống nhạt: thăng trầm rõ, bài học nhiều, và thường khá lên sau mỗi lần xáo trộn. Điều đáng tập là nhịp nghỉ giữa hai đợt sóng
+thuan|Nhìn cả mười hai cung, lá số này nhiều chỗ thuận. Thuận ở đây nghĩa là ít bị cản, không có nghĩa là tự có kết quả. Người ở dạng này cần một mục tiêu đủ khó để sức sẵn có không trôi đi
+lang|Nhìn cả mười hai cung, lá số này khá lặng: ít chỗ quá sáng, cũng ít chỗ quá gắt. Cuộc sống vì vậy theo sát lựa chọn và môi trường, thay vì theo một nét số nổi bật
+nang|Nhìn cả mười hai cung, lá số này có nhiều chỗ cần tự gỡ. Tôi không coi đó là lá số kém. Nó tả người phải tự xây nhiều thứ mà người khác có sẵn, nên đi chậm hơn lúc đầu và vững hơn về sau
+hop|Nhìn cả mười hai cung, lá số này pha nhiều dạng, chỗ sáng chỗ tối xen nhau. Cách dùng tốt là đem chỗ mạnh đỡ cho chỗ yếu, thay vì cố san cho đều
+# do_chac
+cao|Về độ chắc: ba cách xem cổ điển cho ra hướng gần nhau, nên phần nói về sức và hành cần bồi khá nhất quán
+vua|Về độ chắc: ba cách xem cổ điển chưa trùng nhau, nên phần nói về hành cần bồi chỉ nên coi là một hướng thử. Bạn sống thấy hợp thì giữ, thấy không hợp thì bỏ
+hiem|Về độ chắc: lá số có nét ít gặp mà các phái còn tranh luận. Phần này xin đọc như một giả thuyết để đối chiếu với đời thật của bạn
+# truc
+# Sáu trục đối nhau. mm: cả hai khỏe. my: cung trước khỏe, cung sau mỏng. ym: ngược lại. yy: cả hai mỏng
+menh_thien_di.mm|Bạn ở nhà được mà ra ngoài cũng được, con người thật và con người trước đám đông không chênh nhau. Đây là nền tốt để làm việc cần uy tín cá nhân
+menh_thien_di.my|Bên trong bạn vững hơn cách bạn xuất hiện. Người mới gặp thường đánh giá thấp bạn, ở lâu mới sửa lại. Vì thế phần giới thiệu mình, hồ sơ, lời mở đầu đáng được chăm kỹ hơn bạn nghĩ
+menh_thien_di.ym|Ra ngoài bạn trông vững hơn cảm giác thật bên trong. Được khen mà vẫn thấy mình chưa xứng là điều hay gặp ở thế này. Nên có một người biết cả hai mặt đó của bạn
+menh_thien_di.yy|Cả bên trong lẫn bên ngoài đều đang cần thời gian. Đừng đổi chỗ để mong đổi mình, cũng đừng thu lại một góc. Đi ra từng bước ngắn, có nơi để về
+phu_the_quan_loc.mm|Tình cảm và công việc của bạn đỡ được nhau. Người đi cùng hiểu việc bạn làm, và việc bạn làm không lấy hết phần của người ấy
+phu_the_quan_loc.my|Tình cảm là chỗ dựa, còn công việc thì trồi sụt. Dễ có lúc bạn mang nỗi bực ở chỗ làm về nhà. Hẹn với nhau mười lăm phút kể chuyện rồi thôi sẽ giữ được cả hai
+phu_the_quan_loc.ym|Công việc của bạn khỏe hơn đời sống đôi lứa, và nhiều khả năng cái này lớn lên nhờ lấy thời gian của cái kia. Khi việc đang tốt là lúc nên hỏi người bên cạnh có ổn không
+phu_the_quan_loc.yy|Cả hai phần cùng cần chăm, nên đừng bắt chúng phát triển cùng lúc. Chọn một phần làm trọng tâm trong một hai năm, và nói rõ lựa chọn ấy với người liên quan
+tai_bach_phuc_duc.mm|Bạn kiếm được mà lòng vẫn yên, hai điều này đi cùng nhau không phải ai cũng có. Giữ được sự yên thì tiền của bạn cũng bền
+tai_bach_phuc_duc.my|Tiền có thể ổn mà trong lòng chưa ổn. Bạn dễ dùng việc mua sắm hoặc kiếm thêm để lấp chỗ trống. Phần thiếu ở đây là nghỉ ngơi và người để tâm sự
+tai_bach_phuc_duc.ym|Lòng bạn yên hơn ví của bạn. Bạn chịu được sự thiếu thốn, và cũng vì vậy mà ít thúc mình lo chuyện tiền. Một mục tiêu nhỏ, rõ sẽ có ích
+tai_bach_phuc_duc.yy|Lo tiền làm bạn mất ngủ, mất ngủ lại làm bạn quyết sai chuyện tiền. Vòng này nên gỡ từ giấc ngủ trước, vì nó dễ hơn
+dien_trach_tu_tuc.mm|Bạn vừa có chỗ ở yên vừa vui vì những thứ mình gây dựng. Nhà bạn dễ là nơi trẻ con và bạn bè thích đến
+dien_trach_tu_tuc.my|Nhà cửa ổn mà chuyện con cái hoặc việc sáng tạo thì trông đợi nhiều hơn được. Bớt sắp xếp giúp, thêm thời gian chơi cùng
+dien_trach_tu_tuc.ym|Niềm vui của bạn nằm ở con cái, ở thứ mình làm ra, hơn là ở nhà cửa. Chưa cần nhà to, cần một góc để làm và để chơi
+dien_trach_tu_tuc.yy|Chỗ ở và những thứ mình nuôi lớn đều đang tốn sức. Lo cho ổn một thứ rồi hãy tới thứ kia, thường là chỗ ở trước
+phu_mau_tat_ach.mm|Bạn được nuôi dạy khá tốt và cũng biết tự giữ sức. Nếp nhà là vốn của bạn
+phu_mau_tat_ach.my|Bạn nghe lời người trên giỏi hơn nghe cơ thể mình. Khi được giao thêm việc, thử đếm giờ ngủ tuần đó trước khi nhận
+phu_mau_tat_ach.ym|Bạn khỏe về sức mà hay nhọc lòng vì cha mẹ, cấp trên. Tách chuyện tình cảm khỏi chuyện đúng sai sẽ đỡ nhiều
+phu_mau_tat_ach.yy|Áp lực từ người trên và sức của bạn dễ kéo nhau xuống. Trong giai đoạn căng, xin lùi hạn sớm sẽ tốt hơn cố rồi trễ
+huynh_de_no_boc.mm|Người thân và người ngoài đều có người đỡ bạn. Bạn hợp làm việc đông người
+huynh_de_no_boc.my|Người trong nhà, bạn thân thì tin được, còn quan hệ công việc hay phiền. Nên làm ăn với ít người, chọn kỹ
+huynh_de_no_boc.ym|Bạn bè, đồng nghiệp giúp bạn nhiều hơn anh chị em. Đừng áy náy vì điều đó, gia đình cũng có thể là những người mình chọn
+huynh_de_no_boc.yy|Bạn hay thấy mình tự xoay một mình. Bắt đầu lại từ một mối quan hệ nhỏ, có việc làm chung, sẽ dễ hơn tìm một người bạn hoàn hảo

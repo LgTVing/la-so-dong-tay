@@ -1,0 +1,30 @@
+# Nhị Thập Bát Tú, xếp theo thứ tự trong data/09. Mỗi dòng: số | tên ngắn | con vật | bốn cột xây sửa, cưới hỏi, mở việc, mộ phần (+ sách khen, - sách kiêng, 0 không nhắc) | lời cho một ngày
+# Bốn cột rút từ bài ca hai mươi tám sao trong sách chọn ngày xưa (角星造作主榮昌...). Lời do app tự viết, bỏ các câu dọa trong nguyên văn.
+00|Giác|thuồng luồng|++0-|mở màn, đặt viên gạch đầu, bắt đầu học một thứ mới
+01|Cang|rồng|--0-|giữ yên, rà lại chỗ đang gồng quá sức
+02|Đê|lửng|--0-|làm việc nhỏ trong nhà, để dành sức cho lần khác
+03|Phòng|thỏ|++0+|vun vén, đón người, làm việc có hai phía cùng vui
+04|Tâm|cáo|--0-|lắng xuống, nghĩ kỹ rồi hãy nói
+05|Vĩ|hổ|++++|làm tới nơi tới chốn, chốt việc đã chuẩn bị lâu
+06|Cơ|báo|+0++|mở cửa, đưa việc ra ngoài, sửa sang nơi chốn
+07|Đẩu|giải trãi|+0++|đong đếm, xây nền, làm việc cần sự công bằng
+08|Ngưu|trâu|---0|làm đều tay, đừng thêm gánh
+09|Nữ|dơi|-0--|thu xếp chuyện riêng, làm việc khéo tay một mình
+10|Hư|chuột|-0-0|dọn chỗ trống, bỏ bớt thứ không dùng
+11|Nguy|én|-0--|đi chậm ở chỗ cao, kiểm lại độ an toàn
+12|Thất|lợn|++++|lo chuyện nhà, quây quần, dựng thứ để ở lâu
+13|Bích|du, một loài thú trong truyện xưa|++++|học hành, viết lách, cất giữ điều quý
+14|Khuê|sói|+0--|sắp xếp bên trong, chưa vội mở cửa đón khách
+15|Lâu|chó|+++0|tụ họp, nuôi dưỡng, làm việc cần sự trung thành
+16|Vị|trĩ|++0+|tích trữ, vun kho, tính chuyện dài hơi
+17|Mão|gà|+---|sửa sang trong nhà, việc vui thì để ngày khác
+18|Tất|quạ|++++|thu gom thành quả, chăm vườn, chăm người
+19|Chủy|khỉ|-00-|nói ít, giữ lời, làm việc cần sự tỉ mỉ
+20|Sâm|vượn|+-+-|xây dựng và buôn bán, chuyện đôi lứa thì để ngày khác
+21|Tỉnh|ngạn, một loài chó hoang|+0+-|khơi nguồn, học hành, thi cử
+22|Quỷ|dê|---+|nhớ người đi trước, chưa hợp khởi việc mới
+23|Liễu|hoẵng|-0--|mềm xuống, nghe nhiều hơn nói
+24|Tinh|ngựa|+---|sửa chỗ ở, chỗ làm, còn việc khác thì thong thả
+25|Trương|hươu|++++|tiệc vui, gặp gỡ, khoe điều mình làm được
+26|Dực|rắn|----|bay bằng tưởng tượng, chưa cần cất cánh thật
+27|Chẩn|giun đất|++0+|chuyển động êm, đi lại, giao nhận

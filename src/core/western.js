@@ -153,5 +153,5 @@ export function westernTiming(c, date, days = 30) {
   const sr = solarReturn(c, date.y); items.push(item(`Solar Return ${date.y}`, `${when(sr.at)}${sr.asc != null && c.birth.hourKnown ? `, Cung Mọc ${fmt(sr.asc)}` : ''}`, 'Lúc Mặt Trời về đúng kinh độ khi sinh. Cung Mọc tính tại nơi sinh', 'west.solar_return'));
   for (const l of lunations(c, from, to)) items.push(item(l.name, `${when(l.at)} ở ${fmt(l.lon)}${l.house ? `, nhà ${l.house}` : ''}`, 'Mặt Trăng và Mặt Trời thẳng hàng hoặc đối nhau', ['west.moon_phase', 'sign.' + signOf(l.lon).id, l.house && 'house.' + l.house].filter(Boolean)));
   for (const t of transits(c, from, to)) items.push(item(`${nameOf(t.transit)} đang đi`, `${t.aspect.name_vi} ${nameOf(t.natal)} gốc, đúng góc ngày ${when(t.at)}${t.retro ? ' (nghịch hành)' : ''}`, `Góc ${t.aspect.angle}° giữa vị trí hiện tại và vị trí lúc sinh`, ['west.transit', refOf(t.transit), 'aspect.' + t.aspect.id, refOf(t.natal)]));
-  return { id: 'cn_han', title: `Chiêm tinh ${days} ngày từ ${isoDate(date)}`, note: 'Chỉ liệt kê góc chiếu chạm đúng độ trong khoảng này, từ Sao Hỏa trở ra.', items, profection: pr };
+  return { id: 'cn_han', title: `Chiêm tinh ${days} ngày từ ${isoDate(date)}`, note: 'Chỉ liệt kê góc chiếu chạm đúng độ trong khoảng này, từ Sao Hỏa trở ra.', items, profection: pr, phase: deg(A.MoonPhase(new Date(from + DAY / 2))) / 360 };
 }

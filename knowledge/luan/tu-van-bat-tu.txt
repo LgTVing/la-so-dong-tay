@@ -1,0 +1,135 @@
+# Lời tư vấn cho Bát Tự
+# can_tru
+# Thần của can ở trụ năm (y), tháng (m), giờ (h)
+ty_kien.y|Lộ ra từ sớm là tính tự lập: tuổi nhỏ có thể phải chia sẻ với anh chị em, bạn bè, hoặc sớm tự lo phần mình
+kiep_tai.y|Thời nhỏ quanh bạn đông người, tình cảm rộng, và cũng sớm biết cảm giác phải nhường
+thuc_than.y|Gốc của bạn có không khí dễ chịu, được chăm chút và ít bị gò ép, nên bên trong giữ được nét thong thả
+thuong_quan.y|Từ nhỏ bạn đã hay hỏi vì sao, có tài riêng và khó bảo theo lối cũ
+chinh_tai.y|Gia đình gốc coi trọng sự chắc chắn, chi tiêu có tính toán, nên bạn sớm biết giá trị của đồng tiền
+thien_tai.y|Gốc gác gắn với buôn bán, xoay xở hoặc đi xa, nên bạn quen với chuyện lúc có lúc không
+chinh_quan.y|Nhà có nếp, có quy tắc. Bạn lớn lên với cảm giác cần làm cho đúng
+that_sat.y|Tuổi nhỏ có áp lực hoặc thay đổi khiến bạn chững chạc sớm, quen tự cảnh giác
+chinh_an.y|Có người lớn che chở, coi trọng học hành. Đó là vốn bạn mang theo rất lâu
+thien_an.y|Tuổi nhỏ bạn hay ở trong thế giới riêng, học theo cách của mình, đôi khi thấy mình khác nhà
+ty_kien.m|Ở chỗ làm, bạn cần được coi ngang hàng. Làm cùng người cùng lứa có chí thì tiến nhanh, còn bị kiểm soát sát thì chùng xuống
+kiep_tai.m|Môi trường làm việc quanh bạn hay cạnh tranh và chia phần. Bạn hợp việc cần kết nối, nên có thỏa thuận rõ khi làm chung
+thuc_than.m|Bạn kiếm sống tốt bằng thứ mình làm ra: sản phẩm, dịch vụ, nội dung. Công việc nào còn thấy vui thì còn bền
+thuong_quan.m|Tài của bạn cần sân khấu. Làm nơi khuôn cứng dễ va, làm nơi cần sáng tạo hoặc nói năng thì nổi
+chinh_tai.m|Trung tâm của lá số là chuyện làm ra kết quả đều. Người ta tin bạn vì việc giao là xong
+thien_tai.m|Bạn nhạy với cơ hội và con người, hợp việc cần giao thiệp, đàm phán, xoay vốn
+chinh_quan.m|Bạn hợp con đường có tên gọi: chức danh, bằng cấp, tổ chức. Uy tín là tài sản chính
+that_sat.m|Môi trường của bạn nhiều áp lực, và bạn cũng lớn lên nhờ nó. Có phương pháp thì thành người cầm việc khó, thiếu phương pháp thì thành người chịu trận
+chinh_an.m|Nghề của bạn dựa vào hiểu biết và sự tín nhiệm. Học thêm gần như lúc nào cũng có lời
+thien_an.m|Bạn mạnh ở chuyên môn hẹp, góc nhìn lạ. Công việc hợp là nơi cho đi sâu, ít họp hành
+ty_kien.h|Về sau bạn muốn làm chủ thời gian của mình, có vài người bạn đồng chí hướng là đủ
+kiep_tai.h|Dự định về sau hay dính tới người khác: chung vốn, chung việc, chung nhà. Rõ ràng sớm thì vui lâu
+thuc_than.h|Phần sau của bạn nghiêng về hưởng và làm ra thứ mình thích, con cái cũng dễ gần
+thuong_quan.h|Càng về sau bạn càng muốn nói tiếng nói riêng. Con cái hoặc học trò của bạn cũng dễ có cá tính
+chinh_tai.h|Bạn làm hôm nay với ý để dành cho mai sau. Sự chăm chỉ của bạn thường có quả muộn mà chắc
+thien_tai.h|Dự định của bạn hay lớn và rộng. Giữ lại một phần chắc chắn thì phần liều mới nhẹ đầu
+chinh_quan.h|Bạn muốn để lại tiếng tốt. Về sau dễ được giao vai trò đại diện, chỉ dẫn
+that_sat.h|Bạn ít cho mình nghỉ, luôn có mục tiêu kế tiếp. Nên học cách ăn mừng khi xong một chặng
+chinh_an.h|Về sau bạn quay lại với học hỏi, dạy lại, hoặc đời sống tinh thần
+thien_an.h|Càng lớn tuổi bạn càng cần khoảng lặng. Một sở thích nghiên cứu riêng sẽ nuôi bạn rất tốt
+# chi_ngay
+# Nhóm thần của chi ngày: chỗ đứng bên trong và người bên cạnh
+ty|Chỗ ngồi của bạn là chính mình, nên bên trong rất tự chủ. Ở gần bạn, người khác cần hiểu rằng bạn cần ý riêng, không phải bạn không thương
+thuc|Chỗ ngồi của bạn là sự sáng tạo. Ở nhà bạn mềm và vui hơn ngoài đường, và cần được khen đúng lúc
+tai|Chỗ ngồi của bạn là chuyện thực tế. Bạn thấy yên khi mọi thứ trong nhà được sắp xếp, và dễ gánh luôn phần của người khác
+quan|Chỗ ngồi của bạn là trách nhiệm. Bạn khó thả lỏng cả khi ở nhà, nên cần một người không đòi hỏi thêm
+an|Chỗ ngồi của bạn là sự nâng đỡ. Bạn hợp sống với người hiểu chuyện, và hay được chăm nhiều hơn mình nghĩ
+# trong_tru
+# Quan hệ giữa can và chi trong cùng một trụ
+sinh_xuong|Can sinh cho chi, tức là bề ngoài nuôi bên trong: điều thể hiện ra thường làm phần này dày thêm|Can nuôi chi ở trụ này: bạn càng nói ra, làm ra thì phần gốc bên dưới càng chắc
+sinh_len|Chi sinh cho can, tức là gốc đỡ ngọn: phần này có sức ngầm, càng cần càng thấy|Chi nuôi can: lúc khó, phần này của bạn thường có nguồn đỡ mà trước đó bạn không để ý
+dong|Can và chi cùng một hành nên phần này đậm và nhất quán, khó lay|Can chi cùng hành: trong ngoài như một, tốt khi cần kiên định và cứng khi cần đổi
+khac_xuong|Can khắc chi, tức là ý chí đè lên nền: phần này hay phải tự sắp lại, làm được mà tốn sức|Can khắc chi: bạn đang cố nắn phần này theo ý mình. Nắn được, nhưng nên cho nó thời gian
+khac_len|Chi khắc can, tức là hoàn cảnh ép ngược lên: phần này dễ thấy bị động, nên chuẩn bị trước|Chi khắc can: phần này hay có chuyện đến từ dưới lên, bất ngờ, nên giữ một khoảng dự phòng
+# dong_chay
+# Năm nhóm nuôi nhau thành vòng: Ấn nuôi Tỷ, Tỷ nuôi Thực, Thực nuôi Tài, Tài nuôi Quan, Quan nuôi Ấn
+# nghen: nhóm trước dày mà nhóm sau mỏng. hut: nhóm trước mỏng mà nhóm sau dày. thong: cả hai cùng có
+an.nghen|Bạn học nhiều, nghĩ nhiều, mà chưa đổi thành sự tự tin. Kiến thức dồn lại ở đầu, khiến bạn thấy mình lúc nào cũng cần chuẩn bị thêm. Chỗ gỡ là hành động khi mới sẵn sàng bảy phần
+an.hut|Bạn tự tin và tự lo, nhưng ít được tiếp nước: thiếu thầy, thiếu thời gian nạp. Sức khỏe tinh thần dễ cạn mà không biết vì sao. Chỗ gỡ là tìm người dạy và chịu làm học trò lại
+an.thong|Học hỏi của bạn đi thẳng vào sự tự tin, học xong là dám làm
+ty.nghen|Sức trong bạn đầy mà ít lối ra. Người dày Tỷ mỏng Thực hay bứt rứt, cãi hơn thua, vì năng lượng không có việc để tiêu. Chỗ gỡ là một thứ để làm ra: viết, dạy, thể thao, sản phẩm
+ty.hut|Bạn cho ra nhiều hơn sức mình có. Ý tưởng, lời nói, việc giúp người chạy trước, còn thân thì mệt sau. Chỗ gỡ là chọn ít việc hơn và có đồng đội
+ty.thong|Sức của bạn chảy ra thành việc khá tự nhiên, nghĩ gì là tay chân theo được
+thuc.nghen|Bạn làm ra nhiều thứ hay mà ít thu lại. Có thể vì ngại nói giá, hoặc làm xong đã thấy đủ vui. Chỗ gỡ là học cách đưa sản phẩm tới người cần và nhận phần xứng đáng
+thuc.hut|Bạn nhìn thấy tiền, thấy kết quả, nhưng thiếu thứ của riêng mình để tạo ra nó, nên dễ chạy theo cơ hội của người khác. Chỗ gỡ là nuôi một tay nghề
+thuc.thong|Tài của bạn có đường ra tiền, làm được và cũng bán được
+tai.nghen|Bạn lo được kết quả nhưng chưa có vị trí tương xứng, làm nhiều mà danh ở người khác. Chỗ gỡ là nhận vai có tên, và nói ra phần đóng góp của mình
+tai.hut|Trách nhiệm nhiều hơn nguồn lực. Bạn gánh vai lớn với cái túi nhỏ, nên hay căng về tiền hoặc người. Chỗ gỡ là đàm phán nguồn lực trước khi gật đầu
+tai.thong|Nguồn lực và vị trí của bạn nâng nhau, càng làm được càng được giao
+quan.nghen|Áp lực nhiều mà ít chỗ chuyển nó thành kinh nghiệm. Bạn chịu giỏi nhưng ít khi dừng lại để rút ra điều gì. Chỗ gỡ là học, là viết lại, là có người dẫn
+quan.hut|Bạn hiểu biết mà thiếu khuôn để dùng, dễ biết nhiều mà lan man. Chỗ gỡ là đặt hạn, đặt cam kết với người khác
+quan.thong|Áp lực đến với bạn thường thành bài học, việc khó làm bạn dày thêm
+# suc
+# Năm mức sức của Nhật Chủ
+0|Nhật Chủ khá mỏng, gốc yếu mà phải nuôi, phải gánh, phải chịu nhiều phía. Người ở thế này thường tinh tế, biết người biết ta, và mệt nhanh khi làm chỗ dựa cho quá nhiều người|Đừng thi sức với người có nền khác mình. Chọn việc có người đỡ, có quy trình, và coi nghỉ ngơi là một phần của công việc
+1|Nhật Chủ hơi mỏng. Bạn làm được việc, chỉ là cần nạp lại thường xuyên hơn người khác|Đi cùng người vững, học thêm đều đặn. Khi có hậu thuẫn, bạn làm được nhiều hơn bạn tự nghĩ
+2|Nhật Chủ khá cân, tức là bạn vừa gánh được vừa biết dừng. Dạng này ít cực đoan, vận nào cũng xoay được|Vì cân nên hướng đi do bạn chọn nhiều hơn do sức ép. Chọn sớm một hướng rồi mới tối ưu
+3|Nhật Chủ khá vững. Bạn có chính kiến, chịu được va chạm, và thấy bứt rứt khi không có việc xứng sức|Cho sức ấy một chỗ dùng. Việc có thử thách, có trách nhiệm thật sẽ làm bạn dễ chịu hơn sự nhàn rỗi
+4|Nhật Chủ rất vững, đôi khi vững tới mức khó lay. Bạn theo ý mình đến cùng, điều này đưa bạn đi xa và cũng làm bạn bỏ lỡ vài lời khuyên tốt|Nuôi một hai người dám nói ngược ý bạn. Và đem sức ấy ra ngoài: dạy, làm, xây, giúp
+# boi
+# Cách bồi theo nhóm mà lá số đang cần, dịch ra thành việc làm
+ty|Lá số cần Tỷ Kiếp, nói theo đời thường là cần đồng đội và sự tự tin. Tìm nhóm cùng nghề, tập thể thao, làm việc chung sẽ hợp hơn là cố một mình
+thuc|Lá số cần Thực Thương, nói theo đời thường là cần chỗ để nói, để làm ra, để vui. Một sản phẩm nhỏ đăng lên, một lớp dạy, một căn bếp cũng tính
+tai|Lá số cần Tài, nói theo đời thường là cần mục tiêu cụ thể và sự thực tế. Đặt con số, ngày tháng, làm việc với khách hàng thật sẽ kéo bạn về mặt đất
+quan|Lá số cần Quan Sát, nói theo đời thường là cần khuôn và cam kết. Một vai có trách nhiệm, một hạn chót, một người để báo cáo giúp bạn thành việc
+an|Lá số cần Ấn, nói theo đời thường là cần được nâng đỡ và nạp vào. Học, đọc, có thầy, ngủ đủ, ở gần người hiền sẽ có ích thật
+# noi_bat
+# Thần đậm nhất trong lá số: cách nó làm nên tính cách
+ty_kien|Bạn đo mình bằng chính mình của hôm qua. Người khác nói bạn cứng, thật ra bạn chỉ không thích bị quyết thay
+kiep_tai|Bạn sống với người: bạn bè gọi là đi, thấy khó là giúp. Tiền và thời gian cũng theo đó mà ra
+thuc_than|Bạn tin rằng sống phải có vị. Sự thong thả của bạn làm người khác dễ chịu, và đôi khi làm sếp sốt ruột
+thuong_quan|Bạn thấy chỗ sai nhanh và khó giả vờ không thấy. Tài nằm ở đó, và phần lớn rắc rối cũng nằm ở đó
+chinh_tai|Bạn tin vào công sức. Người như bạn ít nổi bật trong tuần đầu và khó thay thế sau một năm
+thien_tai|Bạn nhìn đâu cũng thấy khả năng. Bạn rộng rãi, nhanh, và cần một người nhắc dừng
+chinh_quan|Bạn sống có lề. Sự đáng tin của bạn là thật, cái giá là khó cho phép mình sai
+that_sat|Bạn luôn ở tư thế sẵn sàng. Việc khó làm bạn tỉnh táo, còn bình yên lâu lại làm bạn bất an
+chinh_an|Bạn tin vào sự tử tế và hiểu biết. Bạn hợp làm người giữ cho mọi thứ có lý lẽ
+thien_an|Bạn thấy điều người khác bỏ qua, và cũng thấy mình hay đứng hơi lệch khỏi đám đông
+# doan_doi
+# Tuổi và mức của vận: 1 dưới 30, 2 từ 30 tới 44, 3 từ 45 tới 59, 4 từ 60; 0 thấp, 1 vừa, 2 cao
+1.0|Ở tuổi này mà vận nặng thì thường là học bằng va vấp. Cái được là biết sớm mình không hợp điều gì. Sai ở tuổi này rẻ hơn sai về sau
+1.1|Tuổi này nên thử nhiều và giữ lại ít. Vận ở mức vừa cho bạn đủ chỗ để đổi ý
+1.2|Vận thuận tới sớm. Nên dùng nó để học nghề, xây quan hệ tốt, thay vì chỉ để thấy mình giỏi
+2.0|Đây là tuổi nhiều vai cùng lúc mà vận lại nhắc chậm. Chọn hai vai quan trọng nhất và cho phép các vai khác ở mức tạm được
+2.1|Tuổi này công sức bắt đầu cộng dồn. Vận vừa phải nghĩa là hướng đi đáng quan tâm hơn tốc độ
+2.2|Sức còn, kinh nghiệm đã có, vận lại mở. Nếu có việc lớn muốn làm, đây là quãng đáng chuẩn bị cho nó
+3.0|Tuổi này vận nặng thường đòi buông bớt: một chức danh, một thói quen, một cách nghĩ. Buông có chọn lựa thì nhẹ hơn bị lấy đi
+3.1|Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính
+3.2|Vận tốt ở tuổi này thường là gặt. Nên nghĩ tới việc chia lại cho người sau và chăm phần sức khỏe
+4.0|Quãng này nên giữ nếp nhẹ, có người bên cạnh, việc lớn thì để người trẻ lo cùng
+4.1|Quãng này hợp sống theo nhịp của mình, giữ bạn bè và một niềm vui đều đặn
+4.2|Quãng này có nhiều nét an. Hợp kể lại, dạy lại, đi thăm những nơi còn nợ
+# chuyen
+# So với vận trước
+len|Quãng này nhẹ hơn quãng trước. Khi vừa qua đoạn khó, người ta hay giữ thói quen phòng thủ, nên nhớ thả lỏng dần để dùng được phần thuận|Vận đi lên so với mười năm trước. Những thứ từng làm mãi không xong có thể tìm lại để làm
+xuong|Quãng này đòi hỏi hơn quãng trước. Cách làm từng hiệu quả có thể không còn hợp, nên chừa dự phòng ngay từ vài năm đầu|Vận chùng xuống so với mười năm trước. Tôi khuyên giữ thành quả trước, rồi mới tính mở thêm
+ngang|Mức thuận gần như quãng trước, chỉ đổi chủ đề. Vì vậy điều cần đổi là nơi đặt tâm sức, không phải cường độ|Vận giữ nhịp so với mười năm trước. Người ở thế này dễ sống theo quán tính, nên tự đặt một mốc để nhìn lại
+# deu
+0|Năm nhóm trong lá số chảy qua nhau khá đều, không có chỗ nào tắc hẳn. Người ở thế này ít có điểm yếu lộ rõ, và cũng dễ thiếu một thế mạnh gọi tên được. Chọn một nhóm để đẩy lên cao sẽ có ích hơn giữ cho tất cả bằng nhau
+# than_sat
+thien_at|gặp việc bí thường có người chỉ lối đúng lúc, miễn là bạn chịu mở lời
+van_xuong|học nhanh, hợp chữ nghĩa, thi cử, viết lách
+loc_than|có nguồn lực tự làm ra, ít phải trông vào người khác
+duong_nhan|quyết liệt, dám nhận phần khó, và cũng dễ căng khi bị cản. Sức này cần một việc xứng để dùng
+dich_ma|hay có dịp đi, đổi chỗ, đổi việc. Ở yên quá lâu dễ thấy bí
+dao_hoa|có duyên với người, dễ được nhớ mặt. Dùng cho công việc cần giao tiếp thì rất lợi
+hoa_cai|cần khoảng riêng, hợp nghệ thuật, nghiên cứu, đời sống tinh thần
+khong_vong|phần ở trụ này hay có cảm giác chưa đầy, làm rồi vẫn thấy thiếu một chút. Đọc là nhẹ bớt, đừng đọc là mất
+# than_sat_moi
+# Thần Sát bổ sung, điều kiện đã đối chiếu hai nguồn. Chỉ nêu khi có trong lá số
+thien_duc|có nét hiền gốc, gặp khó hay được nương tay. Nhãn này nói về tính người nhiều hơn vận may
+nguyet_duc|chăm và dễ thương, người khác khó giận lâu
+thai_cuc|thích những câu hỏi lớn: triết học, tâm linh, cội nguồn. Hợp học thứ gì có chiều sâu
+tuong_tinh|có dáng người cầm việc, trong nhóm hay được nhìn sang chờ quyết
+kim_du|cư xử nhã, có duyên được người khác đỡ, nhất là người bạn đời hoặc người cùng nghề
+quoc_an|giữ phép tắc, hợp việc có con dấu, có quy trình, cần sự tin cậy
+khoi_canh|cá tính mạnh, quyết nhanh, không thích bị chỉ huy. Sức này đẹp khi có việc lớn để gánh
+thien_xa|có nét được mở lối sau lỗi lầm. Đọc là người biết sửa thì thường được cho cơ hội thứ hai
+hong_loan|dễ rung động và dễ làm người khác rung động, có duyên với các dịp vui
+thien_hy|mang không khí vui tới chỗ đông người
+co_than|cần khoảng trời riêng. Ở một mình không làm bạn khổ, chỉ cần người thân hiểu điều đó
+qua_tu|quen tự lo, ít mở lòng. Một người bạn kiên nhẫn đáng quý hơn nhiều cuộc hẹn

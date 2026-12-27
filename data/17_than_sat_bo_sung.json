@@ -1,0 +1,337 @@
+{
+ "metadata": {
+  "title": "Thần Sát bổ sung cho 8 Thần Sát trong data/07",
+  "note": "Mỗi bảng đã so khớp giữa yeji-bazi-rules (MIT) và bản chép 神煞大全 trong youngzs-xuanxue. Bỏ các tên gây sợ và các tên hai nguồn không thống nhất.",
+  "index": "Can 0 là Giáp, chi 0 là Tý"
+ },
+ "items": [
+  {
+   "id": "thien_duc",
+   "name_vi": "Thiên Đức Quý Nhân",
+   "hanzi": "天德貴人",
+   "by": "month",
+   "rule": "Tra chi tháng, tìm can hoặc chi tương ứng trong bốn trụ",
+   "table": {
+    "2": "can:3",
+    "3": "chi:8",
+    "4": "can:8",
+    "5": "can:7",
+    "6": "chi:11",
+    "7": "can:0",
+    "8": "can:9",
+    "9": "chi:2",
+    "10": "can:2",
+    "11": "can:1",
+    "0": "chi:5",
+    "1": "can:6"
+   }
+  },
+  {
+   "id": "nguyet_duc",
+   "name_vi": "Nguyệt Đức Quý Nhân",
+   "hanzi": "月德貴人",
+   "by": "month",
+   "rule": "Tra chi tháng theo tam hợp, tìm can tương ứng",
+   "table": {
+    "2": "can:2",
+    "6": "can:2",
+    "10": "can:2",
+    "8": "can:8",
+    "0": "can:8",
+    "4": "can:8",
+    "11": "can:0",
+    "3": "can:0",
+    "7": "can:0",
+    "5": "can:6",
+    "9": "can:6",
+    "1": "can:6"
+   }
+  },
+  {
+   "id": "thai_cuc",
+   "name_vi": "Thái Cực Quý Nhân",
+   "hanzi": "太極貴人",
+   "by": "day_stem",
+   "rule": "Tra can ngày",
+   "table": [
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     10,
+     1,
+     7
+    ],
+    [
+     4,
+     10,
+     1,
+     7
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "tuong_tinh",
+   "name_vi": "Tướng Tinh",
+   "hanzi": "將星",
+   "by": "day_branch",
+   "rule": "Tra chi ngày theo tam hợp, tìm ở ba trụ còn lại",
+   "table": [
+    0,
+    9,
+    6,
+    3,
+    0,
+    9,
+    6,
+    3,
+    0,
+    9,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "kim_du",
+   "name_vi": "Kim Dư",
+   "hanzi": "金輿",
+   "by": "day_stem",
+   "rule": "Tra can ngày",
+   "table": [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "id": "quoc_an",
+   "name_vi": "Quốc Ấn Quý Nhân",
+   "hanzi": "國印貴人",
+   "by": "day_stem",
+   "rule": "Tra can ngày",
+   "table": [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "id": "khoi_canh",
+   "name_vi": "Khôi Canh",
+   "hanzi": "魁罡",
+   "by": "day_pillar",
+   "rule": "Trụ ngày là Nhâm Thìn, Canh Tuất, Canh Thìn hoặc Mậu Tuất",
+   "table": [
+    [
+     8,
+     4
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     4,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "thien_xa",
+   "name_vi": "Thiên Xá",
+   "hanzi": "天赦",
+   "by": "season_day",
+   "rule": "Trụ ngày Mậu Dần mùa xuân, Giáp Ngọ mùa hạ, Mậu Thân mùa thu, Giáp Tý mùa đông",
+   "table": [
+    [
+     4,
+     2
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hong_loan",
+   "name_vi": "Hồng Loan (Bát Tự)",
+   "hanzi": "紅鸞",
+   "by": "year_branch",
+   "rule": "Tra chi năm, tìm ở ba trụ còn lại",
+   "table": [
+    3,
+    2,
+    1,
+    0,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "thien_hy",
+   "name_vi": "Thiên Hỷ (Bát Tự)",
+   "hanzi": "天喜",
+   "by": "year_branch",
+   "rule": "Tra chi năm, tìm ở ba trụ còn lại",
+   "table": [
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "co_than",
+   "name_vi": "Cô Thần (Bát Tự)",
+   "hanzi": "孤辰",
+   "by": "year_branch",
+   "rule": "Tra chi năm, tìm ở ba trụ còn lại",
+   "table": [
+    2,
+    2,
+    5,
+    5,
+    5,
+    8,
+    8,
+    8,
+    11,
+    11,
+    11,
+    2
+   ]
+  },
+  {
+   "id": "qua_tu",
+   "name_vi": "Quả Tú (Bát Tự)",
+   "hanzi": "寡宿",
+   "by": "year_branch",
+   "rule": "Tra chi năm, tìm ở ba trụ còn lại",
+   "table": [
+    10,
+    10,
+    1,
+    1,
+    1,
+    4,
+    4,
+    4,
+    7,
+    7,
+    7,
+    10
+   ]
+  }
+ ]
+}

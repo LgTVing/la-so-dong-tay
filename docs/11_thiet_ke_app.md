@@ -62,8 +62,8 @@ Thêm ca mới: viết điều kiện trong `src/core/special-cases.js`. Hàm ch
 
 - **Khung chung:** danh mục bên trái chia hai nhóm Đông và Tây, nội dung ở giữa, khung Chú giải và Hỏi đáp mở ra bên phải khi cần. Mỗi mục có địa chỉ riêng nên nút Quay lại của trình duyệt dùng được.
 - **Nhập ngày sinh:** chỉ ngày là bắt buộc. Vòng trời bên cạnh xoay theo ngày bạn nhập, cho thấy cùng một vòng hoàng đạo mà Đông chia 24 tiết khí, Tây chia 12 cung.
-- **Phương Đông:** Luận giải, Bát Tự, Tử Vi, Xem theo ngày, Chọn ngày, Bói Kiều, Gieo quẻ.
-- **Phương Tây:** Chiêm tinh, Thần số học, Xem theo ngày, Tarot.
+- **Phương Đông:** Luận giải, Bát Tự, Tử Vi, Xem theo ngày, Chọn ngày, Xem duyên, Bói Kiều, Gieo quẻ. Lời luận hiện ngay dưới từng bảng dữ kiện, nút ⓘ chỉ để xem căn cứ.
+- **Phương Tây:** Chiêm tinh, Thần số học, Xem theo ngày, Xem duyên, Tarot.
 - **Không cần ngày sinh:** Bói Kiều, Gieo quẻ và Tarot mở thẳng từ trang đầu.
 - **Điện thoại:** danh mục thành ngăn kéo, khung bên thành tấm trượt từ dưới lên.
 
@@ -75,19 +75,34 @@ Thêm ca mới: viết điều kiện trong `src/core/special-cases.js`. Hàm ch
 | Chữ | Be Vietnam Pro cho giao diện, Literata cho tiêu đề và thơ. Phông lưu trong `web/fonts`, không gọi ra ngoài |
 | Mức nghiêng | Năm hạt ngọc kèm chữ, không dựa riêng vào màu |
 
-Vật trang trí nằm ở đầu trang và chỗ trống, không đặt sau phần chữ dài:
+Mỗi mục có **một hình chủ đạo** nói đúng nội dung của mục đó. Biểu tượng trong danh mục là bản thu nhỏ của hình ấy.
 
-| Vật | Chỗ đặt | Lý do |
+| Mục | Hình chủ đạo | Vật nhỏ đứng cạnh |
 |---|---|---|
-| Vòng phỉ thúy | Quanh vòng trời ở trang đầu, Xem theo ngày, dấu mục đang mở | Vòng tròn khép kín, hợp chuyện ngày tháng xoay vòng |
-| Cá chép | Bơi quanh vòng ngọc, Luận giải | Tích cá chép vượt vũ môn |
-| Sư tử đá | Hai bên nút Lập lá số, màn hình còn thiếu ngày hoặc giờ sinh | Đôi sư tử giữ cửa. Nhìn từ ngoài vào, con cái giữ con ở bên trái, con đực giữ cầu ở bên phải |
-| Kiếm gỗ đào | Trang đầu, Chọn ngày | Vật trừ tà trong dân gian. Trên lưỡi có bảy sao Bắc Đẩu |
-| La bàn | Tử Vi | Đủ 24 sơn, tám quẻ xếp theo Hậu Thiên |
-| Hồ lô, hoa sen, tiền cổ xâu chỉ đỏ | Bát Tự, Bói Kiều, Gieo quẻ | |
-| Vòng thiên cầu | Các mục Phương Tây | Phương Tây không dùng vật phong thủy, để hai trường phái tách riêng |
+| Luận giải | Cuộn giấy đặt bốn trụ cạnh bàn mười hai cung, bút lông viết lời luận | Cá chép |
+| Bát Tự | Bốn thẻ năm, tháng, ngày, giờ, ghi can chi của người xem, màu theo năm hành | Hồ lô |
+| Tử Vi | Bàn mười hai cung, đánh dấu cung Mệnh, tam hợp và cung đối của người xem | La bàn |
+| Xem theo ngày | Lịch bloc ở ngày đang chọn, đổi ngày thì lật tới hoặc lật lui | Nhật quỹ, bóng kim chỉ canh giờ lúc đang xem |
+| Chọn ngày | Lịch bloc theo ô Từ ngày | Kiếm gỗ đào |
+| Xem duyên | Hai vòng ngọc lồng nhau buộc chỉ đỏ. Bên Tây là hai hành tinh xoay quanh nhau | Cá chép |
+| Bói Kiều | Thúy Kiều ngồi bên hồ sen dưới trăng | Hoa sen |
+| Gieo quẻ | Thái Cực sinh Lưỡng Nghi, Tứ Tượng, Bát Quái | Tiền cổ xâu chỉ đỏ |
+| Chiêm tinh, Thần số học, Xem theo ngày, Tarot | Quả cầu thiên văn, tetractys, đồng hồ trăng theo đúng pha của ngày đang chọn, ba lá bài | Không có. Phương Tây không dùng vật phong thủy |
 
-Tất cả vẽ bằng SVG trong `web/decor.js`, không dùng ảnh ngoài. Trình đọc màn hình bỏ qua các hình này. Cá đứng yên khi máy bật chế độ giảm chuyển động.
+- **Chưa nhập ngày sinh:** thẻ Bát Tự và bàn Tử Vi vẽ dạng chung, không gán can chi hay cung Mệnh. Thiếu giờ sinh thì thẻ Giờ ghi dấu hỏi.
+- **Bát Quái:** xếp theo Tiên Thiên, vì đây là thứ tự sinh ra từ phép thêm từng hào. La bàn xếp theo Hậu Thiên. Vòng tám quẻ cũng là họa tiết chìm ở đầu các mục Phương Đông khác.
+- **Trang đầu:** hồ nước có cá chép, sen (lá tròn liền) và súng (lá có khía). Chum ngọc ở giữa có miệng là vòng phỉ thúy, đáy có hình Thái Cực. Kiếm gỗ đào khắc Bắc Đẩu gác trên danh sách xem ngay.
+- **Sư tử đá:** đứng hai bên nút Lập lá số và ở màn hình còn thiếu ngày hoặc giờ sinh. Nhìn từ ngoài vào, con cái giữ con ở bên trái, con đực giữ cầu ở bên phải.
+
+Tất cả vẽ bằng SVG trong `web/decor.js`, không dùng ảnh ngoài. Trình đọc màn hình bỏ qua các hình này.
+
+**Chuyển động**
+
+- Mặt nước, trời sao và đàn cá nằm trong `web/pond.js`. Nước và sao vẽ bằng WebGL, máy không có WebGL thì còn nền màu. Cá né chum và tấm biểu mẫu, chạm vào mặt nước thì cá bơi lại.
+- Mọi hình dùng chung một vòng vẽ `frame()` trong `web/ui.js`, tối đa 30 hình mỗi giây, tự nghỉ khi hình khuất hoặc nằm ngoài khung nhìn.
+- Trong danh mục, biểu tượng của mục đang mở và đang trỏ thì cử động liên tục, các biểu tượng khác lần lượt cử động.
+- Nút **Tắt chuyển động** ở trang đầu và cuối danh mục dừng tất cả, kể cả hoạt cảnh mở sách và tung xu. Chưa bấm thì app theo cài đặt giảm chuyển động của máy.
+- Phần nền sau bài đọc dài để yên cho dễ đọc.
 
 Mọi màu, cỡ chữ và bo góc nằm ở đầu `web/style.css`. Hướng dẫn tham khảo: [unslop](https://github.com/heydamir/unslop) của Damir Sokolovsky (CC BY 4.0), [frontend-design](https://github.com/anthropics/skills) của Anthropic, [oil-ui](https://github.com/oil-oil/oil-ui) và [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT).
 

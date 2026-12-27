@@ -8,6 +8,14 @@ import { D13, SPREADS } from '../src/core/tarot.js';
 import { readingOf } from '../src/core/readings.js';
 import { InputError } from '../src/core/report.js';
 import { buildGraph } from '../src/rag/graph.js';
+import lj from 'lunar-javascript';
+import { TU28, tuOf, tuSays } from '../src/core/trachnhat.js';
+import { loadJson } from '../src/core/util.js';
+import { weigh, CHU_DE } from '../src/luan/luc-hao.js';
+import { VIEC } from '../src/luan/ky-mon.js';
+import { STRONG, LUC } from '../src/luan/content.js';
+
+const CA = loadJson('data/18_luc_hao_ca_mau.json');
 
 const ids = new Set(buildGraph().nodes.map((n) => n.id)), date = { y: 2026, m: 12, d: 27 };
 const check = (r) => { for (const s of r.sections) for (const i of s.items) { assert.ok(i.how); assert.ok(!/undefined|NaN|null/.test(i.value + i.how), JSON.stringify(i)); for (const x of i.refs) assert.ok(ids.has(x), x); } };
@@ -28,3 +36,25 @@ test('Tarot đủ 78 lá và có ảnh, mọi cách trải đều đọc đượ
   for (const [k, s] of Object.entries(SPREADS)) check(readingOf({ kind: 'tarot', spread: k, draws: D13.cards.slice(0, s.positions.length).map((c, i) => ({ id: c.id, reversed: i % 2 === 1 })) }));
 });
 test('từ chối lần gieo sai', () => { for (const s of [null, { kind: 'x' }, { kind: 'kieu', pair: 1627 }, { kind: 'kieu', pair: 1.5 }, { kind: 'coins', tosses: [7, 7], date }, { kind: 'coins', tosses: [1, 7, 7, 7, 7, 7], date }, { kind: 'coins', tosses: [7, 7, 7, 7, 7, 7], date: { y: 2026, m: 2, d: 30 } }, { kind: 'tarot', spread: 'day', draws: [{ id: 'zz' }] }, { kind: 'tarot', spread: 'three', draws: [{ id: 'm01' }, { id: 'm01' }, { id: 'm02' }] }, { kind: 'numbers', a: 0, b: 2 }]) assert.throws(() => readingOf(s), InputError, JSON.stringify(s)); });
+
+const BAD = /undefined|NaN|\[object|\bnull\b|\{\w+\}|\.\.| ,|\. \./, texts = (o, out = []) => { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'refs') texts(v, out); return out; }, refsIn = (o, out = new Set()) => { if (o && typeof o === 'object') { if (Array.isArray(o.refs)) o.refs.forEach((r) => out.add(r)); Object.values(o).forEach((v) => refsIn(v, out)); } return out; };
+test('Nhị Thập Bát Tú: khớp lunar-javascript 2000 đến 2029, lời đủ 28 sao', () => {
+  const HAN = '角亢氐房心尾箕斗牛女虚危室壁奎娄胃昴毕觜参井鬼柳星张翼轸'; assert.equal(TU28.length, 28); for (const t of TU28) { assert.equal(Object.values(t.sign).filter((x) => '+-0'.includes(x)).length, 4, t.name); assert.ok(t.tip && ids.has(t.ref)); assert.doesNotMatch(t.tip, STRONG); }
+  for (let t = Date.UTC(2000, 0, 1); t < Date.UTC(2030, 0, 1); t += 3 * 864e5) { const D = new Date(t), d = { y: D.getUTCFullYear(), m: D.getUTCMonth() + 1, d: D.getUTCDate() }; assert.equal(HAN[tuOf(d).index], lj.Solar.fromYmd(d.y, d.m, d.d).getLunar().getXiu()); }
+  assert.equal(tuSays(TU28[0], 'Cưới hỏi'), 'khen'); assert.equal(tuSays(TU28[8], 'Khai trương'), 'kiêng'); assert.equal(tuSays(TU28[0], 'Học tập'), null);
+});
+test('Lục Hào: hướng đọc khớp phần lớn ca mẫu trong Bốc Phệ Chính Tông', () => {
+  let ok = 0; for (const c of CA.ca) { const r = lucHao(c.tung, date, { day: { can: c.ngay[0], chi: c.ngay[1] }, month: { can: 0, chi: c.thang } }); if (Math.sign(weigh(r, c.than).v) === c.huong) ok++; } assert.equal(CA.ca.length, 90); assert.ok(ok >= 68, `${ok}/90`);
+});
+test('Lục Hào có luận: đủ chủ đề, không từ mạnh, mã có thật, mức cân đối', () => {
+  for (const t of CHU_DE) for (const k of 'tpn') assert.equal(LUC.ket[`${t.group}.${k}`]?.length, 3, t.id + k); const c = [0, 0, 0, 0, 0]; let n = 0;
+  for (let i = 0; i < 4096; i++) { const tosses = [0, 1, 2, 3, 4, 5].map((k) => 6 + ((i >> (2 * k)) & 3)), t = CHU_DE[i % CHU_DE.length], r = readingOf({ kind: 'coins', tosses, date: { y: 2026, m: 1 + (i % 12), d: 1 + (i % 28) }, topic: t.id }); for (const s of texts([r.luan, r.sections])) { assert.doesNotMatch(s, STRONG, s); assert.doesNotMatch(s, BAD, s); } for (const x of refsIn([r.luan, r.sections])) assert.ok(ids.has(x), x); check(r); c[r.luan.lean.level]++; n++; }
+  for (const x of c) assert.ok(x / n > 0.06 && x / n < 0.4, c.join()); assert.equal(readingOf({ kind: 'coins', tosses: [7, 7, 7, 7, 7, 7], date, topic: 'la' }).luan, null);
+});
+test('Kỳ Môn: gợi ý giờ và hướng đọc được, không từ mạnh, mã có thật', () => {
+  let none = 0; for (let k = 0; k < 160; k++) {
+    const d = { y: 2025 + (k % 4), m: 1 + (k % 12), d: 1 + ((k * 7) % 28) }, r = readingOf({ kind: 'kymon', date: d, purpose: VIEC[k % VIEC.length].id, ...(k % 3 ? {} : { chi: k % 12 }) }); check(r); for (const s of texts([r.view, r.sections])) { assert.doesNotMatch(s, STRONG, s); assert.doesNotMatch(s, BAD, s); } for (const x of refsIn([r.view, r.sections])) assert.ok(ids.has(x), x);
+    assert.equal(r.view.hours.length, 12); assert.equal(r.view.open.cells.length, 8); if (!r.view.picks.length) { none++; assert.ok(r.view.picksText); } for (const p of r.view.picks) { const h = r.view.hours[p.chi]; assert.ok(!h.off && !h.night && h.best.fit); }
+  } assert.ok(none < 60, String(none)); const now = readingOf({ kind: 'kymon', date, purpose: 'gap_go', now: { iso: '2026-12-27', h: 23 } }); assert.equal(now.view.picks.length, 0); assert.match(now.view.picksText, /đã qua/);
+  for (const s of [{ kind: 'kymon', date, purpose: 'x' }, { kind: 'kymon', date, purpose: 'gap_go', chi: 12 }]) assert.throws(() => readingOf(s), InputError);
+});

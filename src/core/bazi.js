@@ -1,5 +1,5 @@
 // Bát Tự (Tứ Trụ). Chỉ tính và trình bày, không kết luận tốt xấu.
-import { D01, D02, D07, D08, CAN, CHI, HANH, canHanh, chiHanh, mod, m12, pillar, pillarName, napAm, byGroup, slug, item, pad, canRef, chiRef, chiKey } from './util.js';
+import { D01, D02, D07, D08, D17, CAN, CHI, HANH, canHanh, chiHanh, mod, m12, pillar, pillarName, napAm, byGroup, slug, item, pad, canRef, chiRef, chiKey } from './util.js';
 import { jdn, solarMonth, solarTermTime, wall, isoDate } from './time.js';
 
 const TRU = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
@@ -87,6 +87,17 @@ function shenSha(P, names) {
     if (a !== b) add(id, name + ' (tra chi năm)', b, `Tra theo chi năm ${CHI[P.year.chi]}. Hai cách tra cùng tồn tại trong sách`);
   }
   add('khong_vong', 'Không Vong', voidBranches(P.day), `Hai chi bị khuyết trong tuần của trụ ngày ${pillarName(P.day)}`);
+  // Thần Sát bổ sung trong data/17, chỉ ghi khi có trong lá số
+  const VI = { year: 'năm', month: 'tháng', day: 'ngày', hour: 'giờ' }, tru = (l) => l.map((n) => 'trụ ' + VI[n]).join(', '), mb = P.month?.chi, dp = [P.day.can, P.day.chi], same = (q) => q && q[0] === dp[0] && q[1] === dp[1], byChi = (chis, skip) => names.filter((n) => n !== skip && [].concat(chis).includes(P[n].chi));
+  for (const x of D17.items) {
+    const T = x.table; let hit = [], what = '';
+    if (x.by === 'month') { if (mb == null) continue; const [k, i] = T[mb].split(':'); hit = names.filter((n) => P[n][k] === +i); what = k === 'can' ? CAN[+i] : CHI[+i]; }
+    else if (x.by === 'day_stem') { hit = byChi(T[dm]); what = hit.map((n) => CHI[P[n].chi]).join(', '); }
+    else if (x.by === 'day_branch') { hit = byChi(T[P.day.chi], 'day'); what = CHI[T[P.day.chi]]; }
+    else if (x.by === 'year_branch') { if (!P.year) continue; hit = byChi(T[P.year.chi], 'year'); what = CHI[T[P.year.chi]]; }
+    else if (x.by === 'day_pillar' ? T.some(same) : mb != null && same(T[Math.floor(m12(mb - 2) / 3)])) { hit = ['day']; what = pillarName(P.day); }
+    if (hit.length) out.push(item(x.name_vi.replace(' (Bát Tự)', ''), `${what} → có ở ${tru(hit)}`, x.rule, 'thansat.' + x.id));
+  }
   return out;
 }
 
@@ -172,7 +183,7 @@ export function calcBazi(birth, opt = {}) {
     { id: 'bt_hanh', title: 'Phân bố năm hành', note: 'Tỷ lệ phần trăm theo trọng số vị trí, không phải điểm tốt xấu.', items: HANH.map((h) => item(h, st.score[h].toFixed(1) + '%', 'Cộng trọng số Thiên Can và Tàng Can của mỗi trụ', 'hanh.' + slug(h))) },
     { id: 'bt_goc', title: 'Ba góc nhìn Dụng Thần', note: 'Ba phương pháp cổ điển đặt cạnh nhau. Chúng có thể khác nhau, app không chọn thay bạn.', items: views.items },
     { id: 'bt_quanhe', title: 'Quan hệ giữa các trụ', note: '', items: relationsAmong(list) },
-    { id: 'bt_thansat', title: 'Thần Sát', note: 'Nhãn phụ để tham khảo.', items: shenSha(P, names) },
+    { id: 'bt_thansat', title: 'Thần Sát', note: 'Nhãn phụ để tham khảo. Tám nhãn đầu luôn hiện, các nhãn bổ sung chỉ hiện khi có trong lá số.', items: shenSha(P, names) },
   ];
   if (luck) sections.push({ id: 'bt_daivan', title: 'Đại vận', note: `Đi ${luck.forward ? 'thuận' : 'nghịch'} từ trụ tháng, khởi khoảng ${luck.startAge.toFixed(1)} tuổi.`, items: luck.list.map((l) => item(`${l.from.slice(0, 4)}–${l.to.slice(0, 4)}`, `${l.pillar} · ${l.stemGod} · ${l.stage}`, `Từ ${l.from}. Khoảng cách tới tiết ${luck.anchor} quy đổi 3 ngày = 1 năm`, ['bt.dai_van', ...l.refs])) });
   return { P, pillars, strength: st, luck, views, sections, solar: ym.solar, usedSolar, dayMaster: CAN[dm] };

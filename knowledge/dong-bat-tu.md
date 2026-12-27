@@ -207,3 +207,6 @@ Gắn với sức hút, giao tiếp, duyên với mọi người. Không chỉ n
 Gắn với nghệ thuật, suy tư, thích ở một mình.
 ## thansat.khong_vong | Không Vong | tuần không, 空亡
 Hai chi không ghép được với can nào trong tuần mười ngày của trụ ngày. Gợi sự hụt, chưa đầy, làm nhẹ bớt ý nghĩa của chỗ nó rơi vào.
+## duyen.dong | Xem duyên theo Phương Đông | hợp tuổi, xem tuổi vợ chồng, xem duyên, hợp nhau không, coi tuổi
+Đặt hai lá số cạnh nhau: Nhật Chủ, chi ngày, chi năm, hành mỗi người cần, cung Mệnh, cung Phu Thê, và Hóa Lộc, Hóa Kỵ của người này rơi vào cung nào của người kia.
+Lưu ý: Dân gian hay chỉ so tuổi năm sinh. Đó là phần nhẹ nhất. App tả xu hướng khi ở cạnh nhau, không nói nên hay không nên. Xem ở mục Xem duyên.

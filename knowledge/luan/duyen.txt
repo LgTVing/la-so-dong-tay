@@ -1,0 +1,162 @@
+# Lời cho phần xem duyên hai người. A là người xem, B là người kia
+# nhat_chu
+# Quan hệ giữa hai Nhật Chủ, nhìn từ A
+hop|Hai Nhật Chủ hợp nhau, một trong những nét sách xưa coi là dễ gần. Hai người thường thấy quen từ sớm, nói ít mà hiểu nhiều. Mặt cần để ý là vì hợp nên dễ nhường nhau mà không nói ra điều mình muốn
+dong|Hai Nhật Chủ cùng hành, như hai người nói cùng giọng. Hiểu nhau nhanh vì phản ứng giống nhau, và cũng cãi nhau nhanh vì chẳng ai muốn thua. Hợp nhất khi mỗi người có một mảng riêng để làm chủ
+a_sinh_b|Hành của bạn nuôi hành của người kia. Bạn dễ là người cho: cho thời gian, cho sự chăm sóc, cho lối đi. Mối này bền khi người kia biết nhận ra và bạn biết dừng trước lúc cạn
+b_sinh_a|Hành của người kia nuôi hành của bạn. Ở cạnh họ bạn thấy được đỡ, được yên. Điều nên nhớ là hỏi lại xem họ cần gì, vì người hay cho thường ít nói mình mệt
+a_khac_b|Hành của bạn chế hành của người kia. Bạn dễ là người dẫn, người nhắc, người quyết. Khéo thì họ thấy có chỗ dựa, vội thì họ thấy bị quản
+b_khac_a|Hành của người kia chế hành của bạn. Họ dễ là người kéo bạn vào khuôn, thách bạn lớn lên. Khi mệt, bạn có thể thấy đó là áp lực, nên nói ra sớm
+# chi_ngay
+# Chi ngày của hai người: chỗ sống chung hằng ngày
+luc_hop|Chi ngày của hai người hợp nhau. Đây là chỗ nói về nhịp sống hằng ngày: ăn ở, giờ giấc, cách nghỉ. Hai người dễ vào nhịp chung mà không phải bàn nhiều
+tam_hop|Chi ngày cùng một nhóm tam hợp, nên hai người dễ có mục tiêu chung. Hợp nhau nhất khi đang cùng làm một việc gì đó
+dong|Hai người cùng chi ngày, nếp sống rất giống. Giống ở cái hay, và giống cả ở tật. Nên có một người chịu làm khác đi
+luc_xung|Chi ngày của hai người xung nhau. Dân gian hay sợ chữ này, còn tôi đọc là hai nhịp sống ngược: người này muốn đi thì người kia muốn ở. Nhiều cặp vẫn ổn khi có không gian riêng và lịch riêng
+tuong_hinh|Chi ngày của hai người hình nhau, dễ cọ xát ở chuyện nhỏ như giờ giấc, đồ đạc, lời nói lúc mệt. Có vài quy ước rõ ràng thì nhẹ đi nhiều
+luc_hai|Chi ngày của hai người hại nhau, nét dễ gặp là hiểu lầm ngầm: tưởng người kia biết mà họ không biết. Hỏi thẳng là cách gỡ tốt nhất
+khong|Chi ngày của hai người không hợp cũng không xung. Nhịp sống chung vì vậy do hai người tự đặt ra, không bị kéo về phía nào
+# chi_nam
+hop|Tuổi của hai người hợp nhau theo cách xem dân gian. Đây là nét phụ, thường ứng với việc hai gia đình hoặc bạn bè hai bên dễ có thiện cảm
+xung|Tuổi của hai người xung nhau theo cách xem dân gian. Tôi chỉ coi đây là nét phụ: nó hay ứng với khác biệt về gốc gác, thói quen gia đình. Nói chuyện trước về hai nhà sẽ có ích
+khong|Tuổi của hai người không hợp cũng không xung theo cách xem dân gian, nên phần này không thêm cũng không bớt
+# bu
+# Người này có hành mà người kia đang cần không
+hai|Mỗi người mang nhiều đúng hành mà người kia đang cần. Đây là nét tôi đánh giá cao: ở cạnh nhau, cả hai dễ thấy mình đầy hơn lúc một mình
+a_nhan|Người kia mang nhiều {h}, là hành lá số bạn đang cần. Ở cạnh họ, bạn dễ thấy {y}. Chiều ngược lại thì chưa rõ, nên bạn cần chủ động cho họ theo cách khác
+b_nhan|Bạn mang nhiều {h}, là hành người kia đang cần. Họ dễ thấy {y} khi ở cạnh bạn. Còn điều bạn cần thì có thể đến từ công việc, bạn bè, thay vì chờ ở họ
+khong|Hành mà mỗi người cần không nằm nhiều ở người kia. Điều này không cản duyên, chỉ có nghĩa là mỗi người nên có nguồn nạp sức riêng
+# hanh_cam
+Mộc|có hướng, có hy vọng, muốn bắt đầu
+Hỏa|ấm, vui, được khích lệ
+Thổ|yên, có chỗ dựa, bớt lo
+Kim|rõ ràng, dứt khoát hơn
+Thủy|mềm lại, nghĩ thoáng hơn
+# suc
+manh_manh|Cả hai đều là người có chính kiến mạnh. Sức cộng lại rất lớn khi cùng hướng, còn khi khác ý thì ít ai chịu xuống trước. Chia quyền quyết theo từng mảng là cách bền
+yeu_yeu|Cả hai đều tinh tế và dễ mệt. Hiểu nhau thì nhiều, nhưng lúc cùng xuống sức dễ không ai kéo ai. Nên có bạn bè, người thân làm điểm tựa thứ ba
+bu|Một người vững hơn, một người mềm hơn. Thế này dễ vào vai, miễn là vai không bị đóng cứng: người vững cũng có ngày cần dựa
+can|Sức của hai người không chênh nhiều, nên quan hệ khá ngang hàng
+# menh
+# Chất của chính tinh ở cung Mệnh hai người
+hanh_hanh|Hai người đều sống bằng hành động. Ở cạnh nhau không bao giờ thiếu việc, chỉ thiếu lúc ngồi yên. Đặt một buổi mỗi tuần không làm gì sẽ giữ được sự dịu
+hanh_vung|Một người thích lao tới, một người thích giữ chắc. Người lao tới cho mối quan hệ sức sống, người giữ chắc cho nó mái nhà. Rắc rối hay gặp là chê nhau liều hoặc chê nhau chậm
+hanh_nghi|Một người làm rồi mới nghĩ, một người nghĩ kỹ mới làm. Khi mỗi người làm đúng phần mình thì rất ăn ý. Khi giận, người này muốn nói ngay còn người kia cần thời gian, nên hẹn giờ nói lại
+vung_vung|Hai người đều coi trọng sự ổn định và thể diện. Bền là chỗ mạnh. Chỗ yếu là có chuyện thì giữ trong lòng để khỏi mất hòa khí
+vung_nghi|Một người là nền, một người là chiều sâu. Người nền nên hỏi thêm về cảm xúc, người sâu nên nói ra thay vì chờ được đoán
+nghi_nghi|Hai người đều sống nhiều bên trong. Nói chuyện với nhau có thể tới khuya mà không chán. Việc cụ thể như tiền, nhà, giấy tờ thì nên có lịch để khỏi trôi
+# vi_tri
+# Chi cung Mệnh của hai người trên bàn mười hai cung
+dong|Hai cung Mệnh nằm cùng một chỗ trên bàn, cách nhìn đời gần nhau
+tam_hop|Hai cung Mệnh nằm trong thế tam hợp, dễ đứng cùng phía khi có chuyện
+doi|Hai cung Mệnh đối nhau trên bàn. Người này có đúng điều người kia thiếu, nên hút nhau và cũng thử nhau
+khac|Hai cung Mệnh ở hai thế khác nhau, mỗi người có một đường riêng. Hiểu nhau cần thời gian hơn là cần duyên
+# phu_the
+trung|Cung Phu Thê của {a} có {s}, và {b} mang đúng sao này ở Mệnh. Tức là {b} khá giống hình mẫu người mà {a} dễ gắn bó
+gan|{b} không mang đúng sao ở cung Phu Thê của {a}, nhưng cùng chất: đều {k}. Cảm giác thường gặp là vừa lạ vừa hợp
+khac|{b} khác với hình mẫu trong cung Phu Thê của {a}. Điều này hay báo một mối quan hệ khiến {a} hiểu thêm về mình, và cần nhiều lời giải thích hơn
+# loc
+# Hóa Lộc của người này rơi vào cung nào của người kia
+menh|Hóa Lộc của {a} rơi vào Mệnh của {b}: {a} dễ thấy thích {b} một cách tự nhiên, và {b} thấy mình được trân trọng
+phu_the|Hóa Lộc của {a} rơi vào Phu Thê của {b}: {a} đem lại sự ngọt ngào đúng vào chỗ tình cảm của {b}
+tai_bach|Hóa Lộc của {a} rơi vào Tài Bạch của {b}: hai người ở cạnh nhau dễ có chuyện làm ăn, hoặc {a} giúp {b} thoáng hơn về tiền
+quan_loc|Hóa Lộc của {a} rơi vào Quan Lộc của {b}: {a} có thể là người đỡ cho công việc của {b}
+phuc_duc|Hóa Lộc của {a} rơi vào Phúc Đức của {b}: ở cạnh {a}, {b} thấy lòng nhẹ
+khac|Hóa Lộc của {a} rơi vào cung {c} của {b}: cái duyên {a} đem tới nằm ở chuyện {n}
+# ky
+menh|Hóa Kỵ của {a} rơi vào Mệnh của {b}: {a} hay nghĩ nhiều về {b}, lo nhiều, và đôi khi lo thành quản
+phu_the|Hóa Kỵ của {a} rơi vào Phu Thê của {b}: chuyện tình cảm dễ có lúc nặng lòng. Nên nói điều mình sợ, thay vì thử nhau
+tai_bach|Hóa Kỵ của {a} rơi vào Tài Bạch của {b}: tiền bạc giữa hai người nên rõ ràng từ đầu
+quan_loc|Hóa Kỵ của {a} rơi vào Quan Lộc của {b}: {a} dễ bận tâm chuyện công việc của {b}, có khi góp ý hơi nhiều
+phuc_duc|Hóa Kỵ của {a} rơi vào Phúc Đức của {b}: {b} dễ mang nỗi lo của {a} vào giấc ngủ. Chia việc và chia cả lúc nghỉ
+khac|Hóa Kỵ của {a} rơi vào cung {c} của {b}: chỗ hay phải bàn đi bàn lại nằm ở chuyện {n}
+# mat
+# Bốn mặt của một mối duyên: tên | khi cao | khi thấp
+hut|Thu hút|Có sức hút sẵn, gặp là để ý nhau|Sức hút đến từ từ, thường qua việc làm chung hoặc trò chuyện|Có thiện cảm, cần thêm dịp gặp để thành sức hút
+hieu|Hiểu nhau|Dễ hiểu ý nhau, ít phải giải thích|Cần nói rõ hơn bình thường, đừng dựa vào đoán ý|Hiểu được phần lớn, vài chuyện vẫn cần hỏi lại
+song|Sống cùng|Nhịp sống hằng ngày dễ khớp|Nhịp sống khác nhau, cần khoảng riêng và quy ước|Nhịp sống khớp vừa phải, thêm vài thỏa thuận nhỏ là êm
+nang|Nâng nhau|Ở cạnh nhau cả hai dễ khá lên|Mỗi người nên có nguồn nạp sức riêng|Giúp được nhau ở một số mặt, không phải mặt nào cũng cần
+# dang
+# Dạng duyên: mặt cao nhất + mặt thấp nhất | tên | lời
+hut+hieu|Duyên bén nhanh, hiểu chậm|Hai người bị kéo lại gần trước khi thật sự biết nhau. Giai đoạn đầu rất vui, giai đoạn thử thách thường bắt đầu khi hết lạ. Đừng vội hứa dài khi chưa cãi nhau lần nào
+hut+song|Thích nhau dễ, ở chung khó|Cảm xúc thì có, nếp sống thì lệch. Nhiều mối như vậy bền nhờ mỗi người giữ được phòng riêng, lịch riêng, bạn riêng
+hut+nang|Gần nhau vui, đi xa cần thêm|Sức hút là thật. Câu nên hỏi là ở cạnh người này một năm, mình có khá lên không. Nếu có một mục tiêu chung thì mối duyên này dày thêm
+hieu+hut|Tri kỷ trước, rung động sau|Hai người nói chuyện được với nhau, và đó là nền hiếm. Nếu muốn đi xa hơn tình bạn thì cần chủ động tạo lúc lãng mạn, vì nó không tự tới
+hieu+song|Hiểu lòng nhau, lệch nhịp nhau|Biết người kia nghĩ gì mà vẫn va chuyện giờ giấc, đồ đạc. Đây là loại va dễ sửa nhất, vì hai bên có thiện ý
+hieu+nang|Hiểu nhau mà dễ giậm chân|Ở cạnh nhau rất dễ chịu, tới mức quên lớn lên. Cùng học hoặc cùng làm một việc mới sẽ giữ cho mối này không đứng yên
+song+hut|Bình yên nhiều, sóng ít|Sống cùng nhau dễ, còn cảm giác hồi hộp thì ít. Có người gọi đây là nhạt, có người gọi là nhà. Tùy bạn đang cần điều gì
+song+hieu|Hợp nếp, chưa hợp lời|Ăn ở cùng nhau thì êm, nhưng chuyện sâu lại ngại nói. Một thói quen kể cho nhau nghe trước khi ngủ sẽ lấp dần chỗ này
+song+nang|Yên ổn và cần thêm gió|Nhịp sống khớp nhau, chỗ thiếu là động lực. Mỗi người có một mục tiêu riêng, rồi cổ vũ nhau, là vừa đẹp
+nang+hut|Đỡ nhau trước, thương sau|Ở cạnh nhau cả hai tốt lên, dù lúc đầu không thấy gì đặc biệt. Mối này hay lộ ra khi một người gặp khó
+nang+hieu|Có ích cho nhau, cần học tiếng nhau|Hai người bù cho nhau đúng chỗ, mà cách nói lại khác. Hỏi lại xem mình hiểu đúng chưa là một thói quen đáng tập
+nang+song|Cùng tiến, khác nhịp|Về đường dài thì hợp, về từng ngày thì vụng. Đừng để chuyện chén bát làm lu mờ điều lớn hơn
+# loai
+# Lời kết theo loại quan hệ
+tinh|Nếu là chuyện tình cảm: lá số chỉ tả hai người có xu hướng gì khi ở cạnh nhau. Ở lại hay không là do cách hai bạn cư xử, điều này không nằm trong can chi. Tôi chỉ xin nhắc ba điều đáng xem ngoài lá số: có được tôn trọng không, có nói thật được không, có thấy an toàn không
+ban|Nếu là bạn bè hoặc người nhà: không cần hợp mọi mặt. Hợp ở một mặt và tôn trọng phần còn lại là đủ để đi lâu
+viec|Nếu là làm việc chung: hãy lấy mặt cao nhất làm lý do hợp tác, và viết ra giấy phần thuộc về mặt thấp nhất. Vai, tiền và cách dừng nên nói từ đầu
+# tay
+# Góc chiếu giữa hai lá số Phương Tây. e: trùng tụ, t: thuận, k: căng
+Sun-Moon.e|Mặt Trời của {a} nằm ngay Mặt Trăng của {b}. Điều {a} hướng tới chạm đúng điều {b} cần, nét kinh điển của cảm giác thân thuộc
+Sun-Moon.t|Mặt Trời của {a} thuận với Mặt Trăng của {b}. {b} dễ thấy yên khi {a} là chính mình
+Sun-Moon.k|Mặt Trời của {a} căng với Mặt Trăng của {b}. Điều {a} muốn đôi khi vô tình chạm vào chỗ {b} thấy bất an
+Moon-Moon.e|Hai Mặt Trăng cùng một chỗ, buồn vui giống nhau, an ủi nhau không cần lời
+Moon-Moon.t|Hai Mặt Trăng thuận nhau, nhịp cảm xúc dễ hòa
+Moon-Moon.k|Hai Mặt Trăng căng nhau: lúc người này cần gần thì người kia cần khoảng lặng
+Venus-Mars.e|Sao Kim của {a} gặp Sao Hỏa của {b}, sức hút khá rõ và khó giấu
+Venus-Mars.t|Sao Kim của {a} thuận với Sao Hỏa của {b}: cách tỏ tình của người này đúng gu người kia
+Venus-Mars.k|Sao Kim của {a} căng với Sao Hỏa của {b}: thích nhau mà hay lệch nhịp, người nhanh người chậm
+Sun-Venus.e|Mặt Trời của {a} gặp Sao Kim của {b}: {b} thấy ở {a} điều mình vốn yêu thích
+Sun-Venus.t|Mặt Trời của {a} thuận với Sao Kim của {b}, dễ khen nhau và dễ vui cùng nhau
+Sun-Venus.k|Mặt Trời của {a} căng với Sao Kim của {b}: gu và cách tiêu tiền có thể khác, nên bàn sớm
+Mercury-Mercury.e|Hai Sao Thủy cùng một chỗ, nói chuyện là hết giờ lúc nào không hay
+Mercury-Mercury.t|Hai Sao Thủy thuận nhau, dễ giải thích cho nhau hiểu
+Mercury-Mercury.k|Hai Sao Thủy căng nhau: cùng một câu mà hai người nghe ra hai ý. Nhắn tin lúc bực rất dễ hiểu lầm
+Moon-Venus.e|Mặt Trăng của {a} gặp Sao Kim của {b}: dịu dàng với nhau là chuyện tự nhiên
+Moon-Venus.t|Mặt Trăng của {a} thuận với Sao Kim của {b}, dễ chăm nhau đúng cách
+Moon-Venus.k|Mặt Trăng của {a} căng với Sao Kim của {b}: cách thể hiện tình thương khác nhau, cần nói mình thích được thương thế nào
+Mars-Mars.e|Hai Sao Hỏa cùng một chỗ: làm chung rất khỏe, giận chung cũng rất to
+Mars-Mars.t|Hai Sao Hỏa thuận nhau, phối hợp việc chung ăn ý
+Mars-Mars.k|Hai Sao Hỏa căng nhau: cách cãi nhau khác nhau. Thống nhất luật tạm dừng khi nóng
+Saturn-Sun.e|Sao Thổ của {a} nằm ngay Mặt Trời của {b}: {a} đem lại sự nghiêm túc và cam kết, cũng có lúc làm {b} thấy bị phán xét
+Saturn-Sun.t|Sao Thổ của {a} thuận với Mặt Trời của {b}, nét hay gặp ở những mối bền
+Saturn-Sun.k|Sao Thổ của {a} căng với Mặt Trời của {b}: {b} dễ thấy bị kìm. Góp ý nên kèm một lời ghi nhận
+Saturn-Moon.e|Sao Thổ của {a} nằm ngay Mặt Trăng của {b}: gắn bó sâu và có phần nặng, {b} cần được dỗ nhiều hơn được dạy
+Saturn-Moon.t|Sao Thổ của {a} thuận với Mặt Trăng của {b}: {b} thấy có chỗ dựa
+Saturn-Moon.k|Sao Thổ của {a} căng với Mặt Trăng của {b}: lúc {b} buồn, {a} dễ đưa giải pháp trong khi {b} chỉ cần được nghe
+# nguyen_to
+cung|Hai Mặt Trời cùng nguyên tố, giống nhau ở điều coi là đáng sống
+hop|Hai Mặt Trời thuộc hai nguyên tố nuôi nhau, khác mà bổ sung
+lech|Hai Mặt Trời thuộc hai nguyên tố khác nhịp: điều hiển nhiên với người này là điều lạ với người kia
+# so_duong
+cung|Hai số chủ đạo trùng nhau, dễ hiểu động lực của nhau và cũng dễ cùng vướng một cái bẫy
+nhom|Hai số chủ đạo cùng nhóm theo cách chia của Thần số học, thường hợp nhịp làm việc và nghỉ ngơi
+khac|Hai số chủ đạo khác nhóm, mỗi người chạy bằng một loại nhiên liệu. Hỏi nhau điều gì làm mình thấy một ngày đáng sống là cách làm quen tốt
+# dang_tay
+hut+noi|Hút nhau trước khi hiểu lời nhau
+hut+ben|Cháy nhanh, cần học cách giữ lửa
+hut+cam|Rung động nhiều, dỗ dành còn vụng
+cam+hut|Dịu dàng nhiều hơn say đắm
+cam+noi|Thương được mà nói chưa khớp
+cam+ben|Gần gũi dễ, cam kết cần thời gian
+noi+hut|Nói chuyện hợp hơn là rung động
+noi+cam|Hợp ý tưởng, cần thêm sự vỗ về
+noi+ben|Vui chuyện, chưa chắc đường dài
+ben+hut|Bền trước, nồng sau
+ben+cam|Đáng tin mà hơi nghiêm
+ben+noi|Gắn bó bằng việc làm hơn lời nói
+# mat_tay
+hut|Thu hút|Sức hút khá rõ|Sức hút không phải điểm nổi của cặp này|Có rung động, ở mức vừa phải
+cam|Dịu dàng|Dễ an ủi và chăm nhau|Cách thương khác nhau, nên nói ra mình cần gì|Biết quan tâm nhau, đôi lúc lệch kiểu
+noi|Trò chuyện|Nói chuyện dễ vào nhau|Dễ hiểu lầm câu chữ, nên hỏi lại|Nói chuyện được, chủ đề nào cũng cần chút kiên nhẫn
+ben|Bền|Có nét giữ nhau lâu dài|Sự bền cần được xây bằng thói quen chung|Có nền để đi lâu nếu cả hai cùng vun
+# dang_khac
+# Dạng quan hệ cho bạn bè, gia đình, làm việc: mặt cao nhất + mặt thấp nhất
+hieu+song|Hiểu ý nhau, lệch nhịp nhau|Biết người kia nghĩ gì mà vẫn va ở giờ giấc, cách làm. Thống nhất lịch và cách báo cho nhau là giải được phần lớn
+hieu+nang|Hợp chuyện mà dễ đứng yên|Ở cạnh nhau dễ chịu, tới mức ít ai thúc ai. Cùng đặt một mục tiêu có hạn sẽ giữ cho mối này tiến lên
+song+hieu|Hợp nhịp, chưa hợp lời|Làm cạnh nhau thì trôi, tới lúc bàn chuyện khó thì ngại. Nên có buổi nói thẳng định kỳ, ngắn thôi
+song+nang|Êm mà cần thêm gió|Phối hợp ổn, chỗ thiếu là động lực. Mỗi người nên có một phần việc đủ thử thách
+nang+hieu|Bù được cho nhau, khác tiếng nói|Người này có đúng thứ người kia cần, chỉ là cách diễn đạt khác nhau. Nhắc lại ý của nhau trước khi trả lời sẽ đỡ hiểu lầm
+nang+song|Cùng tiến, khác nhịp|Về đường dài thì có lợi cho nhau, về từng ngày thì vụng. Chia phần rõ, bớt làm chung từng bước
+# deu
+dong|Các mặt khá đều nhau|Không có mặt nào nổi hẳn, cũng không có mặt nào đáng ngại. Mối quan hệ kiểu này thành ra thế nào là do hai người vun, nên những thói quen nhỏ như hỏi han, giữ lời, cùng ngồi lại một bữa có sức nặng hơn mọi con số ở đây

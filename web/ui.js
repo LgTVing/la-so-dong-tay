@@ -7,7 +7,15 @@ export const svg = (t, a = {}, ...kids) => { const e = document.createElementNS(
 export const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* chế độ riêng tư */ } } };
 /** Số ngẫu nhiên mật mã trong [0, n), không lệch. */
 export const randInt = (n) => { const lim = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; };
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Người dùng tắt chuyển động bằng nút trong app; chưa chọn thì theo cài đặt của máy. */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)'); let still = store.get('still');
+export const calm = () => still ?? reduce.matches;
+export const setStill = (v) => { still = v; store.set('still', v); document.body.classList.toggle('still', calm()); redraw.forEach((f) => f()); };
+/** Vòng vẽ chung, tối đa 30 hình mỗi giây. Hình đã gỡ khỏi trang thì tự dừng, hình đang ẩn hoặc nằm ngoài khung nhìn thì nghỉ. */
+const redraw = new Set(); let beat = 0;
+const loop = (ms) => { requestAnimationFrame(loop); if (ms - beat < 31) return; beat = ms; if (!calm()) for (const f of [...redraw]) f(ms / 1000); };
+export function frame(el, paint) { const f = (s = beat / 1000) => { if (!el.isConnected) { if (f.seen) redraw.delete(f); return; } f.seen = true; const b = el.getClientRects()[0]; if (!b || b.bottom < 0 || b.top > innerHeight) return; paint(s); }; redraw.add(f); queueMicrotask(() => f()); setTimeout(() => f(), 120); }
+requestAnimationFrame(loop); addEventListener('resize', () => { if (calm()) redraw.forEach((f) => f()); });
 export const wait = (ms) => new Promise((r) => setTimeout(r, calm() ? 0 : ms));
 export const hooks = { openNotes: () => {}, askAbout: () => {}, today: '' };
 export const factButton = (i, cls, ...kids) => h('button', { type: 'button', class: cls, 'aria-pressed': 'false', onclick: (e) => { document.querySelectorAll('#content [aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); e.currentTarget.setAttribute('aria-pressed', 'true'); hooks.openNotes(i); } }, ...kids);
