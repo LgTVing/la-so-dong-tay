@@ -11,7 +11,7 @@ import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
 import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy } from '../src/luan/tuvi.js';
-import { commander } from '../src/luan/batu.js';
+import { commander, analyzeBazi } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
 import { makeBirth } from '../src/core/report.js';
@@ -213,6 +213,30 @@ test('Mạch nối ẩn đúng cách cục đã lên thư, giữ cách nặng', 
   }
   assert.ok(n > 0);
   for (let i = 0; i < 30; i++) { const L = interpret(buildReport(person(2012, 2022), {}), NOW); assert.equal(L.letter.length, 0); assert.ok(!L.links.tuvi.some((x) => x.inLetter)); }
+});
+
+test('cách cục Bát Tự: phiếu bầu và Góc 1 cùng đọc cachCucOf', () => {
+  const of = (date, time) => { const rep = buildReport({ date, time, gender: 'male' }), bz = rep.east.systems[0].data, a = analyzeBazi(bz, rep.birth); return { bz, a, vote: a.use.views.find((v) => v.name === 'Cách cục') }; };
+  const b = of('1990-06-12', '08:00');
+  assert.ok(b.bz.views.items[0].refs.includes('cachcuc.thien_an_cach')); assert.ok(b.vote.refs.includes('cachcuc.thien_an_cach'));
+  for (const c of [of('1990-01-13', '12:00'), of('1990-02-09', '08:00')]) assert.ok(!refsOf([c.bz.views, c.a.use]).has('cachcuc.duong_nhan_cach'));
+  const d = of('1995-04-13', '12:00');
+  assert.equal(d.vote.weight, 0.6); assert.doesNotMatch(d.vote.text, /cầm lệnh|lộ ra/);
+  assert.equal(of('1995-04-13', '18:00').vote.weight, 0.8);
+  // Nguyệt Kiếp dùng bộ trọng số của Tỷ Kiên
+  assert.match(of('1990-02-09', '08:00').vote.text, /hướng về Quan Sát, Tài( và |, )Thực Thương/);
+  const ids = new Set(buildGraph().nodes.map((n) => n.id));
+  for (const s of D07.tu_binh_chan_thuyen_ten_structures) assert.ok(ids.has('cachcuc.' + s.id), s.id);
+  let special = 0;
+  for (let i = 0; i < 3000; i++) {
+    const p = person(), rep = buildReport(p), bz = rep.east.systems[0].data;
+    for (const s of [bz.cachCuc.reason, bz.views.items[0].value]) { assert.doesNotMatch(s, STRONG, s); assert.doesNotMatch(s, /undefined|NaN|\[object|null/, s); }
+    const u = analyzeBazi(bz, rep.birth).use, vote = u.views.find((v) => v.name === 'Cách cục');
+    assert.ok(bz.views.items[0].refs.includes('cachcuc.' + bz.cachCuc.id));
+    if (!u.special) { assert.ok(vote.refs.includes('cachcuc.' + bz.cachCuc.id), JSON.stringify(p)); assert.equal(vote.weight, bz.cachCuc.lo ? 0.8 : 0.6, JSON.stringify(p)); continue; }
+    special++; assert.equal(vote, undefined);
+  }
+  assert.ok(special > 0);
 });
 
 test('các trường trong cach-cuc.txt không kết thúc bằng dấu chấm', () => { for (const [id, v] of Object.entries(CACH)) for (const s of v) assert.ok(!s.endsWith('.'), `${id}: ${s}`); });

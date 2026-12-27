@@ -36,6 +36,8 @@ export function buildGraph() {
   const add = (n) => { const x = { aliases: [], school: 'both', system: 'chung', what: [], read: [], note: [], source: '', ...n }; for (const k of ['what', 'read', 'note']) x[k] = [].concat(x[k]).filter(Boolean); if (nodes.has(x.id)) dup.push(x.id); nodes.set(x.id, x); };
   const link = (a, rel, b) => { if (a && b && a !== b) edges.push([a, rel, b]); };
   for (const f of fs.readdirSync(ROOT + 'knowledge').filter((x) => x.endsWith('.md')).sort()) for (const n of parseKnowledge(fs.readFileSync(ROOT + 'knowledge/' + f, 'utf8'), 'knowledge/' + f)) add(n);
+  // Người hỏi về Điều hầu thường nói theo mùa sinh chứ không gọi tên thuật ngữ
+  nodes.get('goc.dieu_hau').aliases.push('sinh mùa đông', 'mùa đông sinh', 'sinh mùa hè', 'mùa hè sinh');
 
   // ----- Nút sinh từ dữ liệu -----
   const E = { school: 'east' };

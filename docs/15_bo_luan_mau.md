@@ -172,7 +172,7 @@ Lá số cần Tỷ Kiếp, nói theo đời thường là cần đồng đội 
 
 **Bạn đang ở khúc nào**
 
-Quãng 2021 đến 2030 có chủ đề là kiếm tiền và quản tiền. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Vận đi lên so với mười năm trước. Những thứ từng làm mãi không xong có thể tìm lại để làm. Mười năm học làm chủ đồng tiền. Hệ thống đơn giản, đều đặn sẽ thắng những cú đánh lớn. Quãng kế tiếp, 2031 đến 2040, chuyển sang giữ sức và nếp sống, ở mức pha trộn. Hai quãng không chênh nhau nhiều, nên có thể tính kế hoạch dài hơn mười năm.
+Quãng 2021 đến 2030 có chủ đề là kiếm tiền và quản tiền. Tuổi này vận nặng thường đòi buông bớt: một chức danh, một thói quen, một cách nghĩ. Buông có chọn lựa thì nhẹ hơn bị lấy đi. Vận đi lên so với mười năm trước. Những thứ từng làm mãi không xong có thể tìm lại để làm. Tiền vào ra thất thường. Giữ nợ thấp, giữ quỹ dự phòng, và nói không với lời rủ đòi quyết nhanh. Quãng kế tiếp, 2031 đến 2040, chuyển sang giữ sức và nếp sống, ở mức pha trộn. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
 
 **Nhìn mười hai cung**
 
@@ -230,7 +230,7 @@ Năm hành nuôi nhau thành vòng, nên tôi nhìn xem sức chảy tới đâu
 
 Bù lại, có một đoạn chảy tốt: từ Ấn sang Tỷ Kiếp. Học hỏi của bạn đi thẳng vào sự tự tin, học xong là dám làm.
 
-Lá số cần Tài, nói theo đời thường là cần mục tiêu cụ thể và sự thực tế. Đặt con số, ngày tháng, làm việc với khách hàng thật sẽ kéo bạn về mặt đất. Ngược lại, Ấn đã dày, nên những việc thuộc nhóm này thêm vào chỉ làm bạn mệt hơn.
+Lá số cần Quan Sát, nói theo đời thường là cần khuôn và cam kết. Một vai có trách nhiệm, một hạn chót, một người để báo cáo giúp bạn thành việc. Ngược lại, Ấn đã dày, nên những việc thuộc nhóm này thêm vào chỉ làm bạn mệt hơn.
 
 **Bạn đang ở khúc nào**
 
@@ -430,7 +430,7 @@ Lá số cần Ấn, nói theo đời thường là cần được nâng đỡ v
 
 **Bạn đang ở khúc nào**
 
-Quãng 2022 đến 2031 có chủ đề là giữ sức và nếp sống. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Vận giữ nhịp so với mười năm trước. Người ở thế này dễ sống theo quán tính, nên tự đặt một mốc để nhìn lại. Mười năm học lại cách sống: ăn, ngủ, vận động. Nhỏ mà quyết định các quãng sau. Quãng kế tiếp, 2032 đến 2041, chuyển sang ra ngoài, đi xa, đổi môi trường, ở mức thuận nhẹ. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
+Quãng 2022 đến 2031 có chủ đề là giữ sức và nếp sống. Tuổi này nên chuyển từ làm nhiều sang làm đúng. Vận vừa phải hợp để truyền nghề và sắp lại tài chính. Mười năm học lại cách sống: ăn, ngủ, vận động. Nhỏ mà quyết định các quãng sau. Quãng kế tiếp, 2032 đến 2041, chuyển sang ra ngoài, đi xa, đổi môi trường, ở mức thuận nhẹ. Vì vậy những năm cuối của quãng này hợp để chuẩn bị, chưa cần gặt.
 
 **Nhìn mười hai cung**
 
@@ -946,7 +946,7 @@ Hóa Kỵ của người kia rơi vào cung Tử Tức của bạn: chỗ hay ph
 
 **Thời điểm của hai người**
 
-Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2029, 2030 và 2031. Đó là lúc bớt quyết định lớn và nương nhau hơn.
+Trong mười năm tới chưa có năm nào cả hai cùng thuận rõ. Vì vậy hai người nên thay phiên nhau làm chỗ dựa, ai đang nhẹ thì đỡ người đang nặng. Những năm cả hai cùng nên giữ nhịp: 2029 và 2030. Đó là lúc bớt quyết định lớn và nương nhau hơn.
 
 **Phương Tây: Mạnh ở phần bền, không mặt nào yếu hẳn**
 

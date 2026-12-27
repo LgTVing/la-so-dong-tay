@@ -127,15 +127,48 @@ function strength(P, names, cmd) {
   const { E: score } = elementPower(P, names, cmd), me = canHanh(P.day.can), i = HANH.indexOf(me), mother = HANH[mod(i - 1, 5)];
   return { score, support: score[me] + score[mother], me, mother, output: HANH[mod(i + 1, 5)], wealth: HANH[mod(i + 2, 5)], officer: HANH[mod(i + 3, 5)] };
 }
-function threeViews(P, st, names) {
+// ---------- Cách cục: nguồn duy nhất ----------
+const PEERS = ['ty_kien', 'kiep_tai'], TOMBS = [1, 4, 7, 10];
+/** Cách cục Bát Tự, dừng ở bước khớp đầu tiên. threeViews, resolveUse và các lớp luận sau chỉ đọc object này. "Lộ" xét can năm, tháng, giờ. */
+export function cachCucOf(P, names) {
+  const S = D07.tam_menh_thong_hoi_core_8_shen_sha, dm = P.day.can, mb = P.month.chi, chis = new Set(names.map((n) => P[n].chi));
+  const hidden = D01.earthly_branches[mb].hidden_stems, main = hidden[0].stem_index;
+  const lo = (c) => names.some((n) => n !== 'day' && P[n].can === c), godId = (c) => tenGod(dm, c).id, peer = (c) => PEERS.includes(godId(c));
+  const heaviest = (list) => list.reduce((x, h) => (!x || h.weight > x.weight ? h : x), null)?.stem_index;
+  // Biến cách: chi tháng thuộc tam hợp đủ ba chi mà hành cục khác hành bản khí. Chỉ gắn cờ.
+  const bien = D01.branch_interactions.three_harmonies.some((t) => t.branches.includes(mb) && t.branches.every((b) => chis.has(b)) && t.element !== canHanh(main));
+  const out = (can, reason, id = godId(can) + '_cach') => ({ id, godId: godId(can), can, lo: lo(can), bien, reason });
+  // 1. Nhật Chủ Thổ sinh Tỵ, Ngọ có Ấn lộ hoặc đủ hỏa cục (quy ước app; Mậu–Ngọ theo Tử Bình Chân Thuyên chương 43)
+  if ((dm === 4 && (mb === 5 || mb === 6)) || (dm === 5 && mb === 6)) {
+    const an = [3, 2].find(lo) ?? ([2, 6, 10].every((b) => chis.has(b)) ? main : undefined);
+    if (an !== undefined) return out(an, `${CAN[dm]} sinh tháng ${CHI[mb]} ${lo(an) ? `có ${CAN[an]} lộ ở thiên can` : 'có địa chi đủ Dần, Ngọ, Tuất'}, lấy Ấn làm cách (quy ước của app)`);
+  }
+  // 2. Bốn tháng Mộ có bản khí Tỷ Kiếp: can tàng khác lộ ra thì lấy làm cách (chương 16)
+  if (peer(main) && TOMBS.includes(mb)) {
+    const c = heaviest(hidden.filter((h) => !peer(h.stem_index) && lo(h.stem_index)));
+    if (c !== undefined) return out(c, `Bản khí tháng ${CHI[mb]} cùng hành với Nhật Chủ, ${CAN[c]} tàng trong chi tháng lộ ra thiên can nên lấy làm cách`);
+  }
+  // 3–5. Dương Nhận, Kiến Lộc, Nguyệt Kiếp
+  const same = heaviest(hidden.filter((h) => peer(h.stem_index)));
+  if (S.duong_nhan_by_yang_stem[dm] === mb) return out(same, `Tháng ${CHI[mb]} là đất Dương Nhận của can ${CAN[dm]}`, 'duong_nhan_cach');
+  if (S.loc_than_by_stem[dm] === mb) return out(same, `Tháng ${CHI[mb]} là đất Lộc của can ${CAN[dm]}`, 'kien_loc_cach');
+  if (peer(main)) return out(same, `Bản khí tháng ${CHI[mb]} là ${CAN[main]}, cùng hành với Nhật Chủ`, 'nguyet_kiep_cach');
+  // 6. Tháng thường: bản khí lộ, rồi đến can tàng lộ nặng nhất không phải Tỷ Kiếp, rồi bản khí
+  if (lo(main)) return out(main, `Bản khí tháng ${CHI[mb]} là ${CAN[main]} lộ ra thiên can`);
+  const c = heaviest(hidden.filter((h) => !peer(h.stem_index) && lo(h.stem_index)));
+  if (c !== undefined) return out(c, `${CAN[c]} tàng trong chi tháng ${CHI[mb]} lộ ra thiên can nên lấy làm cách`);
+  return out(main, `Không can tàng phù hợp nào lộ ra, lấy bản khí tháng ${CHI[mb]} là ${CAN[main]}`);
+}
+
+function threeViews(P, st, names, cc) {
   const dm = P.day.can, mb = P.month.chi, hidden = D01.earthly_branches[mb].hidden_stems, out = [];
   // 1. Cách cục theo nguyệt lệnh
-  const main = tenGod(dm, hidden[0].stem_index);
+  const main = tenGod(dm, cc.can);
   const shown = hidden.filter((h) => names.some((n) => n !== 'day' && P[n].can === h.stem_index));
-  const struct = D07.tu_binh_chan_thuyen_ten_structures.find((x) => x.ten_god.startsWith(main.name_vi));
-  out.push(item('Góc 1: Cách cục (Tử Bình Chân Thuyên)', struct ? `Bản khí tháng ${CHI[mb]} là ${CAN[hidden[0].stem_index]} → ${main.name_vi}. ${struct.rule}` : `Bản khí là ${main.name_vi}`,
-    `Lấy can tàng trong chi tháng so với can ngày ${CAN[dm]}. ` + (shown.length ? `Can tàng lộ ra thiên can: ${shown.map((h) => `${CAN[h.stem_index]} (${tenGod(dm, h.stem_index).name_vi})`).join(', ')}. Có trường phái lấy can lộ làm cách.` : 'Không can tàng nào lộ ra thiên can.'),
-    ['goc.cach_cuc', struct ? 'cachcuc.' + struct.id : godRef(main)]));
+  const struct = D07.tu_binh_chan_thuyen_ten_structures.find((x) => x.id === cc.id);
+  out.push(item('Góc 1: Cách cục (Tử Bình Chân Thuyên)', `${cc.reason} → ${main.name_vi}. ${struct.rule}`,
+    `Lấy can tàng trong chi tháng so với can ngày ${CAN[dm]}. ` + (shown.length ? `Can tàng lộ ra thiên can: ${shown.map((h) => `${CAN[h.stem_index]} (${tenGod(dm, h.stem_index).name_vi})`).join(', ')}.` : 'Không can tàng nào lộ ra thiên can.'),
+    ['goc.cach_cuc', 'cachcuc.' + cc.id]));
   // 2. Phù ức
   const s = st.support, b = s < 38 ? 'thiên về nhược' : s > 48 ? 'thiên về vượng' : 'gần cân bằng';
   const dataBand = s < 42 ? 'nhược' : s > 58 ? 'vượng' : 'trung hòa';
@@ -189,7 +222,7 @@ export function calcBazi(birth, opt = {}) {
       refs: ['tru.' + n, canRef(p.can), chiRef(p.chi), g ? godRef(g) : 'bt.nhat_chu', 'truongsinh.' + slug(lifeStage(dm, p.chi)), 'napam.' + slug(na.nayin_vi)],
     };
   });
-  const st = strength(P, names, commander({ P, solar: ym.solar }, birth.utc)), views = threeViews(P, st, names), luck = luckCycles(P, birth, ym.solar);
+  const st = strength(P, names, commander({ P, solar: ym.solar }, birth.utc)), cachCuc = cachCucOf(P, names), views = threeViews(P, st, names, cachCuc), luck = luckCycles(P, birth, ym.solar);
   const list = names.map((n, i) => ({ name: TRU[i], p: P[n] }));
 
   const sections = [
@@ -200,7 +233,7 @@ export function calcBazi(birth, opt = {}) {
     { id: 'bt_thansat', title: 'Thần Sát', note: 'Nhãn phụ để tham khảo. Tám nhãn đầu luôn hiện, các nhãn bổ sung chỉ hiện khi có trong lá số.', items: shenSha(P, names) },
   ];
   if (luck) sections.push({ id: 'bt_daivan', title: 'Đại vận', note: `Đi ${luck.forward ? 'thuận' : 'nghịch'} từ trụ tháng, khởi khoảng ${luck.startAge.toFixed(1)} tuổi.`, items: luck.list.map((l) => item(`${l.from.slice(0, 4)}–${l.to.slice(0, 4)}`, `${l.pillar} · ${l.stemGod} · ${l.stage}`, `Từ ${l.from}. Khoảng cách tới tiết ${luck.anchor} quy đổi 3 ngày = 1 năm`, ['bt.dai_van', ...l.refs])) });
-  return { P, pillars, strength: st, luck, views, sections, solar: ym.solar, usedSolar, dayMaster: CAN[dm] };
+  return { P, pillars, strength: st, luck, cachCuc, views, sections, solar: ym.solar, usedSolar, dayMaster: CAN[dm] };
 }
 
 /** Lưu niên, lưu nguyệt, lưu nhật tại một ngày, đặt cạnh lá gốc. */
