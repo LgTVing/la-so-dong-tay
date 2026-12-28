@@ -7,6 +7,7 @@ import { buildReport, buildTiming, searchDays, tuviBoard, InputError } from './c
 import { readingOf } from './core/readings.js';
 import { interpret } from './luan/index.js';
 import { interpretDay } from './luan/ngay.js';
+import { compareHours, HOUR_SLOTS } from './luan/so-sanh-gio.js';
 import { westEssay } from './luan/tay.js';
 import { matchPair, TYPES as KINDS } from './luan/duyen.js';
 import { PAIRS } from './core/kieu.js';
@@ -43,8 +44,9 @@ const routes = {
   'POST /api/duyen': async (b) => { const type = b.type || 'tinh'; if (!KINDS[type]) throw new InputError('Loại quan hệ không hợp lệ'); return matchPair(buildReport(b.a || {}, optionsOf(b)), buildReport(b.b || {}, optionsOf(b)), { type, name: String(b.name || '').trim().slice(0, 30), today: nowVN() }); },
   'POST /api/reading': async (b) => readingOf(b.kind === 'time' && !b.clock ? { kind: 'time', clock: nowVN() } : b.kind === 'coins' && !b.date ? { ...b, date: nowVN() } : b.kind === 'kymon' ? { ...b, now: (({ y, m, d, h }) => ({ iso: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, h }))(nowVN()) } : b),
   'POST /api/timing': async (b) => { const rep = buildReport(b.input || {}, optionsOf(b)), t = buildTiming(rep, b.date, b.days), [y, m, d] = b.date.split('-').map(Number); return { ...t, luan: interpretDay(rep, { y, m, d }, t) }; },
+  'POST /api/compare-hours': async (b) => compareHours(b.input || {}, b.hours, { tuviSchool: optionsOf(b).tuviSchool, today: nowVN() }),
   'POST /api/days': async (b) => ({ days: searchDays(buildReport(b.input || {}), b.query || {}) }),
-  'GET /api/options': async () => ({ purposes: PURPOSES, topics: CHU_DE.map(({ id, name }) => ({ id, name })), kymon: VIEC.map(({ id, name }) => ({ id, name })), kieuPairs: PAIRS, tarot: { cards: [...CARDS.keys()], spreads: SPREADS }, today: nowVN(), nodes: kb.nodes.size, edges: +kb.db.prepare('SELECT count(*) n FROM edges').get().n }),
+  'GET /api/options': async () => ({ purposes: PURPOSES, topics: CHU_DE.map(({ id, name }) => ({ id, name })), kymon: VIEC.map(({ id, name }) => ({ id, name })), kieuPairs: PAIRS, hourSlots: HOUR_SLOTS.map(({ id, label }) => ({ id, label })), tarot: { cards: [...CARDS.keys()], spreads: SPREADS }, today: nowVN(), nodes: kb.nodes.size, edges: +kb.db.prepare('SELECT count(*) n FROM edges').get().n }),
   'POST /api/search': async (b) => { const q = String(b.q || '').slice(0, 300).trim(); if (!q) return { east: [], west: [], both: [] }; const r = await kb.search(q, { k: 10 }), f = (l) => l.map((n) => ({ id: n.id, title: n.title, system: SYSTEM_VI[n.system], what: n.what })); return { east: f(r.east), west: f(r.west), both: f(r.both) }; },
 };
 async function chat(req, res) {
