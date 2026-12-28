@@ -11,7 +11,7 @@ import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
 import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy } from '../src/luan/tuvi.js';
-import { commander, analyzeBazi } from '../src/luan/batu.js';
+import { commander, analyzeBazi, evaluateStructure, baziLinks } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
 import { makeBirth } from '../src/core/report.js';
@@ -273,4 +273,54 @@ test('câu can Điều Hầu chỉ hiện ở bt_goc, ẩn với trẻ em và c�
     if (age < 17 || a.use.special) { assert.equal(n, 0, JSON.stringify(p)); age < 17 ? kid++ : special++; } else if (age > 18) { assert.equal(n, 1, JSON.stringify(p)); shown++; }
   }
   assert.ok(kid && special && shown, [kid, special, shown].join());
+});
+
+const baziOf = (date, time) => { const rep = buildReport({ date, time, gender: 'male' }); return analyzeBazi(rep.east.systems[0].data, rep.birth); };
+const toHop = (links) => links.filter((x) => x.refs.some((r) => r.startsWith('luan.tohop.'))).map((x) => x.refs.find((r) => r.startsWith('luan.tohop.')).slice('luan.tohop.'.length));
+
+test('cách cục thành, phá, cứu: mười hai ca tính tay', () => {
+  const CASES = [
+    ['1989-07-11', '10:00', 'chinh_quan', 34.0, 'tron_nho_cuu'], ['1957-02-26', '12:00', 'chinh_quan', 38.7, 'chua_tron'],
+    ['1983-04-21', '02:00', 'that_sat', 45.1, 'chua_tron'], ['1962-09-24', '16:00', 'that_sat', 34.0, 'tron_nho_cuu'],
+    ['1993-12-25', '02:00', 'thuong_quan', 29.4, 'tron'], ['1969-01-23', '18:00', 'thuong_quan', 45.7, 'chua_tron'],
+    ['1969-06-10', '20:00', 'duong_nhan', 36.4, 'chua_tron'], ['2006-01-23', '10:00', 'chinh_quan', 43.9, 'chua_dinh'],
+    ['1989-05-10', '12:00', 'that_sat', 47.2, 'tron'], ['2006-01-14', '16:00', 'that_sat', 48.6, 'chua_tron'],
+    ['2001-06-16', undefined, 'chinh_quan', 50.0, 'tron'], ['2007-03-18', '12:00', 'thien_tai', 9.0, 'chua_dinh'],
+  ];
+  const ids = new Set(buildGraph().nodes.map((n) => n.id));
+  for (const [i, [date, time, cach, support, state]] of CASES.entries()) {
+    const a = baziOf(date, time), e = evaluateStructure(a), tag = `ca ${i + 1}`;
+    assert.deepEqual([e.cachId, a.support.toFixed(1), e.state], [cach + '_cach', support.toFixed(1), state], tag);
+    assert.deepEqual(baziLinks(a)[0], e, tag);
+    assert.ok(!baziLinks(a, true).some((x) => x.cachId), tag);
+    for (const s of strings([e.title, e.text, e.why])) { assert.doesNotMatch(s, STRONG, tag + s); assert.doesNotMatch(s, /undefined|NaN|\[object|null|\.\.| ,|\bbại\b/, tag + s); }
+    for (const r of e.refs) assert.ok(ids.has(r), tag + r);
+    if (state === 'chua_dinh') assert.deepEqual(e.cited, [], tag);
+  }
+  assert.equal(baziOf('2006-01-23', '10:00').cach.bien, true);
+  assert.equal(baziOf('2007-03-18', '12:00').use.special.type, 'tong');
+  // Ca 2: Ấn lộ nhưng đang bị hợp nên không được tính là cứu. Ca 5: Kim sinh tháng Tý dùng Quan không tính phá.
+  assert.ok(!evaluateStructure(baziOf('1957-02-26', '12:00')).cited.includes('thien_an'));
+  assert.ok(!evaluateStructure(baziOf('1993-12-25', '02:00')).cited.includes('chinh_quan'));
+  assert.deepEqual(evaluateStructure(baziOf('1989-07-11', '10:00')).cited.sort(), ['chinh_an', 'chinh_quan', 'thuong_quan']);
+  // Trẻ < 18 tuổi: interpret truyền kid=true nên ẩn kết luận cách cục ở cả links.bazi lẫn bt_quanhe.
+  const adultL = interpret(buildReport({ date: '1989-07-11', time: '10:00', gender: 'male' }), { y: 2026 });
+  assert.ok(adultL.links.bazi[0]?.cachId);
+  assert.ok(adultL.bazi.bt_quanhe.some((s) => s.title === adultL.links.bazi[0].title));
+  const kidL = interpret(buildReport({ date: '2015-07-11', time: '10:00', gender: 'male' }), { y: 2026 });
+  assert.ok(!kidL.links.bazi.some((x) => x.cachId));
+  assert.ok(!kidL.bazi.bt_quanhe.some((s) => /^Cách /.test(s.title)));
+});
+
+test('tổ hợp trùng ý với kết luận cách cục bị ẩn ngay trong baziLinks', () => {
+  const CAP = { thuc_che_sat: ['thuc_than', 'that_sat'], an_hoa_sat: ['that_sat', 'an'], quan_an: ['chinh_quan', 'chinh_an'], thuc_sinh_tai: ['thuc', 'tai'], tai_sinh_quan: ['tai', 'chinh_quan'], thuong_quan_kien_quan: ['thuong_quan', 'chinh_quan'], tai_pha_an: ['tai', 'an'], ty_doat_tai: ['ty', 'tai'], kieu_doat_thuc: ['thien_an', 'thuc_than'] };
+  const NHOM = { ty: ['ty_kien', 'kiep_tai'], thuc: ['thuc_than', 'thuong_quan'], tai: ['chinh_tai', 'thien_tai'], an: ['chinh_an', 'thien_an'] };
+  let hidden = 0;
+  for (let i = 0; i < 2000; i++) {
+    const p = person(), rep = buildReport(p), a = analyzeBazi(rep.east.systems[0].data, rep.birth), { cited } = evaluateStructure(a);
+    const all = toHop(baziLinks(a, true)), shown = toHop(baziLinks(a)), trung = (k) => CAP[k].every((m) => (NHOM[m] || [m]).some((g) => cited.includes(g)));
+    assert.deepEqual(shown, all.filter((k) => !trung(k)), JSON.stringify(p));
+    hidden += all.length - shown.length;
+  }
+  assert.ok(hidden > 0);
 });

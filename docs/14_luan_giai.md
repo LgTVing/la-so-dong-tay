@@ -25,6 +25,7 @@ flowchart TD
 3. **Ca hiếm.** Có nét Tòng hoặc Chuyên vượng thì luận theo hướng đó, kèm lời nhắc đây là chỗ dễ tranh luận.
 4. **Vận và năm.** Can 40%, chi 60%, cộng tác động của xung, hợp, hình, phục ngâm, tam hợp với từng trụ. Chi đang có hợp thì xung nhẹ còn một nửa.
 5. **Tổ hợp Thập Thần.** Chín tổ hợp, ví dụ Sát Ấn tương sinh, Thương Quan gặp Quan.
+   - **Thành, Phá, Cứu Ứng** của cách cục (`evaluateStructure()`, `src/luan/batu.js`; Tử Bình Chân Thuyên chương 9 và 39), đứng đầu `links.bazi`. Chỉ xét can lộ năm, tháng, giờ. Mỗi Cứu chỉ giải đúng một Phá, can cứu đang bị hợp thì không tính. Bốn trạng thái: `tron`, `tron_nho_cuu`, `chua_tron`, `chua_dinh` (cả cách đặc biệt và biến cách). Dày, mỏng theo mốc 24 và 11; Thất Sát chia nhánh Ấn, nhánh Thực ở mốc 48 (app đặt). Tổ hợp bị ẩn khi cả hai thành viên đã được nhắc trong kết luận (`cited`). `baziLinks(a, kid)` ẩn kết luận này khi `kid` là true.
 
 6. **Một nguồn số duy nhất.** Bảng Phân bố năm hành, góc Phù ức và lời luận cùng dùng `elementPower` trong `src/core/bazi.js`. Mốc vượng, nhược là 38 và 48.
 
