@@ -10,7 +10,7 @@ import { westEssay } from '../src/luan/tay.js';
 import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
 import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU, BO_PHU } from '../src/luan/content.js';
-import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy, thaiTueGroupOf, auxPairsOf } from '../src/luan/tuvi.js';
+import { analyzeTuVi, readPalace, yearTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy, thaiTueGroupOf, auxPairsOf } from '../src/luan/tuvi.js';
 import { commander, analyzeBazi, evaluateStructure, baziLinks } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -451,4 +451,62 @@ test('so giờ: dưới 18 ẩn cách cục; same và diffKeys so trên field, k
     for (const k of r.diffKeys) assert.ok(new Set(r.variants.map((v) => JSON.stringify(at(v, k)))).size > 1, k);
     for (const t of [...r.notes, ...HOUR_SLOTS.map((s) => s.label)]) assert.ok(!STRONG.test(t), t);
   }
+});
+
+// T3-2. Ngày dương dưới đây ứng với âm lịch 3/1/1984 (lá A) và 3/3/1984 (lá B, C).
+const T32 = { A: ['1984-02-04', '06:00', 'female', 3, 1], B: ['1984-04-03', '18:00', 'male', 3, 3], C: ['1984-04-03', '12:00', 'male', 3, 3] };
+const t32 = (k, over = {}) => {
+  const [date, time, gender, day, month] = T32[k], rep = buildReport({ date, time, gender, ...over }, { tuviSchool: 'vn' }), a = analyzeTuVi(rep.east.systems[1].data);
+  assert.deepEqual([rep.birth.lunar.day, rep.birth.lunar.month, rep.birth.lunar.year], [day, month, 1984]);
+  const year = (y) => interpret(rep, NOW, { from: y, count: 1 }).years[0], text = (y) => { const s = year(y).paras.map((p) => p.text).join(' '); assert.doesNotMatch(s, STRONG, s); assert.doesNotMatch(s, BAD, s); return s; };
+  return { a, v: (y) => yearTuVi(a, y), text };
+};
+const san = (b, id, name, stars) => ({ b, id, name, stars }), LL = /Lộc của năm gặp Lộc/, TWIN = /Kỵ của năm trùng chỗ/, FACE = /Kỵ của năm đối diện/;
+/** Điểm năm dựng lại chỉ từ các thành phần cũ, để chắc tripleHoa không cộng điểm. */
+const scoreOf = (a, v) => v.spots.reduce((s, [b, w]) => s + (w / v.spots.reduce((x, q) => x + q[1], 0)) * a.T[b], 0) + v.ev.reduce((s, e) => s + { loc: 0.7, quyen: 0.45, khoa: 0.45, ky: -0.75 }[e.k] * e.n, 0) - (v.twin ? 0.25 : v.face ? 0.12 : 0) + (v.ll ? 0.2 : 0) - 0.12 * v.satHit.length;
+
+test('T3-2: Tứ Hóa chồng ba tầng trong năm xem, ca 1 đến 7', () => {
+  const A = t32('A'), B = t32('B'), C = t32('C'), liem = ['Liêm Trinh', 'Liêm Trinh', 'Liêm Trinh'];
+  // 1. Tam Lộc: thay câu gặp Lộc, vẫn giữ câu trùng Kỵ
+  let v = A.v(2014), s = A.text(2014);
+  assert.equal(v.o.age, 31); assert.deepEqual(v.tripleHoa, { loc: san(3, 'quan_loc', 'Quan Lộc', ['Liêm Trinh', 'Phá Quân', 'Liêm Trinh']), ky: null });
+  assert.match(s, /\(Tam Lộc\)/); assert.doesNotMatch(s, /Tam Kỵ/); assert.doesNotMatch(s, LL); assert.match(s, TWIN); assert.ok(Math.abs(v.v - scoreOf(A.a, v)) < 1e-9);
+  // 2. Tam Kỵ: thay câu trùng Kỵ
+  v = B.v(2029); s = B.text(2029);
+  assert.equal(v.o.age, 46); assert.deepEqual(v.tripleHoa, { loc: null, ky: san(1, 'thien_di', 'Thiên Di', ['Thái Dương', 'Thái Âm', 'Văn Khúc']) });
+  assert.match(s, /\(Tam Kỵ\)/); assert.doesNotMatch(s, /Tam Lộc/); assert.doesNotMatch(s, TWIN); assert.doesNotMatch(s, FACE); assert.ok(Math.abs(v.v - scoreOf(B.a, v)) < 1e-9);
+  // 3. Cả hai cùng năm
+  v = A.v(2004); s = A.text(2004);
+  assert.equal(v.o.age, 21); assert.deepEqual(v.tripleHoa, { loc: san(3, 'quan_loc', 'Quan Lộc', liem), ky: san(8, 'tu_tuc', 'Tử Tức', ['Thái Dương', 'Thái Dương', 'Thái Dương']) });
+  assert.match(s, /Quan Lộc \(Tam Lộc\)/); assert.match(s, /Tử Tức \(Tam Kỵ\)/); for (const re of [LL, TWIN, FACE]) assert.doesNotMatch(s, re);
+  // 4. Lộc, Lộc, Kỵ cùng cung: không bật
+  assert.equal(A.v(2016).tripleHoa, null); assert.doesNotMatch(A.text(2016), /Tam (Lộc|Kỵ)/);
+  // 5. Thiếu giới tính: giữ câu cũ
+  const N = t32('A', { gender: undefined }); s = N.text(2014);
+  assert.equal(N.v(2014).tripleHoa, null); assert.doesNotMatch(s, /Tam (Lộc|Kỵ)/); assert.match(s, LL); assert.match(s, TWIN);
+  // 6. Dưới 18 tuổi: có dữ liệu, không có lời
+  v = C.v(1993); s = C.text(1993);
+  assert.equal(v.o.age, 10); assert.deepEqual(v.tripleHoa, { loc: san(3, 'no_boc', 'Nô Bộc', ['Liêm Trinh', 'Liêm Trinh', 'Phá Quân']), ky: null });
+  assert.doesNotMatch(s, /Tam (Lộc|Kỵ)/); assert.doesNotMatch(s.replace('Trong nghề, chỗ hai cách xem', ''), /nghề|tiền bạc|đôi lứa|cách cục/i); // "Trong nghề" là thành ngữ trong câu đối chiếu hai môn
+  // 7. Trước khi sinh
+  assert.equal(A.v(1983).o.age, 0); assert.equal(A.v(1983).tripleHoa, null);
+});
+
+test('T3-2: tự hóa hướng tâm trong câu phi hóa, ca 8 và 9', () => {
+  const phi = (k, id) => { const r = readPalace(t32(k).a, id), q = r.paras.filter((p) => p.refs.includes('tv.phi_hoa')); assert.equal(q.length, 1); assert.doesNotMatch(q[0].text, STRONG); assert.doesNotMatch(q[0].text, BAD); return { c: r.centripetal, s: q[0].text }; };
+  const ky = phi('B', 'menh'); // Tân Mùi: Văn Xương hóa Kỵ ở Sửu
+  assert.deepEqual(ky.c, { loc: false, ky: true }); assert.match(ky.s, /Hóa Kỵ bật thẳng sang cung đối là Thiên Di \(tự hóa hướng tâm\)/); assert.equal(ky.s.split('tự hóa hướng tâm').length, 2);
+  const loc = phi('A', 'phu_the'); // Quý Dậu: Phá Quân hóa Lộc ở Mão
+  assert.deepEqual(loc.c, { loc: true, ky: false }); assert.match(loc.s, /Hóa Lộc bật thẳng sang cung đối là Quan Lộc \(tự hóa hướng tâm\)/); assert.equal(loc.s.split('tự hóa hướng tâm').length, 2);
+});
+
+test('T3-2: tần suất chồng ba tầng trên 20.000 lá số không quá 5%/năm', (t) => {
+  let s = 11; const R = () => ((s = (s * 48271) % 2147483647) / 2147483647), I = (a, b) => a + Math.floor(R() * (b - a + 1)), N = 20000, n = { loc: 0, ky: 0, any: 0 };
+  for (let i = 0; i < N; i++) {
+    const year = I(1940, 2024), c = calcTuVi({ lunar: { year, month: I(1, 12), day: I(1, 30), leap: false }, h: I(0, 11), gender: R() < 0.5 ? 'male' : 'female' }, { school: 'vn' });
+    const first = c.palaces.find((p) => p.id === 'menh').daiHan[0], x = yearTuVi(analyzeTuVi(c), year + I(first, first + 89) - 1).tripleHoa; // một năm trong 9 đại hạn đầu
+    if (x) { n.any++; if (x.loc) n.loc++; if (x.ky) n.ky++; }
+  }
+  const pct = (k) => +((100 * n[k]) / N).toFixed(2); t.diagnostic(`Tam Lộc ${pct('loc')}%, Tam Kỵ ${pct('ky')}%, một trong hai ${pct('any')}%`);
+  assert.ok(pct('any') <= 5 && pct('loc') > 1 && pct('ky') > 1);
 });

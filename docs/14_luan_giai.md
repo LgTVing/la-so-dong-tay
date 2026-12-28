@@ -39,6 +39,8 @@ flowchart TD
 3. **Mười hai cung:** sao ở cung đó, độ sáng, bộ sao, Tứ Hóa, sao đi cùng, cung đối, can cung hóa sang đâu.
 4. **Mạch nối:** Mệnh và Thân, thế Mệnh Tài Quan, dòng từ Lộc tới Kỵ, điều hay để tâm, nơi sát tinh tụ.
 5. **Năm:** lưu niên đại hạn, tiểu hạn, cung có chi của năm, Tứ Hóa của năm, Lộc hoặc Kỵ trùng với lúc sinh.
+   **Chồng 3 tầng:** khi Hóa Lộc (Tam Lộc) hoặc Hóa Kỵ (Tam Kỵ) của Bản mệnh, Đại hạn và Lưu niên cùng vào một cung thì nêu riêng, thay cho câu gặp Lộc hoặc câu trùng, đối Kỵ tương ứng. Khoảng 4% số năm. Không nhận pha trộn Lộc và Kỵ. Không cộng điểm; thiếu giới tính thì không xét; người dưới 18 tuổi không hiện câu này.
+   **Tự hóa hướng tâm:** can một cung đưa Hóa Lộc hoặc Hóa Kỵ sang đúng cung đối thì câu phi hóa của cung đó nói rõ. Tự hóa tại bản cung đã có trong câu ấy.
 6. **Riêng phái Việt, chỉ ở cung Mệnh:** một đoạn về nhóm vòng Thái Tuế (bốn nhóm, mỗi nhóm khoảng 25%), thêm một câu khi tam hợp Mệnh đủ Tứ Linh (khoảng 12,5%), và tối đa hai bộ trung tinh đồng cung hoặc giáp Mệnh, theo thứ tự: Quan Phúc, Thai Tọa, Quang Quý, Long Phượng, Khốc Hư. Đã có Tứ Linh thì không nhắc lại Long Phượng. Phái thông dụng và người dưới 18 tuổi không hiện phần này; không cộng điểm cho cung.
 
 ## 4. Mức nghiêng

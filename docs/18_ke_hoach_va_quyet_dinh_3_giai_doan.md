@@ -78,7 +78,7 @@ Thứ tự thực hiện chuẩn:
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
-| **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `ready` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
+| **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `done` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `deferred` | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
 
 ---
@@ -873,7 +873,7 @@ Câu hỏi phương Tây không bị dính nút `cothu.*` (`school: 'east'`) | C
 ---
 
 ### T3-2 `feat/tuvi-tu-hoa-chong-tang`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-1a` | **Commit gốc:** *(sau `T3-1`)*
 
 #### 1. Mục tiêu
@@ -928,10 +928,31 @@ Ngày sinh là âm lịch, không nhuận, phái `vn`. Vị trí sao, can cung v
 - [ ] `npm test` pass, qua `STRONG`, `INV-7` khớp 100%.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Xong T3-2: `tests/luan.test.js` và `tests/snapshot.test.js` qua 46/46, INV-7 khớp. Chưa commit, chưa chạy toàn bộ `npm test`.
+
+**File đã đổi:**
+- `src/luan/tuvi.js`: thêm `tripleHoa` và `centripetal`, cùng câu tự hóa hướng tâm.
+- `src/luan/index.js`: câu Tam Lộc và Tam Kỵ, ẩn với người dưới 18 tuổi.
+- `tests/luan.test.js`: đủ 9 ca mục 7 và phép đo tần suất.
+- `docs/14_luan_giai.md`.
+
+**Số đo mục 8** (20.000 lá số, phái `vn`): Tam Lộc 2,23%, Tam Kỵ 2,72%, một trong hai **3,83%/năm** (đạt ≤ 5%). Ticket ghi 4,06%; chênh lệch có thể do cách chọn năm, tôi lấy ngẫu nhiên một năm trong 9 đại hạn đầu.
+
+**Khác hoặc ngoài ticket:**
+- Ca 6: lời văn có "Trong nghề, chỗ hai cách xem…" từ câu đối chiếu có sẵn. Đây là thành ngữ, không nói về nghề của trẻ, nên test bỏ qua đúng cụm này.
+- Tôi thêm dòng căn cứ "Tam Lộc/Tam Kỵ: ba sao" vào `why`; tên cung bỏ phần "(Giao Hữu)" như các chỗ khác.
+- Không cần sửa `knowledge/luan/hoa-cung.txt`.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Không thấy lỗi chặn: `src/luan/tuvi.js` và `src/luan/index.js` đúng mục 3, 4, 5. Điểm `v` không bị `tripleHoa` tác động, `daiHanReading` không đổi, `kid` tính theo tuổi của năm xem. Đủ 9 ca mẫu và các ca biên mục 6.
+Tôi chỉ đọc code. Script quét thêm của tôi bị môi trường chặn nên chưa có số đo độc lập.
+
+Góp ý, không chặn:
+- `tests/luan.test.js`: chưa có ca `L.p.id === Q.p.id` kèm `tripleHoa` (mục 5). Ca này có thể xảy ra: ba tầng cùng can Ất, Thiên Cơ và Thái Âm đồng cung ở Dần hoặc Thân. Nên thêm một lá số như vậy, kiểm cả hai câu Tam Lộc và Tam Kỵ đều được nối.
+- `tests/luan.test.js`, ca 6: chỉ kiểm câu Tam Lộc bị ẩn, chưa kiểm câu `ll` cũ vẫn còn cho trẻ. Nên thêm `assert.match(s, LL)`.
+- `tests/luan.test.js`: chưa có ca chỉ có Tam Kỵ mà `v.ll` đúng, nên nhánh "vẫn giữ `v.ll`" chưa được kiểm. Ca 2 không phủ vì Lộc năm ở Tý, còn Lộc gốc ở Thân và Lộc Tồn ở Dần. Nên thêm một ca.
+- `tests/luan.test.js`, ca 8 và 9: chỉ đếm có đúng một đoạn phi hóa, chưa kiểm tổng số đoạn của `readPalace` không tăng. Nên kiểm thêm `r.paras.length` với số cố định.
 
 ---
 

@@ -51,9 +51,9 @@ export function readPalace(a, id) {
   if (cp.text) out.push(say(cp.text + '.', [], cp.refs));
   if (p.tuan || p.triet) { const n = [p.tuan && 'Tuần', p.triet && 'Triệt'].filter(Boolean).join(' và '); out.push(say(`${n} đóng ở đây. ${from ? 'Với cung không có chính tinh, sách thường coi là giúp yên hơn, bớt bị khuấy động' : list.every(dark) ? 'Sao đang tối mà gặp Tuần Triệt thì sách hay đọc là bớt khó, có khi lại chuyển thành nét riêng' : 'Phần thuận vì vậy thường đến chậm hoặc phải đi vòng một chút'}${p.triet ? ', rõ hơn ở nửa đầu đời' : ''}.`, [], [p.tuan && 'sao.tuan', p.triet && 'sao.triet'])); }
   if (!from) out.push(say(`Đứng đối diện là cung ${nameOf(o)} với ${join(om.map((s) => s.name))}. Hai cung này soi nhau: ${CUNG_NGAN[o.id]} ${a.S[o.b].v > 0.6 ? 'thuận thì chuyện ở đây cũng được đỡ' : a.S[o.b].v < -0.2 ? 'mà rối thì chuyện ở đây cũng dễ bị kéo theo' : 'ổn hay không cũng ảnh hưởng tới chuyện ở đây'}.`, whyPalace(a, b), [cungRef(o), 'tv.tam_phuong']));
-  const fly = sihuaOf(CAN.indexOf(p.can)), to = (k) => a.c.byB[a.c.pos[fly[k]]], L = to('loc'), Q = to('ky');
-  out.push(say(`${L.b === b ? 'Can của cung đưa Hóa Lộc về chính nó, gợi khả năng tự tìm được nguồn vui ở đây' : `Can của cung đưa Hóa Lộc sang ${nameOf(L)}, nên phần ${CUNG_NGAN[id]} thường mở lối cho phần ${CUNG_NGAN[L.id]}`}. ${Q.b === b ? 'Hóa Kỵ cũng quay về chính nó, nên dễ nghĩ nhiều quanh chuyện này' : `Hóa Kỵ sang ${nameOf(Q)}, nên khi lo chuyện ${CUNG_NGAN[id]} thì dễ bận lòng tới ${CUNG_NGAN[Q.id]}`}.`, [`Can ${p.can}: ${fly.loc} hóa Lộc, ${fly.ky} hóa Kỵ`], ['tv.phi_hoa', cungRef(L), cungRef(Q)]));
-  return { id, name: nameOf(p), b, v: a.T[b], r: a.R[b], paras: out, nen: [...new Set(list.map((s) => SAO[s.name].nen))], giu: [...new Set(list.map((s) => SAO[s.name].giu))], mains: list.map((s) => s.name) };
+  const fly = sihuaOf(CAN.indexOf(p.can)), to = (k) => a.c.byB[a.c.pos[fly[k]]], L = to('loc'), Q = to('ky'), centripetal = { loc: L.b === o.b, ky: Q.b === o.b }; // tự hóa hướng tâm: can cung hóa thẳng sang cung đối
+  out.push(say(`${L.b === b ? 'Can của cung đưa Hóa Lộc về chính nó, gợi khả năng tự tìm được nguồn vui ở đây' : centripetal.loc ? `Can của cung đưa Hóa Lộc bật thẳng sang cung đối là ${nameOf(L)} (tự hóa hướng tâm), nên phần ${CUNG_NGAN[id]} mở lối cho phần ${CUNG_NGAN[L.id]} rồi dội ngược lại trên chính trục ấy` :`Can của cung đưa Hóa Lộc sang ${nameOf(L)}, nên phần ${CUNG_NGAN[id]} thường mở lối cho phần ${CUNG_NGAN[L.id]}`}. ${Q.b === b ? 'Hóa Kỵ cũng quay về chính nó, nên dễ nghĩ nhiều quanh chuyện này' : centripetal.ky ? `Hóa Kỵ bật thẳng sang cung đối là ${nameOf(Q)} (tự hóa hướng tâm), nên nỗi lo về ${CUNG_NGAN[id]} dễ chạm tới ${CUNG_NGAN[Q.id]} rồi dội ngược lại trên chính trục ấy` :`Hóa Kỵ sang ${nameOf(Q)}, nên khi lo chuyện ${CUNG_NGAN[id]} thì dễ bận lòng tới ${CUNG_NGAN[Q.id]}`}.`, [`Can ${p.can}: ${fly.loc} hóa Lộc, ${fly.ky} hóa Kỵ`], ['tv.phi_hoa', cungRef(L), cungRef(Q)]));
+  return { id, name: nameOf(p), b, v: a.T[b], r: a.R[b], paras: out, centripetal, nen: [...new Set(list.map((s) => SAO[s.name].nen))], giu: [...new Set(list.map((s) => SAO[s.name].giu))], mains: list.map((s) => s.name) };
 }
 
 /** Cung khỏe, cung mỏng và cung có chính tinh sáng nhất. Cung khỏe phải có chính tinh của mình, không chỉ nhờ cung khác đỡ. */
@@ -119,7 +119,11 @@ export function yearTuVi(a, y) {
   for (const k of Object.keys(HV)) { const t = c.pos[sh[k]], n = spots.reduce((s, [b, w]) => s + (w / tw) * near(b, t), 0) + 0.25 * near(c.menh, t); v += HV[k] * n; ev.push({ k, star: sh[k], p: c.byB[t], n }); }
   const kd = c.pos[sh.ky], twin = kd === a.kyB, face = m12(kd + 6) === a.kyB, ll = c.pos[sh.loc] === a.locB || c.pos[sh.loc] === c.pos['Lộc Tồn']; if (twin) v -= 0.25; else if (face) v -= 0.12; if (ll) v += 0.2;
   const satHit = spots.filter(([b]) => (o.palaces[b].stars || []).some((s) => ['L.Kình Dương', 'L.Đà La'].includes(s.name))); v -= 0.12 * satHit.length;
-  return { v, o, spots, ev, twin, face, ll, satHit, main: c.byB[spots[0][0]] };
+  // Tứ Hóa chồng 3 tầng (Bản mệnh, Đại hạn, Lưu niên) cùng cung, chỉ tính Lộc hoặc Kỵ; không cộng điểm
+  const dh = o.age > 0 ? c.palaces.find((p) => p.daiHan && o.age >= p.daiHan[0] && o.age <= p.daiHan[1]) : null, tiers = dh && [c.sihua, sihuaOf(CAN.indexOf(dh.can)), sh];
+  const triple = (k) => { if (!tiers) return null; const stars = tiers.map((x) => x[k]), p = c.byB[c.pos[stars[0]]]; return stars.every((s) => c.pos[s] === p.b) ? { b: p.b, id: p.id, name: nameOf(p), stars } : null; };
+  const loc3 = triple('loc'), ky3 = triple('ky'), tripleHoa = loc3 || ky3 ? { loc: loc3, ky: ky3 } : null;
+  return { v, o, spots, ev, twin, face, ll, satHit, tripleHoa, main: c.byB[spots[0][0]] };
 }
 export { SAO, HK, mainsOf, cungRef, cap, HOA };
 void CUNG; void starRef;
