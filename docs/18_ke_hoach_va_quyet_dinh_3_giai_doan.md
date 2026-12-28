@@ -75,7 +75,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
-| **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
+| **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `ready` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
@@ -635,43 +635,61 @@ Bảng luật mục 3, 12 ca mẫu và INV-4 khớp ticket. Không có lỗi ch�
 ---
 
 ### T2-3 `feat/tuvi-bo-phu-tinh-va-thai-tue`
-- **Trạng thái:** `draft`
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-1b` | **Commit gốc:** *(commit sau `T2-1`)*
 
 #### 1. Mục tiêu
 Bổ sung nét đặc trưng của Tử Vi phái Việt Nam gồm **4 nhóm Vòng Thái Tuế** (gộp Tứ Linh) và **các bộ trung tinh ghép cặp** quanh cung Mệnh, mà không làm phình bài hay lệch điểm lực cung.
 
 #### 2. Phạm vi
-- **Được sửa:** `src/luan/tuvi.js`, `src/luan/tuvan.js`, `knowledge/luan/phu-tinh.txt` *(hoặc file riêng `knowledge/luan/bo-phu-tinh.txt`)*, `src/luan/content.js`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`.
+- **Được sửa:** `src/luan/tuvi.js`, `src/luan/tuvan.js`, `knowledge/luan/phu-tinh.txt`, `knowledge/luan/bo-phu-tinh.txt`, `src/luan/content.js`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`.
 - **Cấm sửa:** `selfPower`, `T[b]`, `formOf`, `MID` (`INV-1`).
 
 #### 3. Quy tắc tính
-- **Phạm vi trường phái:** Chỉ bật ở phái Việt (`c.school === 'vn'`). Ở `thongdung`, **ẩn hẳn phần luận này** (bàn lá số vẫn hiển thị tên sao bình thường).
+- **Phạm vi trường phái & ca biên:** Chỉ bật ở phái Việt (`c?.school === 'vn'`). Khi `!c` (thiếu giờ sinh) hoặc `c.school !== 'vn'` (`thongdung`): `thaiTueGroupOf(c)` trả `null`, `auxPairsOf(c)` trả `[]`, và **ẩn hẳn phần luận này** (bàn lá số vẫn hiển thị tên sao bình thường). Với trẻ `<18 tuổi` (`kid === true`): hai hàm tính thuần vẫn trả dữ liệu nếu gọi trực tiếp, nhưng phần hiển thị (`palaceEssay` / `tuviEssay`) **ẩn hẳn** (giống cách cục Tử Vi).
 - **4 nhóm Vòng Thái Tuế tại cung Mệnh** (1 đoạn duy nhất, đúng theo mảng `THAI_TUE` trong `src/core/tuvi.js`):
-  1. `Thái Tuế – Quan Phù – Bạch Hổ`
-  2. `Thiếu Dương – Tử Phù – Phúc Đức` *(lưu ý: Thiên Không không thuộc vòng 12 sao này, luôn đồng cung Thiếu Dương)*
-  3. `Tang Môn – Tuế Phá – Điếu Khách`
-  4. `Thiếu Âm – Long Đức – Trực Phù`
-  - **Gộp Tứ Linh (`Long Trì`, `Phượng Các`, `Bạch Hổ`, `Hoa Cái`):** 3 sao Long Trì, Bạch Hổ, Hoa Cái luôn nằm trong tam hợp nhóm Thái Tuế; đọc `Bạch Hổ` từ `p.thaiTue` (không nằm trong `c.pos`). Khi đủ cả 4 sao trong tam hợp Mệnh (~1/6 lá số), nối thêm 1 câu ngay trong đoạn Vòng Thái Tuế.
+  1. `thai_tue`: `Thái Tuế – Quan Phù – Bạch Hổ`
+  2. `thieu_duong`: `Thiếu Dương – Tử Phù – Phúc Đức` *(lưu ý: Thiên Không không thuộc vòng 12 sao này, luôn đồng cung Thiếu Dương)*
+  3. `tang_mon`: `Tang Môn – Tuế Phá – Điếu Khách`
+  4. `thieu_am`: `Thiếu Âm – Long Đức – Trực Phù`
+  - **Gộp Tứ Linh (`Long Trì`, `Phượng Các`, `Bạch Hổ`, `Hoa Cái`):** 3 sao Long Trì, Bạch Hổ, Hoa Cái luôn nằm trong tam hợp nhóm Thái Tuế; đọc `Bạch Hổ` từ `p.thaiTue` (không nằm trong `c.pos`). Phượng Các chỉ vào tam hợp Thái Tuế ở năm chi âm nên Tứ Linh xuất hiện ở **~1/8 lá số (~12,5%)**. Khi đủ cả 4 sao trong tam hợp Mệnh, nối thêm đúng 1 câu ngay trong đoạn Vòng Thái Tuế.
   - Văn phong: ghi rõ đây là cách đọc của phái Việt về nền khí chất chung (mỗi nhóm chiếm ~25% dân số), không thổi phồng như nét hiếm.
-- **Bộ trung tinh ghép cặp:** Chỉ nhận **đồng cung hoặc giáp Mệnh**, hiển thị tối đa **2 bộ** (ưu tiên bộ hiếm trước sau khi đo tần suất 20.000 lá số).
-  - Các cặp hợp lệ: `Ân Quang – Thiên Quý`, `Tam Thai – Bát Tọa`, `Long Trì – Phượng Các`, `Thiên Khốc – Thiên Hư`, `Thiên Quan – Thiên Phúc`, `Quốc Ấn – Đường Phù` *(và các cặp khác sau khi kiểm toán tần suất không luôn cố định)*.
-  - **Bỏ `Thiên Hình – Thiên Riêu` và `Thai Phụ – Phong Cáo`** vì theo công thức an sao, hai cặp này luôn tam hợp nhau ở mọi lá số.
+- **Bộ trung tinh ghép cặp quanh cung Mệnh:**
+  - Định nghĩa vị trí: **đồng cung** = cả hai sao cùng ở cung Mệnh (`p[a] === me && p[b] === me`); **giáp Mệnh** = mỗi sao nằm ở một bên cung Mệnh (`(p[a] === m12(me - 1) && p[b] === m12(me + 1)) || (p[a] === m12(me + 1) && p[b] === m12(me - 1))`).
+  - **5 cặp hợp lệ, sắp theo thứ tự ưu tiên cố định** (đo trên 20.000 lá số phái `vn`, hiếm trước):
+    1. `quan_phuc`: `Thiên Quan – Thiên Phúc` (~1,7%)
+    2. `thai_toa`: `Tam Thai – Bát Tọa` (~4,0%)
+    3. `quang_quy`: `Ân Quang – Thiên Quý` (~4,1%)
+    4. `long_phuong`: `Long Trì – Phượng Các` (~4,2%)
+    5. `khoc_hu`: `Thiên Khốc – Thiên Hư` (~4,4%)
+  - **Bỏ `Quốc Ấn – Đường Phù`** (hai sao luôn cách nhau 3 cung nên 0% khớp đồng cung/giáp), **`Thiên Hình – Thiên Riêu`** và **`Thai Phụ – Phong Cáo`** (luôn tam hợp nhau ở mọi lá số).
+  - **Chống lặp Tứ Linh:** khi `thaiTueGroupOf(c)?.tuLinh === true`, loại bỏ cặp `long_phuong` khỏi `auxPairsOf(c)` để không nói Long Trì – Phượng Các hai lần.
+  - Hiển thị tối đa **2 bộ** đầu tiên theo thứ tự ưu tiên trên.
+- **Vị trí hiển thị & `refs` hợp lệ:** Hiển thị trong bài luận cung Mệnh (`palaceEssay` khi `id === 'menh' && !kid && c.school === 'vn'`): 1 đoạn cho Vòng Thái Tuế (+ câu Tứ Linh nếu có) và tối đa 1 đoạn ngắn gộp các bộ trung tinh khớp (khi có ≥ 1 bộ). Chỉ gắn `refs` có thật trong đồ thị RAG (`tv.vong_thai_tue`, `tv.phai`, `cung.menh`, và `sao.*` của các sao Tứ Linh/cặp phụ tinh; không gắn `sao.thai_tue`/`sao.bach_ho` vì đồ thị dùng nút `tv.vong_thai_tue`).
 
 #### 4. Hợp đồng dữ liệu
-Xuất hàm `thaiTueGroupOf(c)` và `auxPairsOf(c)` trả object có cấu trúc (`INV-8`).
+Xuất hàm `thaiTueGroupOf(c)` trả `null | { id, label, starAtMenh, tuLinh: boolean }` và `auxPairsOf(c)` trả mảng `[{ id, label, stars: [string, string], mode: 'dong_cung' | 'giap' }]` tối đa 2 phần tử (`INV-8`).
 
 #### 5. Chống chồng chéo
-Không lặp lại cặp sao đã nói trong `cachPara` (như Tả Hữu, Xương Khúc, Khôi Việt, Không Kiếp, Hỏa Linh — vốn đã thuộc 49 Cách cục). Không cộng điểm vào `selfPower`.
+Không lặp lại cặp sao đã nói trong `cachPara` (như Tả Hữu, Xương Khúc, Khôi Việt, Không Kiếp, Hỏa Linh — vốn đã thuộc 49 Cách cục). Không lặp `long_phuong` khi đã có câu Tứ Linh. Không cộng điểm vào `selfPower`.
 
 #### 6. Ca biên
-`school === 'thongdung'` (ẩn sạch) | `<18 tuổi` | Thiếu giờ sinh (không có Tử Vi) | `Bạch Hổ` đọc từ `p.thaiTue` thay vì `c.pos`.
+`school === 'thongdung'` (`thaiTueGroupOf` → `null`, `auxPairsOf` → `[]`, ẩn sạch) | `<18 tuổi` (ẩn khi hiển thị) | Thiếu giờ sinh (`c` là `null`/`undefined` → `null` / `[]`) | `Bạch Hổ` đọc từ `p.thaiTue` thay vì `c.pos` | Đủ Tứ Linh đồng thời Long Phượng đồng cung Mệnh (ẩn `long_phuong`).
 
 #### 7. Ca mẫu tính tay
-*(Opus 5.6 med điền ≥ 3 ca: 1 ca đủ Tứ Linh ở `vn`, 1 ca cùng ngày sinh chuyển sang `thongdung`, 1 ca có cặp Quang Quý đồng cung/giáp Mệnh.)*
+Đầu vào chung: nam, `Asia/Ho_Chi_Minh`, không tọa độ. "Giáp Mệnh" = mỗi sao ở một bên Mệnh (cung `menh − 1` và `menh + 1`). Vị trí sao đã kiểm bằng `calcTuVi`; kết luận suy từ mục 3.
+
+| Ca | Đầu vào | Vị trí | Kết quả mong đợi |
+|---|---|---|---|
+| 1. Đủ Tứ Linh | 1985-05-01 06:30, `vn` (12/3 Ất Sửu, giờ Mão) | Mệnh Sửu, tại Mệnh là Thái Tuế. Long Trì Tỵ, Phượng Các Dậu, Bạch Hổ Dậu, Hoa Cái Sửu | Nhóm 1 (`thai_tue`: Thái Tuế – Quan Phù – Bạch Hổ); Tứ Linh **có** (cả 4 trong Tỵ Dậu Sửu), thêm đúng 1 câu trong cùng đoạn; 0 bộ ghép cặp (Long Phượng chỉ tam hợp, không đồng cung/giáp) |
+| 2. Đổi phái | Như ca 1, `thongdung` | Mệnh và Tứ Linh y như ca 1 | `thaiTueGroupOf` trả `null`, `auxPairsOf` trả `[]`; không có đoạn Vòng Thái Tuế, câu Tứ Linh hay bộ ghép cặp nào; tên sao trên bàn lá số vẫn còn |
+| 3. Quang Quý đồng cung | 1985-05-28 08:30, `vn` (9/4 Ất Sửu, giờ Thìn) | Mệnh Sửu, Thái Tuế; Ân Quang Sửu, Thiên Quý Sửu; Tứ Linh như ca 1 | Nhóm 1; Tứ Linh **có**; đúng 1 bộ: `quang_quy` (Ân Quang – Thiên Quý), `dong_cung` |
+| 4. Quang Quý giáp Mệnh | 1985-05-10 18:30, `vn` (21/3 Ất Sửu, giờ Dậu) | Mệnh Mùi, Tuế Phá; Thiên Quý Ngọ, Ân Quang Thân; Tả Hữu cũng giáp Mệnh | Nhóm 3 (`tang_mon`: Tang Môn – Tuế Phá – Điếu Khách); Tứ Linh **không**; đúng 1 bộ: `quang_quy` (Ân Quang – Thiên Quý), `giap`; không nhắc lại Tả Hữu (đã ở `cachPara`) |
+| 5. Hụt Tứ Linh | 1986-02-10 08:30, `vn` (2/1 Bính Dần, giờ Thìn) | Mệnh Tuất, Bạch Hổ; Long Trì Ngọ, Hoa Cái Tuất, Phượng Các **Thân** (ngoài tam hợp Dần Ngọ Tuất) | Nhóm 1; Tứ Linh **không** (chỉ 3/4 sao); 0 bộ |
+| 6. Chạm trần 2 bộ | 1986-02-13 14:30, `vn` (5/1 Bính Dần, giờ Mùi) | Mệnh Mùi, Tử Phù; Ngọ có Ân Quang, Bát Tọa, Long Trì; Thân có Thiên Quý, Tam Thai, Phượng Các | Nhóm 2 (`thieu_duong`: Thiếu Dương – Tử Phù – Phúc Đức); Tứ Linh **không**; khớp thô 3 bộ giáp (`thai_toa`, `quang_quy`, `long_phuong`), hiển thị đúng 2 theo thứ tự ưu tiên: `thai_toa`, `quang_quy` |
 
 #### 8. Nghiệm thu
-- [ ] Đo tần suất 4 nhóm Thái Tuế (~25% mỗi nhóm), Tứ Linh (~16–17%), và từng bộ trung tinh trên 20.000 lá số.
+- [ ] Đo tần suất 4 nhóm Thái Tuế (~25% mỗi nhóm), Tứ Linh (~12,5%), và 5 bộ trung tinh trên 20.000 lá số phái `vn`.
 - [ ] `npm test` pass, qua `STRONG`, `INV-7` khớp 100%, `docs/15` tạo lại gọn gàng.
 
 #### 9. Sonnet báo lại
