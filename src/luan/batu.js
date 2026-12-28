@@ -16,7 +16,7 @@ export function analyzeBazi(bz, birth) {
     : say(`${CAN[P[a].can]} ở trụ ${TRU[a]} và ${CAN[P[b].can]} ở trụ ${TRU[b]} hợp nhau mà chưa hóa, giống hai người mải giữ nhau nên mỗi bên bớt phần sức`, [`Hợp mà ${withDm ? 'có Nhật Chủ tham gia' : support ? 'có can bên cạnh cản' : 'tháng sinh không nâng hành hóa'}, tính còn 60% lực`], ['quanhe.ngu_hop'])));
   const share = Object.fromEntries(Object.entries(el).map(([g, h]) => [g, E[h]])), support = share.ty + share.an, G = (id) => god[id] || 0;
   const root = names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === me)), monthRel = mod(HANH.indexOf(chiHanh(P.month.chi)) - i0, 5);
-  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, notes, binds, birth };
+  const a = { P, names, dm, me, el, groupOf, E, share, god: G, gods: god, support, root, monthRel, cmd, notes, binds, birth, cach: bz.cachCuc };
   a.dieuHau = dieuHauOf(a, bz.views.monthly || bz.views.seasonal); a.use = resolveUse(a, bz); return a;
 }
 
@@ -96,9 +96,92 @@ export function baziPortrait(a, bz) {
   out.push(say(`${u.special ? `${u.special.text}. Đây là trường hợp ít gặp và dễ tranh luận, nên xem như một hướng để tham khảo` : u.agree >= 2 ? `Ba góc nhìn cổ điển khá gần nhau và cùng nghiêng về hành ${u.top}` : `Ba góc nhìn cổ điển chưa trùng nhau. Cộng lại thì nghiêng về hành ${u.top}, nhưng độ chắc chỉ ở mức vừa`}. Hành ${u.top} ứng với nhóm ${GROUP[a.groupOf(u.top)]} của bạn${u.second ? `, kế đó là ${u.second} (${GROUP[a.groupOf(u.second)]})` : ''}${u.avoid.length ? `. Hành nên bớt thêm vào là ${join(u.avoid)}` : ''}.`, u.views.map((v) => `${v.name}: ${v.text}`), ['bt.dung_than', hr(u.top), ...u.views.flatMap((v) => v.refs)]));
   return out;
 }
-/** Các mạch nối giữa Thập Thần và giữa các trụ. */
-export function baziLinks(a) {
-  const g = a.god, s = a.share, out = [], C = BT.to_hop, T = (id, ok, refs, why) => ok && out.push({ title: C[id][0], ...say(C[id][1] + '.', why, [...refs, 'luan.tohop.' + id]) }), sum = (...x) => x.reduce((t, k) => t + g(k), 0), pc = (n, v) => `${n} ${v.toFixed(0)}%`;
+// Thành, Phá, Cứu Ứng của cách cục Nguyệt Lệnh (Tử Bình Chân Thuyên chương 9 và 39). Dày, mỏng theo mốc 24/11 như flowOf; thân vượng là trợ lực trên 48.
+const NHOM = { ty: ['ty_kien', 'kiep_tai'], thuc: ['thuc_than', 'thuong_quan'], tai: ['chinh_tai', 'thien_tai'], quan: ['chinh_quan', 'that_sat'], an: ['chinh_an', 'thien_an'] };
+const TEN_CACH = { duong_nhan_cach: 'Dương Nhận', kien_loc_cach: 'Kiến Lộc', nguyet_kiep_cach: 'Nguyệt Kiếp' };
+/** Trả danh sách Thành đã khớp và từng Phá kèm Cứu tương ứng. Chỉ xét can lộ (năm, tháng, giờ). */
+function thanhPhaOf(a) {
+  const { P, share: s, support, cach } = a, lo = a.names.filter((n) => n !== 'day').map((n) => ({ n, id: tenGod(a.dm, P[n].can).id, bound: a.binds.some((b) => b.a === n || b.b === n) }));
+  const of = (k) => lo.filter((x) => (NHOM[k] || [k]).includes(x.id)), has = (k) => of(k).length > 0, free = (k) => of(k).some((x) => !x.bound), tied = (k) => has(k) && !free(k);
+  // Cặp can lộ kề nhau duy nhất là năm và tháng.
+  const ke = (x, y) => of(x).flatMap((p) => of(y).filter((q) => [p.n, q.n].sort().join() === 'month,year').map((q) => [p, q]))[0];
+  const ids = (...k) => k.flatMap((x) => of(x).map((y) => y.id)), thanh = [], pha = [];
+  const T = (ok, label, ...k) => ok && thanh.push({ label, gods: ids(...k) });
+  /** cuu: danh sách [khớp, lời, ...nhóm thần]; chỉ giải đúng Phá này. */
+  const X = (ok, label, k, ...cuu) => { if (!ok) return; const c = cuu.find((x) => x[0]); pha.push({ label, gods: ids(...k), cuu: c ? { label: c[1], gods: ids(...c.slice(2)) } : null }); };
+  const vuong = support > 48, mb = P.month.chi, id = cach.id.replace(/_cach$/, '');
+  if (id === 'chinh_quan') {
+    const xung = a.names.filter((n) => n !== 'month' && branchRelations(mb, P[n].chi).some((r) => r.id === 'luc_xung'));
+    const giai = ['month', ...xung].some((t) => a.names.some((n) => n !== t && branchRelations(P[t].chi, P[n].chi).some((r) => ['luc_hop', 'tam_hop'].includes(r.id))));
+    T((has('tai') || has('an')) && !xung.length, 'Tài hoặc Ấn lộ, chi tháng không bị xung', 'tai', 'an');
+    X(has('thuong_quan'), 'Thương Quan lộ', ['thuong_quan'], [free('an'), 'Ấn lộ', 'an']);
+    X(xung.length, 'chi tháng bị xung', [], [giai, 'có hợp giải xung']);
+    X(of('chinh_quan').some((x) => x.bound), 'Chính Quan lộ bị hợp', ['chinh_quan']);
+  } else if (NHOM.tai.includes(id)) {
+    T(has('chinh_quan'), 'Chính Quan lộ', 'chinh_quan');
+    T(has('thuc') && vuong, 'Thực Thương lộ khi thân vượng', 'thuc');
+    T(has('an') && !ke('tai', 'an'), 'Ấn lộ không kề Tài', 'an');
+    X(has('ty') && s.tai <= 11, 'Tỷ Kiếp lộ khi Tài mỏng', ['ty'], [free('thuc') || free('chinh_quan'), 'Thực Thương hoặc Chính Quan lộ', 'thuc', 'chinh_quan']);
+    X(has('that_sat'), 'Thất Sát lộ', ['that_sat'], [free('thuc_than'), 'Thực Thần lộ', 'thuc_than'], [tied('that_sat'), 'Thất Sát bị hợp', 'that_sat']);
+  } else if (NHOM.an.includes(id)) {
+    T(has('quan') && s.an < 24, 'Quan Sát lộ khi Ấn không dày', 'quan');
+    T(has('thuc') && vuong, 'Thực Thương lộ khi thân vượng', 'thuc');
+    X(has('tai') && s.an <= 11, 'Tài lộ khi Ấn mỏng', ['tai'], [free('ty'), 'Tỷ Kiếp lộ', 'ty'], [tied('tai'), 'Tài bị hợp', 'tai']);
+    X(has('that_sat') && vuong && s.an >= 24, 'Thất Sát lộ khi thân vượng và Ấn dày', ['that_sat']);
+  } else if (id === 'thuc_than') {
+    T(has('tai'), 'Tài lộ', 'tai');
+    T(has('that_sat') && has('an') && !has('tai'), 'Thất Sát và Ấn cùng lộ', 'that_sat', 'an');
+    X(has('thien_an'), 'Thiên Ấn lộ', ['thien_an'], [free('that_sat') || free('tai'), 'Thất Sát hoặc Tài lộ', 'that_sat', 'tai']);
+    X(has('tai') && has('that_sat'), 'Tài và Thất Sát cùng lộ', ['tai', 'that_sat'], [tied('that_sat'), 'Thất Sát bị hợp', 'that_sat']);
+  } else if (id === 'that_sat' && support < 48 && has('an')) { // Nhánh Ấn (chương 39, mốc 48 do app đặt)
+    const k = ke('tai', 'an');
+    T(!k, 'Ấn lộ không bị Tài lộ kề bên', 'an');
+    X(k, 'Tài lộ kề Ấn', ['tai', 'an'], [free('ty'), 'Tỷ Kiếp lộ', 'ty'], [k?.[0].bound, 'Tài bị hợp', 'tai']);
+  } else if (id === 'that_sat') { // Nhánh Thực
+    T(has('thuc_than') && support >= 48, 'Thực Thần lộ, Nhật Chủ đủ sức', 'thuc_than');
+    X(has('tai') && !has('thuc_than'), 'Tài lộ mà không có Thực Thần lộ', ['tai']);
+    X(has('thuc_than') && has('an'), 'Thực Thần và Ấn cùng lộ', ['thuc_than', 'an'], [free('tai'), 'Tài lộ chế Ấn', 'tai']);
+  } else if (id === 'thuong_quan') {
+    const goc = a.names.some((n) => D01.earthly_branches[P[n].chi].hidden_stems.some((h) => canHanh(h.stem_index) === a.el.an));
+    const mong = has('an') && s.thuc <= 11 && vuong, muaDong = a.me === 'Kim' && (mb === 11 || mb === 0); // Kim sinh tháng Hợi, Tý được dùng Quan
+    T(has('tai') && !has('that_sat'), 'Tài lộ, không có Thất Sát lộ', 'tai');
+    T(has('an') && goc && s.thuc >= 24, 'Ấn lộ có gốc khi Thương Quan dày', 'an');
+    T(has('that_sat') && !has('tai'), 'Thất Sát lộ, không có Tài lộ', 'that_sat');
+    X(has('chinh_quan') && !muaDong, 'Chính Quan lộ', ['chinh_quan'], [free('tai') && !ke('thuong_quan', 'chinh_quan'), 'Tài lộ làm cầu nối', 'tai'], [free('an') && !mong, 'Ấn lộ chế Thương Quan', 'an']);
+    X(has('tai') && has('that_sat'), 'Tài và Thất Sát cùng lộ', ['tai', 'that_sat'], [tied('that_sat'), 'Thất Sát bị hợp', 'that_sat']);
+    X(mong, 'Ấn lộ khi Thương Quan mỏng và thân vượng', ['an']);
+  } else if (id === 'duong_nhan') {
+    T(has('quan') && (has('tai') || has('an')) && !has('thuong_quan'), 'Quan Sát lộ đi cùng Tài hoặc Ấn, không có Thương Quan lộ', 'quan', 'tai', 'an');
+    X(!has('quan'), 'không có Quan Sát lộ', []);
+    X(has('quan') && has('thuc'), 'Quan Sát lộ gặp Thực Thương lộ', ['quan', 'thuc'], [free('an') && s.an >= 24, 'Ấn lộ và dày', 'an']);
+  } else if (id === 'kien_loc' || id === 'nguyet_kiep') {
+    T(has('chinh_quan') && (has('tai') || has('an')), 'Chính Quan đi cùng Tài hoặc Ấn', 'chinh_quan', 'tai', 'an');
+    T(has('tai') && has('thuc'), 'Tài đi cùng Thực Thương', 'tai', 'thuc');
+    T(has('that_sat') && has('thuc_than'), 'Thất Sát đi cùng Thực Thần', 'that_sat', 'thuc_than');
+    X(!has('tai') && !has('chinh_quan') && has('that_sat') && has('an'), 'không có Tài, Chính Quan lộ mà lộ Thất Sát và Ấn', ['that_sat', 'an']);
+    X(has('chinh_quan') && has('thuong_quan'), 'Chính Quan lộ gặp Thương Quan lộ', ['chinh_quan', 'thuong_quan'], [tied('thuong_quan'), 'Thương Quan bị hợp', 'thuong_quan']);
+    X(has('tai') && has('that_sat'), 'Tài lộ gặp Thất Sát lộ', ['tai', 'that_sat'], [tied('that_sat'), 'Thất Sát bị hợp', 'that_sat']);
+  }
+  return { thanh, pha };
+}
+/** Cách cục thành, phá hay được cứu. cited là các Thập Thần đã nêu trong kết luận. */
+export function evaluateStructure(a) {
+  const c = a.cach, skip = a.use.special ? 'Lá số có nét cách đặc biệt, bảng thành phá thông thường không áp dụng' : c.bien ? 'Chi tháng nằm trong một cục đủ ba chi khác hành bản khí, cách dễ đổi nên chưa xét' : null;
+  const { thanh, pha } = skip ? { thanh: [], pha: [] } : thanhPhaOf(a);
+  const state = pha.length ? (pha.every((p) => p.cuu) ? 'tron_nho_cuu' : 'chua_tron') : thanh.length ? 'tron' : 'chua_dinh';
+  const used = pha.length ? pha.flatMap((p) => [...p.gods, ...(p.cuu?.gods || [])]) : thanh.flatMap((t) => t.gods);
+  const cited = [...new Set(state === 'chua_dinh' ? [] : [...(TEN_CACH[c.id] ? [] : [c.godId]), ...used])];
+  const ten = TEN_CACH[c.id] || tenGod(a.dm, c.can).name_vi, [nhan, loi] = BT.thanh_pha[state];
+  const why = skip ? [skip] : pha.length ? pha.map((p) => `Chỗ vướng: ${p.label}. ${p.cuu ? `Được gỡ: ${p.cuu.label}` : 'Chưa thấy can lộ nào gỡ được'}`) : thanh.length ? thanh.map((t) => `Điểm thành: ${t.label}`) : ['Thiên can lộ không khớp điều kiện thành hay phá nào trong bảng'];
+  const chiTiet = pha.length || thanh.length ? ` ${why.join('. ')}.` : '';
+  return { cachId: c.id, state, cited, title: `Cách ${ten}: ${nhan}`, ...say(`${loi}.${chiTiet}`, why, ['cachcuc.' + c.id, ...cited.map((g) => 'than.' + g)]) };
+}
+/** Hai thành viên của từng tổ hợp: mã Thập Thần hoặc mã nhóm. Cả hai đã được cách cục nhắc tới thì ẩn tổ hợp. */
+const CAP = { thuc_che_sat: ['thuc_than', 'that_sat'], an_hoa_sat: ['that_sat', 'an'], quan_an: ['chinh_quan', 'chinh_an'], thuc_sinh_tai: ['thuc', 'tai'], tai_sinh_quan: ['tai', 'chinh_quan'], thuong_quan_kien_quan: ['thuong_quan', 'chinh_quan'], tai_pha_an: ['tai', 'an'], ty_doat_tai: ['ty', 'tai'], kieu_doat_thuc: ['thien_an', 'thuc_than'] };
+/** Các mạch nối giữa Thập Thần và giữa các trụ. Kết luận cách cục đứng đầu; kid thì ẩn nó và giữ nguyên tổ hợp. */
+export function baziLinks(a, kid = false) {
+  const cach = kid ? null : evaluateStructure(a), da = (k) => !!cach && (NHOM[k] || [k]).some((x) => cach.cited.includes(x));
+  const g = a.god, s = a.share, out = cach ? [cach] : [], C = BT.to_hop, T = (id, ok, refs, why) => ok && !CAP[id].every(da) && out.push({ title: C[id][0], ...say(C[id][1] + '.', why, [...refs, 'luan.tohop.' + id]) }), pc = (n, v) => `${n} ${v.toFixed(0)}%`;
   T('thuc_che_sat', g('that_sat') >= 8 && g('thuc_than') >= 8, ['than.thuc_than', 'than.that_sat'], [`${pc('Thực Thần', g('thuc_than'))}, ${pc('Thất Sát', g('that_sat'))}`]);
   T('an_hoa_sat', g('that_sat') >= 8 && s.an >= 10, ['than.that_sat', 'than.chinh_an'], [`${pc('Thất Sát', g('that_sat'))}, ${pc('Ấn', s.an)}`]);
   T('quan_an', g('chinh_quan') >= 8 && g('chinh_an') >= 8, ['than.chinh_quan', 'than.chinh_an'], [`${pc('Chính Quan', g('chinh_quan'))}, ${pc('Chính Ấn', g('chinh_an'))}`]);
@@ -108,7 +191,6 @@ export function baziLinks(a) {
   T('tai_pha_an', s.tai >= 20 && s.an >= 4 && s.an <= 15, ['than.chinh_tai', 'than.chinh_an'], [`${pc('Tài', s.tai)}, ${pc('Ấn', s.an)}`]);
   T('ty_doat_tai', s.ty >= 30 && s.tai >= 4 && s.tai <= 18, ['than.kiep_tai', 'than.chinh_tai'], [`${pc('Tỷ Kiếp', s.ty)}, ${pc('Tài', s.tai)}`]);
   T('kieu_doat_thuc', g('thien_an') >= 10 && g('thuc_than') >= 6, ['than.thien_an', 'than.thuc_than'], [`${pc('Thiên Ấn', g('thien_an'))}, ${pc('Thực Thần', g('thuc_than'))}`]);
-  void sum;
   const seen = new Set(); for (let i = 0; i < a.names.length; i++) for (let j = i + 1; j < a.names.length; j++) {
     const [m, n] = [a.names[i], a.names[j]], gap = j - i - 1, near = gap === 0 ? '' : gap === 1 ? ', hai trụ cách nhau nên nhẹ hơn' : ', hai trụ ở xa nhau nên khá nhẹ', rel = branchRelations(a.P[m].chi, a.P[n].chi).filter((r) => BT.quan_he[r.id])[0]; if (!rel) continue; const [x, y] = BT.quan_he[rel.id], key = m + n; if (seen.has(key)) continue; seen.add(key);
     out.push({ title: `Trụ ${TRU[m]} và trụ ${TRU[n]}: ${rel.name.replace(/ \(.*/, '')}`, ...say(`Phần ${BT.tru[m][1]} và phần ${BT.tru[n][1]} có sự ${x}${near}. ${y.charAt(0).toUpperCase() + y.slice(1)}.`, [`${CHI[a.P[m].chi]} và ${CHI[a.P[n].chi]}: ${rel.name}`], ['quanhe.' + rel.id, 'tru.' + m, 'tru.' + n]) });

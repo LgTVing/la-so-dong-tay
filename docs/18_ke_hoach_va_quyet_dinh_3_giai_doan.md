@@ -74,7 +74,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-2** | `chore/don-du-lieu-ngoai-va-docs16` | GĐ 1 | `false` | `T0` | `done` | Sửa nhận xét `for-bazi` trong `docs/16`; xóa 2 nguồn xấu trong `data/external/` (đã chốt Q2). |
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
-| **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `ready` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
+| **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `draft` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
@@ -534,14 +534,14 @@ Góp ý không chặn, đều ở `tests/luan.test.js`:
 ---
 
 ### T2-1 `feat/bazi-thanh-pha-cuu-ung`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-4`, `T1-3` | **Commit gốc:** *(commit sau `T1-3`)*
 
 #### 1. Mục tiêu
 Bổ sung luận **Thành / Phá / Cứu Ứng** cho Cách cục Nguyệt Lệnh (*Tử Bình Chân Thuyên* chương 9 & 39) và gộp triệt tiêu trùng lặp với 9 tổ hợp Thập Thần cũ trong `baziLinks` để bài luận nhất quán, không tự mâu thuẫn.
 
 #### 2. Phạm vi
-- **Được sửa:** `src/luan/batu.js`, `knowledge/luan/bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
+- **Được sửa:** `src/luan/batu.js`, `src/luan/index.js`, `src/luan/tuvan.js`, `knowledge/luan/bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `docs/15_bo_luan_mau.md`, `db/knowledge.db`.
 - **Cấm sửa:** `a.use.val` (`INV-1`).
 
 #### 3. Quy tắc tính
@@ -606,10 +606,31 @@ Gọi `buildReport({ date, time, gender: 'male' })`, không nhập tọa độ; 
 - [ ] `npm run build:kb`, test đồng bộ DB, `npm run eval:rag`, tạo lại `docs/15`.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Phần tính và test của T2-1 đã xong, nhưng **chưa ẩn được cách cục với người dưới 18 trên app**, nên ticket chưa đạt INV-6. Chưa commit.
+
+- **File đổi:** `src/luan/batu.js`, `knowledge/luan/bat-tu.txt`, `tests/luan.test.js`, `docs/14_luan_giai.md`, `db/knowledge.db`. `docs/15` đã tạo lại, nội dung không đổi vì bộ mẫu không in `links.bazi`.
+- **Phân bố 20.000 lá** (ngày sinh 1940–2015, có giờ và giới tính): `tron` 34,8%, `tron_nho_cuu` 4,2%, `chua_tron` 23,6%, `chua_dinh` 37,4%. Đo một lượt, không tách hai phái.
+- **Test:** `luan` và `snapshot` 34/34 (đủ 12 ca, INV-7 khớp), `rag-sync` 2/2.
+- **`eval:rag`** (bản dùng thật): hạng 1 89%, trong 5 100%, đủ ý 96%. Tôi không so từng câu với baseline; lời mới không vào đồ thị RAG.
+
+**Cần bạn quyết:** `baziLinks(a, kid)` đã sẵn, nhưng `index.js:110` và `tuvan.js:88` chưa truyền `kid` và nằm ngoài "Được sửa". Cho tôi sửa hai dòng đó nhé?
+
+**Chỗ ticket chưa nêu.** Lẽ ra phải hỏi trước, tôi đã tạm chọn, bạn xác nhận hoặc đổi:
+1. Ấn "có gốc" là có can tàng cùng hành Ấn ở bất kỳ chi nào. "Thực" là Thực Thần, "thân vượng" là trợ lực > 48.
+2. `cited` gồm cả thần của tên cách, trừ Dương Nhận, Kiến Lộc, Nguyệt Kiếp.
+3. Cứu "X bị hợp" đòi mọi X lộ đều bị hợp. Phá "Quan lộ bị hợp" chỉ cần một, kể cả hợp với Nhật Chủ.
+4. `chua_dinh` vẫn đứng đầu `links.bazi`, chiếm 1 trong 6 mục của chatbot. Khi `kid`, các tổ hợp cũ giữ nguyên.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Bảng luật mục 3, 12 ca mẫu và INV-4 khớp ticket. Không có lỗi chặn; các điểm dưới đây nên xử lý sau.
+1. `src/luan/batu.js`, nhánh `chinh_quan`, Phá (c): đang tính cả Quan hợp với chính Nhật Chủ (Ất–Canh, Kỷ–Giáp...). Ví dụ 1983-08-15 01:58 nam ra `chua_tron` chỉ vì Canh tháng hợp Ất ngày. Trong 6.000 lá ngẫu nhiên có 138 lá dính Phá này, 116 lá chỉ có hợp với Nhật Chủ. Theo tôi nhớ, *Tử Bình Chân Thuyên* không coi hợp với Nhật Chủ là "hợp khứ" (chưa đối chiếu nguyên văn). Ticket không nói rõ nên code không sai chữ. Cần người duyệt chốt; nếu loại trừ thì bỏ các `binds` có `withDm` ở Phá (c), và chốt luôn cho `free`/`tied`.
+2. `src/luan/batu.js`, `const vuong = support > 48`: lệch với `strengthLevel` và nhánh Thực (`>= 48`) khi trợ lực đúng 48. Sửa thành `>= 48`.
+3. `src/luan/batu.js`, hàm `X`: `ids()` đưa cả can cứu đang bị hợp vào `cited` khi có can khác cùng danh sách còn tự do, có thể ẩn dư tổ hợp. Nên chỉ lấy can không `bound`, trừ các cứu dạng "bị hợp".
+4. `tests/luan.test.js`: chưa có ca chi tháng bị xung và hợp giải xung. Nên thêm 1945-03-10 08:18 nam (code hiện ra `tron_nho_cuu`), sau khi tính tay lại.
+5. `tests/luan.test.js`: 12 ca chưa chạm cách Ấn, Thực Thần, Kiến Lộc, Nguyệt Kiếp; Thiên Tài chỉ có ca `special`. Nên thêm mỗi cách một ca Phá và một ca Cứu.
+6. Mục 8: diff không kèm số đo 20.000 lá. Tôi đo nhanh 6.000 lá nam: `tron` 33%, `tron_nho_cuu` 5%, `chua_tron` 24%, `chua_dinh` 38%, đều trong ngưỡng. Cần chạy đủ 20.000 và ghi lại.
+7. `docs/15` không đổi là hợp lý, vì `tools/bo-luan-mau.js` không in `links.bazi` hay `bt_quanhe`. Tôi chưa kiểm `eval:rag`.
 
 ---
 

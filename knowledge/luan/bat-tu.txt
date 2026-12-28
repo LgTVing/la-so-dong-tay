@@ -72,6 +72,11 @@ thuong_quan_kien_quan|Thương Quan gặp Quan|Muốn khác biệt (Thương Qua
 tai_pha_an|Tài phá Ấn|Chuyện tiền (Tài) lấn chuyện học và sự yên (Ấn). Dễ bỏ dở việc học vì mưu sinh, hoặc bận quá mà quên nghỉ
 ty_doat_tai|Tỷ Kiếp tranh Tài|Bạn bè và sự hào phóng (Tỷ Kiếp) dễ làm tiền (Tài) tản ra. Tiền bạc với người thân nên rõ ràng
 kieu_doat_thuc|Kiêu đoạt Thực|Nghĩ quá nhiều (Thiên Ấn) làm nghẹn sự thoải mái và sáng tạo (Thực Thần). Nên làm trước rồi chỉnh sau
+# thanh_pha
+tron|trọn|Cách lấy từ tháng sinh có đủ điều kiện đi kèm, nên nét của cách này dễ phát huy một cách mạch lạc
+tron_nho_cuu|trọn nhờ có cứu|Cách lấy từ tháng sinh có chỗ vướng, nhưng trong lá số có yếu tố gỡ đúng chỗ đó, nên vẫn dùng được
+chua_tron|chưa trọn|Cách lấy từ tháng sinh còn chỗ vướng chưa được gỡ, nên nét của cách này thường cần thời gian và công bồi đắp
+chua_dinh|chưa định|Chưa đủ căn cứ để nói cách lấy từ tháng sinh đã thành hay còn vướng, nên chỉ xem như một nét tham khảo
 # tru
 year|gốc gác, ông bà và những năm đầu đời|gốc gác gia đình
 month|cha mẹ, anh em và môi trường làm việc|cha mẹ, công việc
