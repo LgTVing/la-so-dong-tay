@@ -77,7 +77,7 @@ Thứ tự thực hiện chuẩn:
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
-| **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
+| **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `ready` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `done` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `deferred` | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
 
@@ -831,24 +831,27 @@ Góp ý, không bắt buộc:
 ---
 
 ### T3-1 `feat/rag-co-thu-co-dich-y`
-- **Trạng thái:** `draft`
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(sau GĐ 2)*
 
 #### 1. Mục tiêu
 Nạp bộ nhỏ (~40–80 đoạn tinh tuyển) nguyên văn cổ thư kèm nguồn gốc và bản dịch ý trung tính vào Graph RAG để chatbot trích dẫn sâu hơn mà không làm loãng kết quả tìm kiếm hiện tại.
 
 #### 2. Phạm vi
-- **Được sửa:** `knowledge/dong-co-thu.md` *(mới)*, `src/rag/graph.js`, `src/rag/search.js` *(áp giảm điểm cho tiền tố `cothu.` giống `luan.` tại dòng 62)*, `tests/rag-eval.js`, `db/knowledge.db`.
+- **Được sửa:** `knowledge/dong-co-thu.md`, `src/rag/graph.js`, `src/rag/search.js`, `tests/rag-eval.js`, `tests/rag-sync.test.js`, `db/knowledge.db`.
 - **Cấm sửa:** `src/core/`, `src/luan/`.
 
 #### 3. Quy tắc tính
-- **Nguồn duy nhất:** `data/external/classics/wikisource/` và `data/external/classics/kanripo-sanming-tonghui/` *(kiểm tra kỹ điều khoản giấy phép Kanripo trước khi trích)*. Không trích `for-bazi` hay `renhuai/lib/classics`.
-- Dùng tiền tố mã `cothu.*`, giảm trọng số trong `search.js:62` tương tự `luan.*` để không đè nút khái niệm gốc.
-- **Viết trước 8–10 câu hỏi cổ thư** trong `tests/rag-eval.js` trước khi nạp dữ liệu.
+- **Nguồn duy nhất:** 5 bộ cổ thư phạm vi công cộng trong `data/external/classics/wikisource/` (*Trích Thiên Tủy*, *Uyên Hải Tử Bình*, *Tam Mệnh Thông Hội*, *Tử Vi Đẩu Số Toàn Thư*, *Mai Hoa Dịch Số*) và `data/external/classics/kanripo-sanming-tonghui/` (ưu tiên Wikisource vì có URL `https://zh.wikisource.org/wiki/...` rõ ràng). Mọi câu Hán văn bắt buộc chép đúng từ file nguồn, không bịa theo trí nhớ. Không trích `for-bazi` hay `renhuai/lib/classics`.
+- **Cú pháp `.md` trong `parseKnowledge` (`src/rag/graph.js`):** hỗ trợ thêm dòng `Nguyên văn:` (gán vào `cur.quote`) và `Nguồn:` (ghi đè `cur.source`). Gắn cạnh `ghi_trong` từ nút `cothu.*` sang nút `book.*` tương ứng nếu nút `book.*` tồn tại.
+- **Tiền tố & giảm điểm (`src/rag/search.js:62`):** dùng mã `cothu.<sach>.<chu_de>` (`school: east`), áp giảm điểm `0.5 * v` khi `!linked.has(id)` tương tự `luan.` để không đè nút khái niệm gốc.
+- **Alias bắt buộc:** mỗi nút `cothu.*` phải có alias tiếng Việt gắn tên sách + chủ đề (vd. `trích thiên tủy trung hòa`) **và** alias theo từng vế Hán văn ngắn (để dán Hán văn khớp entity/FTS, vd. `既識中和之正理`). **Cấm** đặt alias trùng thuật ngữ gốc đứng riêng (như `Nhật Chủ`, `Hóa Kỵ`, `Dụng Thần`, `Thất Sát`, `mùa đông sinh`).
+- **Quy mô:** nạp khoảng **40–50 đoạn tinh tuyển** trải đều 5 bộ sách (bao gồm đủ 9 nút cho A1–A9).
+- **Viết trước 9 câu hỏi cổ thư (A1–A9)** trong `tests/rag-eval.js` (tách báo cáo riêng phần 46 câu cũ và phần cổ thư mới hoặc thêm test kiểm chứng 46 câu cũ + A1–A9 + B1–B3).
 - Mỗi đoạn dịch ý phải qua `STRONG`, và **nguyên văn Hán văn được duyệt tay từng câu** (loại câu hù dọa chết chóc, khắc vợ/chồng, bệnh tật).
 
 #### 4. Hợp đồng dữ liệu
-Node format chuẩn `knowledge/*.md`, có `quote` (Hán văn) + `what`/`read` (dịch ý) + `source` (URL Wikisource/Kanripo cụ thể).
+Node format chuẩn `knowledge/*.md`, có `Nguyên văn:` (`quote`, Hán văn chép đúng từ file nguồn) + dịch ý (`what`/`read`, qua `STRONG`) + `Nguồn:` (`source`, URL Wikisource/Kanripo cụ thể).
 
 #### 5. Chống chồng chéo
 Không lặp lại 10 bài thơ thiên can *Trích Thiên Tủy* vốn đã nạp vào nút `can.*` từ `nhat-chu-mua.txt`.
@@ -858,6 +861,38 @@ Câu hỏi phương Tây không bị dính nút `cothu.*` (`school: 'east'`) | C
 
 #### 7. Ca mẫu tính tay
 8–10 câu hỏi eval mới + kiểm tra không câu nào trong 46 câu eval cũ bị tụt hạng.
+
+Đo bằng cấu hình "+ đồ thị (bản dùng thật)", `chart = null`. "Đạt" = mã mong đợi nằm trong 5 hạng đầu của `all` (đúng thước `h5` của `tests/rag-eval.js`). Ticket không dùng lá số nên không có vị trí sao/trụ để kiểm.
+
+**A. Chín câu eval cổ thư mới** (thêm vào `CASES`; đạt ≥ 90% của 9 câu nghĩa là phải đúng cả 9). Cột Hán văn chỉ là câu dự kiến, ghi theo trí nhớ, **chưa đối chiếu nguồn và chưa duyệt tay**; khi nạp phải chép từ file nguồn.
+
+| # | Đầu vào | Mã mong đợi | Hán văn dự kiến |
+|---|---|---|---|
+| A1 | nguyên văn Trích Thiên Tủy nói gì về trung hòa | `cothu.ttt.trung_hoa` | 既識中和之正理，而於五行之妙，有全能焉 |
+| A2 | Trích Thiên Tủy bàn về suy vượng câu gốc là gì | `cothu.ttt.suy_vuong` | 能知衰旺之真機，其於三命之奧，思過半矣 |
+| A3 | nguyên văn Trích Thiên Tủy về nguyệt lệnh đề cương | `cothu.ttt.nguyet_lenh` | 月令乃提綱之府，譬之宅也 |
+| A4 | Trích Thiên Tủy nói gì về hàn noãn | `cothu.ttt.han_noan` | 天道有寒暖，發育萬物 |
+| A5 | Uyên Hải Tử Bình lấy ngày làm chủ câu gốc là gì | `cothu.uhtb.nhat_vi_chu` | 以日為主 |
+| A6 | Tam Mệnh Thông Hội kể nguồn gốc nạp âm thế nào | `cothu.tmth.nap_am` | 昔者黃帝將甲子分輕重而配成六十 |
+| A7 | Tử Vi Đẩu Số Toàn Thư nguyên văn về mệnh thân hạn | `cothu.tvdstt.menh_than_han` | 命好身好限好 |
+| A8 | nguyên văn Mai Hoa Dịch Số về thể dụng | `cothu.mhds.the_dung` | 體用云者 |
+| A9 | 既識中和之正理 *(dán thẳng Hán văn)* | `cothu.ttt.trung_hoa` | như A1 |
+
+Trước khi nạp, cả 9 câu đều trượt vì chưa có nút `cothu.*`. Ở A1–A8 nút `book.*` được đứng trên `cothu.*`, không tính là lỗi.
+
+**B. Câu chặn** (không tính vào 90%):
+
+| # | Đầu vào | Mong đợi |
+|---|---|---|
+| B1 | góc vuông giữa Mặt Trăng và Sao Thổ nghĩa là gì | `schools = ['west']`; `all` không có mã `cothu.*` nào |
+| B2 | nguyên văn bài thơ Trích Thiên Tủy về Giáp mộc | hạng 1 vẫn là `can.giap`; không có nút `cothu.*` nào chứa lại bài thơ thiên can (mục 5) |
+| B3 | Nhật Chủ là gì | hạng 1 vẫn là `bt.nhat_chu`, không bị `cothu.uhtb.nhat_vi_chu` đè |
+
+**C. Giảm điểm (tính tay).** Với `v/top = 1`, trước bước đồ thị: nút `cothu.*` không được gọi tên = 0,5 × 1 × 0,5 = **0,25**; được gọi đúng tên (`w = 1`) = 0,5 + 1 = **1,5**, không bị giảm.
+
+**D. 46 câu cũ.** Hạng nền đo ngày 2026-12-28, trước khi nạp: 41 câu hạng 1; 4 câu hạng 2 ("tại sao app khác ra trụ giờ khác", "tôi sinh lúc 11 giờ rưỡi đêm thì tính ngày nào", "góc vuông trong bản đồ sao", "hai bên nói trái nhau thì tin ai"); 1 câu hạng 5 ("cung mệnh không có sao chính thì sao"). Mong đợi sau khi nạp: hạng từng câu không lớn hơn hạng nền. Câu hạng 5 tụt một bậc là thành trượt.
+
+**E. Văn phong (`STRONG`).** "Hiểu được lẽ trung hòa thì nắm được cách ngũ hành vận hành." → qua. "Người xưa chắc chắn sẽ giàu khi gặp cách này." → bị chặn.
 
 #### 8. Nghiệm thu
 - [ ] `npm run build:kb`, test đồng bộ DB pass.
