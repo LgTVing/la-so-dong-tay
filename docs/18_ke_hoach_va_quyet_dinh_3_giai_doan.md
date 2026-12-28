@@ -78,7 +78,7 @@ Thứ tự thực hiện chuẩn:
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
-| **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
+| **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `ready` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `deferred` | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
 
 ---
@@ -873,7 +873,7 @@ Câu hỏi phương Tây không bị dính nút `cothu.*` (`school: 'east'`) | C
 ---
 
 ### T3-2 `feat/tuvi-tu-hoa-chong-tang`
-- **Trạng thái:** `draft`
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-1a` | **Commit gốc:** *(sau `T3-1`)*
 
 #### 1. Mục tiêu
@@ -888,20 +888,40 @@ Bổ sung hai tín hiệu Phi tinh Tứ Hóa có độ hiếm cao: **tự hóa h
   - Tự hóa hướng tâm (can cung `A` phi Lộc hoặc Kỵ sang đúng cung đối `m12(A+6)`): mỗi cung ~8,31% (Lộc) / ~8,23% (Kỵ); tại cung Mệnh 16,28%; ít nhất 1 cung trong lá số 94,57%.
   - Chồng 3 tầng cùng cung (Bản mệnh × Đại hạn × Lưu niên): **Tam Lộc 2,13%/năm**, **Tam Kỵ 2,81%/năm**, hợp **Tam Lộc hoặc Tam Kỵ = 4,06%/năm** (≤ 5%/năm). Nhánh Lộc–Kỵ pha trộn 3 tầng lên tới 11,71%/năm (tổng 15,20% > 5%).
 - **Bỏ tự hóa ly tâm** (tại bản cung) vì `readPalace` (`src/luan/tuvi.js:55`) đã nói sẵn.
-- **Tự hóa hướng tâm:** can cung `A` phi Hóa Lộc hoặc Hóa Kỵ rơi đúng vào cung đối diện `m12(A + 6)`. Diễn đạt gọn ngay trong câu phi hóa sẵn có của `readPalace` (không thêm đoạn riêng để tránh làm phình bài vì 94,6% lá số có ít nhất 1 cung).
-- **Chồng 3 tầng cùng cung (năm xem):** Lưu niên trùng can năm sinh xảy ra đúng 10% số năm nên chồng 2 tầng sẽ quá phổ biến (> 8%). Chỉ bật khi **cả 3 tầng Bản mệnh + Đại hạn + Lưu niên** cùng đưa **Hóa Lộc (Tam Lộc, 2,13%/năm)** hoặc cùng đưa **Hóa Kỵ (Tam Kỵ, 2,81%/năm)** vào cùng 1 cung (tổng **4,06%/năm ≤ 5%/năm**; **bỏ nhánh Lộc–Kỵ pha trộn** vì 11,71%/năm vượt trần 5%). Đại hạn của năm `y` là cung có `p.daiHan && age >= p.daiHan[0] && age <= p.daiHan[1]` (với `age = o.age`, giống `yearOverlay`).
+- **Tự hóa hướng tâm:** can cung `A` phi Hóa Lộc hoặc Hóa Kỵ rơi đúng vào cung đối diện `m12(A + 6)`. Viết nhánh riêng ngay trong câu phi hóa sẵn có của `readPalace` (không tăng số đoạn) để nêu rõ nét **tự hóa hướng tâm** (tương tác bật thẳng sang cung đối và dội ngược lại chính trục đó), đồng thời trả thêm field cấu trúc `centripetal: { loc: boolean, ky: boolean }` từ `readPalace` (`INV-8`).
+- **Chồng 3 tầng cùng cung (năm xem):** Lưu niên trùng can năm sinh xảy ra đúng 10% số năm nên chồng 2 tầng sẽ quá phổ biến (> 8%). Chỉ bật khi **cả 3 tầng Bản mệnh + Đại hạn + Lưu niên** cùng đưa **Hóa Lộc (Tam Lộc, 2,13%/năm)** hoặc cùng đưa **Hóa Kỵ (Tam Kỵ, 2,81%/năm)** vào cùng 1 cung (tổng **4,06%/năm ≤ 5%/năm**; **bỏ nhánh Lộc–Kỵ pha trộn** vì 11,71%/năm vượt trần 5%). Đại hạn của năm `y` là cung có `p.daiHan && age >= p.daiHan[0] && age <= p.daiHan[1]` (với `age = o.age`, giống `yearOverlay`). Khi thiếu giới tính (không có `p.daiHan`) hoặc năm trước khi sinh (`age <= 0`), trả `tripleHoa: null`.
+- **Dưới 18 tuổi (`kid === true`, `INV-6`):** `yearTuVi` vẫn trả dữ liệu `tripleHoa` đầy đủ, nhưng trong `yearLuan` (`src/luan/index.js`) **ẩn câu Tam Lộc / Tam Kỵ** khi `kid === true` (không đưa lời luận biến động mạnh hoặc nội dung người lớn vào bài của trẻ).
 
 #### 4. Hợp đồng dữ liệu
-Trả thêm field cấu trúc `tripleHoa` từ `yearTuVi(a, y)` (không đổi `v`).
+- `yearTuVi(a, y)` trả thêm `tripleHoa`: `null` nếu không có tầng nào đủ 3, hoặc `{ loc: null | { b, id, name, stars: [string, string, string] }, ky: null | { b, id, name, stars: [string, string, string] } }` (chứa được cả Tam Lộc lẫn Tam Kỵ cùng năm; `stars` theo thứ tự Bản mệnh, Đại hạn, Lưu niên; không đổi `v`).
+- `readPalace(a, id)` trả thêm `centripetal: { loc: boolean, ky: boolean }`.
 
 #### 5. Chống chồng chéo
-Khi `tripleHoa` kích hoạt, **thay thế** câu `twin/face/ll` cũ ở `src/luan/index.js:67` để không nói lặp 2 tầng rồi nói tiếp 3 tầng.
+Thay thế độc lập theo từng loại hóa trong `src/luan/index.js:67`:
+- Có `v.tripleHoa?.loc` (và `!kid`) → câu Tam Lộc **thay cho** câu `v.ll`, vẫn giữ `v.twin`/`v.face` nếu không có Tam Kỵ.
+- Có `v.tripleHoa?.ky` (và `!kid`) → câu Tam Kỵ **thay cho** câu `v.twin`/`v.face`, vẫn giữ `v.ll` nếu không có Tam Lộc.
+- Có cả hai (ca 3) → nêu cả Tam Lộc lẫn Tam Kỵ, thay cả `v.ll` và `v.twin`/`v.face`.
+- Trường hợp `L.p.id === Q.p.id`: vẫn nối câu Tam Lộc / Tam Kỵ nếu `tripleHoa` kích hoạt (và `!kid`).
 
 #### 6. Ca biên
-`<18 tuổi` | Thiếu giới tính (không có đại hạn → bỏ qua chồng 3 tầng) | Năm trước khi sinh.
+`<18 tuổi` (dữ liệu vẫn có `tripleHoa`, ẩn câu 3 tầng trong `yearLuan`) | Thiếu giới tính (không có đại hạn → `tripleHoa: null`) | Năm trước khi sinh (`tripleHoa: null`, không lỗi) | Có cả Tam Lộc và Tam Kỵ cùng năm.
 
 #### 7. Ca mẫu tính tay
-*(Opus 5.6 med điền ≥ 3 ca sau khi có bảng đo tần suất.)*
+Ngày sinh là âm lịch, không nhuận, phái `vn`. Vị trí sao, can cung và đại hạn đã kiểm bằng node; kết luận suy từ mục 3 và 5. Ba tầng ghi theo thứ tự Bản mệnh / Đại hạn / Lưu niên.
+
+**Lá số A:** nữ, 3/1/1984 (Giáp Tý), giờ Mão. Hỏa Lục Cục, Mệnh tại Hợi. **Lá số B:** nam, 3/3/1984, giờ Dậu. Thổ Ngũ Cục, Mệnh tại Mùi. **Lá số C:** nam, 3/3/1984, giờ Ngọ. Hỏa Lục Cục, Mệnh tại Tuất.
+
+| Ca | Đầu vào | Ba tầng | Kết quả mong đợi |
+|---|---|---|---|
+| 1. Tam Lộc | A, năm 2014, 31 tuổi mụ, đại hạn Phu Thê (Quý Dậu, 26–35) | Can Giáp / Quý / Giáp. Lộc: Liêm Trinh / Phá Quân / Liêm Trinh, đều ở Quan Lộc (Mão). Kỵ: Thân / Mùi / Thân | Có Tam Lộc tại Quan Lộc, không có Tam Kỵ. Câu Tam Lộc thay câu `ll`, vẫn giữ câu `twin` (năm này không có Tam Kỵ). `v` không đổi |
+| 2. Tam Kỵ, ba can khác nhau | B, năm 2029, 46 tuổi mụ, đại hạn Quan Lộc (Ất Hợi, 45–54) | Can Giáp / Ất / Kỷ. Kỵ: Thái Dương / Thái Âm / Văn Khúc, đều ở Thiên Di (Sửu). Lộc: Thân / Mão / Tý | Có Tam Kỵ tại Thiên Di, không có Tam Lộc. Câu 3 tầng thay câu `twin`. `v` không đổi |
+| 3. Cả hai cùng năm | A, năm 2004, 21 tuổi mụ, đại hạn Huynh Đệ (Giáp Tuất, 16–25) | Can Giáp / Giáp / Giáp. Lộc: Liêm Trinh ở Quan Lộc (Mão). Kỵ: Thái Dương ở Tử Tức (Thân) | Có cả Tam Lộc tại Quan Lộc lẫn Tam Kỵ tại Tử Tức; không được làm mất một bên |
+| 4. Pha trộn, không bật | A, năm 2016, 33 tuổi mụ, đại hạn Phu Thê (Quý Dậu) | Can Giáp / Quý / Bính. Tại Quan Lộc (Mão): Lộc Liêm Trinh / Lộc Phá Quân / **Kỵ** Liêm Trinh | Không có `tripleHoa` |
+| 5. Thiếu giới tính | Như ca 1 nhưng không có giới tính | Không có đại hạn, chỉ còn hai tầng Lộc ở Mão | Không có `tripleHoa`; câu `twin/ll` cũ giữ nguyên |
+| 6. Dưới 18 tuổi | C, năm 1993, 10 tuổi mụ, đại hạn Mệnh (Giáp Tuất, 6–15) | Can Giáp / Giáp / Quý. Lộc: Liêm Trinh / Liêm Trinh / Phá Quân, đều ở Nô Bộc (Mão) | Dữ liệu có Tam Lộc tại Nô Bộc; lời văn theo `INV-6`, không lộ nghề, tiền, đôi lứa, cách cục |
+| 7. Trước khi sinh | A, năm 1983, tuổi mụ 0 | Không có đại hạn | Không có `tripleHoa`, không lỗi |
+| 8. Tự hóa hướng tâm Kỵ | B, cung Mệnh (Tân Mùi) | Can Tân: Văn Xương hóa Kỵ ở Sửu = `m12(7 + 6)`; Cự Môn hóa Lộc ở Mão | Hướng tâm Kỵ sang Thiên Di, không có hướng tâm Lộc. Nói gọn trong câu phi hóa của `readPalace`, số đoạn không tăng |
+| 9. Tự hóa hướng tâm Lộc | A, cung Phu Thê (Quý Dậu) | Can Quý: Phá Quân hóa Lộc ở Mão = `m12(9 + 6)`; Tham Lang hóa Kỵ ở Mùi | Hướng tâm Lộc sang Quan Lộc, không có hướng tâm Kỵ. Số đoạn không tăng |
 
 #### 8. Nghiệm thu
 - [ ] Tần suất chồng 3 tầng đo trên 20.000 lá số ≤ 5%/năm.
