@@ -14,7 +14,8 @@ import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy, thaiTue
 import { commander, analyzeBazi, evaluateStructure, baziLinks } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
-import { makeBirth } from '../src/core/report.js';
+import { makeBirth, InputError } from '../src/core/report.js';
+import { compareHours, HOUR_SLOTS } from '../src/luan/so-sanh-gio.js';
 
 let seed = 7; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647), int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pad = (n) => String(n).padStart(2, '0');
 const person = (y0 = 1940, y1 = 2024) => ({ date: `${int(y0, y1)}-${pad(int(1, 12))}-${pad(int(1, 28))}`, time: `${pad(int(0, 23))}:${pad(int(0, 59))}`, gender: rnd() < 0.5 ? 'male' : 'female' });
@@ -377,4 +378,77 @@ test('vòng Thái Tuế, Tứ Linh, bộ trung tinh: tần suất trên 20.000 l
   for (const k of ['thai_tue', 'thieu_duong', 'tang_mon', 'thieu_am']) gan(k, 25, 2);
   gan('tu_linh', 12.5, 1.5); gan('quan_phuc', 1.7, 0.7); gan('thai_toa', 4, 1); gan('quang_quy', 4.1, 1); gan('long_phuong', 4.2, 1); gan('khoc_hu', 4.4, 1);
   t.diagnostic(Object.keys(n).sort().map((k) => `${k}=${pct(k).toFixed(1)}`).join(' '));
+});
+
+// ---------- T2-2: so sánh giờ sinh ----------
+const soGio = (date, hours, extra = {}, today = { y: 2026, m: 12, d: 28 }) => compareHours({ date, gender: 'male', ...extra }, hours, { tuviSchool: 'vn', today });
+const gon = (v) => [v.minuteRange.from, v.minuteRange.to, v.pillars.hour, v.menh, v.menhMains.join(', '), v.luckStartRange?.from, v.luckStartRange?.to];
+
+test('so giờ: 13 khung phủ kín ngày, khung nào cũng chạy', () => {
+  assert.equal(HOUR_SLOTS.length, 13);
+  assert.deepEqual(HOUR_SLOTS.map((s) => s.id), ['ty_som', 'suu', 'dan', 'mao', 'thin', 'ty', 'ngo', 'mui', 'than', 'dau', 'tuat', 'hoi', 'ty_muon']);
+  let next = 0; for (const s of HOUR_SLOTS) { assert.equal(s.from, next, s.id); next = s.to + 1; }
+  assert.equal(next, 1440);
+  for (const s of HOUR_SLOTS) assert.ok(soGio('1990-05-15', [s.id]).variants.length >= 1, s.id);
+});
+
+test('so giờ: ca 1, ba canh sáng ngày thường', () => {
+  const r = soGio('1990-05-15', ['mao', 'thin', 'ty']);
+  assert.deepEqual([r.same.year, r.same.month, r.same.day, r.same.dayMaster, r.same.useTop, r.same.luckDir], ['Canh Ngọ', 'Tân Tỵ', 'Canh Thìn', 'Canh', 'Thủy', 'thuận']);
+  assert.deepEqual([r.same.lunar.day, r.same.lunar.month, r.same.lunar.year], [21, 4, 1990]);
+  assert.deepEqual(r.variants.map(gon), [
+    ['05:00', '06:59', 'Kỷ Mão', 'Dần', 'Liêm Trinh', '1997-09-07', '1997-09-17'],
+    ['07:00', '08:59', 'Canh Thìn', 'Sửu', 'Thiên Cơ', '1997-08-28', '1997-09-07'],
+    ['09:00', '10:59', 'Tân Tỵ', 'Tý', 'Phá Quân', '1997-08-18', '1997-08-28'],
+  ]);
+});
+
+test('so giờ: ca 2, sát Lập Xuân tách 2 biến thể trong cùng 1 canh', () => {
+  const r = soGio('1987-02-04', ['than']);
+  assert.deepEqual([r.same.day, r.same.hour, r.same.dayMaster], ['Giáp Thân', 'Nhâm Thân', 'Giáp']);
+  assert.deepEqual([r.same.lunar.day, r.same.lunar.month, r.same.lunar.year, r.same.menh, r.same.menhMains], [7, 1, 1987, 'Ngọ', ['Thất Sát']]);
+  assert.deepEqual(r.variants.map((v) => [v.slot, v.minuteRange.from, v.minuteRange.to, v.pillars.year, v.pillars.month, v.useTop, v.luckDir, v.firstLuck, v.luckStartRange.from, v.luckStartRange.to]), [
+    ['than', '15:00', '15:51', 'Bính Dần', 'Tân Sửu', 'Thủy', 'thuận', 'Nhâm Dần', '1987-02-04', '1987-02-08'],
+    ['than', '15:52', '16:59', 'Đinh Mão', 'Nhâm Dần', 'Hỏa', 'nghịch', 'Tân Sửu', '1987-02-04', '1987-02-10'],
+  ]);
+});
+
+test('so giờ: ca 3, Tý sớm và Tý muộn không gộp', () => {
+  const r = soGio('1990-05-15', ['ty_som', 'ty_muon']);
+  assert.deepEqual([r.same.year, r.same.month, r.same.menh, r.same.useTop], ['Canh Ngọ', 'Tân Tỵ', 'Tỵ', 'Thủy']);
+  for (const k of ['day', 'dayMaster', 'hour', 'menhMains']) assert.ok(!(k in r.same) && r.diffKeys.includes(k), k);
+  assert.deepEqual(r.variants.map((v) => [v.minuteRange.from, v.minuteRange.to, v.pillars.day, v.pillars.hour, v.lunar.day, v.lunar.month, v.menhMains.join(', '), v.luckStartRange.from, v.luckStartRange.to]), [
+    ['00:00', '00:59', 'Canh Thìn', 'Bính Tý', 21, 4, 'Thiên Lương', '1997-10-07', '1997-10-12'],
+    ['23:00', '23:59', 'Tân Tỵ', 'Mậu Tý', 22, 4, 'Vũ Khúc, Phá Quân', '1997-06-14', '1997-06-19'],
+  ]);
+});
+
+test('so giờ: ca 4, giờ mặt trời thật lệch canh đồng hồ', () => {
+  const r = soGio('1990-11-03', ['thin'], { lat: 21.03, lng: 105.85 });
+  assert.deepEqual([r.same.year, r.same.month, r.same.day, r.same.useTop, r.same.menh, r.same.menhMains], ['Canh Ngọ', 'Bính Tuất', 'Nhâm Thân', 'Kim', 'Ngọ', ['Tử Vi']]);
+  assert.deepEqual(r.variants.map((v) => [v.minuteRange.from, v.minuteRange.to, v.solarRange.from, v.solarRange.to, v.pillars.hour, v.luckStartRange.from, v.luckStartRange.to]), [
+    ['07:00', '08:40', '07:19', '08:59', 'Giáp Thìn', '1992-05-18', '1992-05-26'],
+    ['08:41', '08:59', '09:00', '09:18', 'Ất Tỵ', '1992-05-16', '1992-05-17'],
+  ]);
+});
+
+test('so giờ: ca 5, đầu vào biên và thiếu giới tính', () => {
+  for (const hours of [['ty_som', 'suu', 'dan', 'mao', 'thin'], [], ['khong_co'], undefined]) assert.throws(() => soGio('1990-05-15', hours), InputError);
+  assert.equal(soGio('1990-05-15', ['mao', 'mao', 'thin', 'ty', 'dan']).variants.length, 4);
+  const r = soGio('1990-05-15', ['mao', 'thin', 'ty'], { gender: undefined });
+  assert.deepEqual(r.variants.map((v) => [v.pillars.hour, v.menh, v.menhMains.join(', ')]), [['Kỷ Mão', 'Dần', 'Liêm Trinh'], ['Canh Thìn', 'Sửu', 'Thiên Cơ'], ['Tân Tỵ', 'Tý', 'Phá Quân']]);
+  for (const v of r.variants) assert.deepEqual([v.luckDir, v.firstLuck, v.luckStartRange], [null, null, null]);
+  for (const k of ['luckDir', 'firstLuck']) assert.ok(!(k in r.same) && !r.diffKeys.includes(k), k);
+});
+
+test('so giờ: dưới 18 ẩn cách cục; same và diffKeys so trên field, không so văn bản', () => {
+  const hours = ['mao', 'thin', 'ty', 'ngo'], young = soGio('2015-05-15', hours), grown = soGio('2015-05-15', hours, {}, { y: 2040, m: 1, d: 1 });
+  assert.ok(young.variants.every((v) => v.cach === null) && !('cach' in young.same) && !young.diffKeys.includes('cach'));
+  assert.ok(grown.variants.some((v) => v.cach?.id && v.cach.name));
+  for (const r of [young, grown, soGio('1987-02-04', ['than'], { gender: undefined })]) {
+    const at = (v, k) => (k in v.pillars ? v.pillars[k] : v[k]);
+    for (const [k, x] of Object.entries(r.same)) for (const v of r.variants) assert.deepEqual(at(v, k), x, k);
+    for (const k of r.diffKeys) assert.ok(new Set(r.variants.map((v) => JSON.stringify(at(v, k)))).size > 1, k);
+    for (const t of [...r.notes, ...HOUR_SLOTS.map((s) => s.label)]) assert.ok(!STRONG.test(t), t);
+  }
 });

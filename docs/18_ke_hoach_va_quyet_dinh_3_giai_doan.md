@@ -76,7 +76,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
-| **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `ready` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
+| **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `draft` *(có gate)* | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
@@ -724,7 +724,7 @@ Góp ý nhỏ, không bắt buộc:
 ---
 
 ### T2-2 `feat/so-sanh-gio-sinh`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-3` | **Commit gốc:** *(commit sau `T2-3`)*
 
 #### 1. Mục tiêu
@@ -801,10 +801,32 @@ Mọi ca dùng `gender: 'male'`, `tuviSchool: 'vn'`, không nhập `timezone`; c
 - [ ] `INV-7` khớp tuyệt đối 100%.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+T2-2 đã làm xong phần code và test. `tests/luan.test.js` cùng `tests/snapshot.test.js` pass 43/43, fail 0. Tôi chưa chạy toàn bộ `npm test`.
+
+**File đã đổi:** `src/luan/so-sanh-gio.js` (mới), `web/so-sanh-gio.js` (mới), `src/server.js`, `web/app.js`, `web/style.css`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
+
+**Nghiệm thu mục 8:**
+- Đủ 13 khung. Ngày 1987-02-04, canh Thân tách thành 2 biến thể (15:00–15:51 và 15:52–16:59).
+- Ca 1–5 khớp bảng, và có test kiểm `same`/`diffKeys` trên field, không so văn bản.
+- INV-7: ảnh chụp số khớp.
+
+**Chỗ khác ticket hoặc ticket chưa nêu (báo nếu muốn đổi):**
+- Dùng `measure` thay cho `interpret`, vì `interpret` không trả `use.top` dạng field (INV-8).
+- Khóa bằng `null` ở mọi biến thể (`cach` khi dưới 18, đại vận khi thiếu giới tính) không nằm trong `same` lẫn `diffKeys`.
+- `lunar` trả dạng object; `menhEmpty` chỉ có khi bằng `true`.
+- Thêm `hourSlots` vào `GET /api/options`. Mục "So giờ sinh" nằm ở Phương Đông, mượn biểu tượng của "Xem theo ngày".
+
+**Chưa kiểm:** route và giao diện chưa chạy thật, vì lệnh bật server cần được cấp quyền. Mới kiểm cú pháp JS.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Không có lỗi chặn. Tôi chạy thêm 80 ngày × 2 khung (cả 2 phái, có và không tọa độ), lấy mẫu 2.103 phút trong các đoạn. Dụng thần, Mệnh, Nhật Chủ và khoảng khởi vận khớp lõi 100%.
+Mục 3, 6 và 7 đủ ca. `cach` chọn đúng như `src/luan/index.js:98`. Diff không sửa hàm tính điểm nào thuộc INV-1/INV-7.
+
+Góp ý, không bắt buộc:
+- `tests/luan.test.js`: không có test nào nhắm riêng vào bước gộp hai đoạn chỉ khác `commanderCan`. Nên thêm một ngày có can cầm lệnh đổi giữa canh, kiểm ra đúng 1 biến thể, `minuteRange` phủ trọn canh và `luckStartRange` nối đủ hai đầu.
+- `tests/luan.test.js`: test dưới 18 tuổi chưa kiểm `notes` có ghi chú ẩn cách cục. Nên so `young.notes.length` với `grown.notes.length`, và thêm ca đúng ngày tròn 18 tuổi.
+- `src/luan/so-sanh-gio.js`: dùng `measure` thay cho `interpret` như mục 3 ghi. Kết quả không đổi vì `interpret` cũng lấy số từ `measure`, lại nhẹ hơn. Nên sửa câu chữ trong ticket cho khớp.
 
 ---
 

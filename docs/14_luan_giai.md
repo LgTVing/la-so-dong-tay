@@ -99,6 +99,15 @@ Phần này do app tự suy luận từ các phép tính ở trên, không tríc
 - Có người dưới 18 tuổi thì app chỉ xem theo hướng bạn bè, gia đình.
 - Thông tin người thứ hai không được lưu vào máy.
 
+### So sánh giờ sinh
+
+`src/luan/so-sanh-gio.js`, route `POST /api/compare-hours`, mục "So giờ sinh". Dành cho người chỉ nhớ khoảng giờ sinh: đặt 1 đến 4 khung cạnh nhau, không đoán hay chọn giờ thay người dùng.
+
+- 13 khung (`HOUR_SLOTS`): Tý sớm (00:00–00:59) và Tý muộn (23:00–23:59) tách riêng vì khác trụ ngày.
+- Mỗi khung được quét từng phút theo khóa (bốn trụ, can cầm lệnh, ngày âm, chi giờ Tử Vi) để bắt ranh tiết khí và giờ mặt trời thật. Hai đoạn liền nhau hiển thị y hệt thì gộp lại.
+- `same` và `diffKeys` so trên field có cấu trúc, không so văn bản. Mốc khởi đại vận là một khoảng vì trôi theo từng phút sinh.
+- Thiếu giới tính thì không có chiều và mốc đại vận. Dưới 18 tuổi thì ẩn cách cục.
+
 ## 6. Quy tắc lời văn
 
 - Dùng "thường", "dễ", "có thể", "gợi". Danh sách từ bị cấm nằm ở `STRONG` trong `src/luan/content.js`.
