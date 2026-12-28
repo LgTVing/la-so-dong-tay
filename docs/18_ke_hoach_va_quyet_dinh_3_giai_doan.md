@@ -79,7 +79,7 @@ Thứ tự thực hiện chuẩn:
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
-| **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `draft` *(có gate)* | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
+| **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `deferred` | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
 
 ---
 
@@ -884,9 +884,12 @@ Bổ sung hai tín hiệu Phi tinh Tứ Hóa có độ hiếm cao: **tự hóa h
 - **Cấm sửa:** `yearTuVi` score (`v`), `daiHanReading` score (`v`), `data/14_nguong_luan.json` (`INV-1`).
 
 #### 3. Quy tắc tính
+- **Bảng đo tần suất thực tế (20.000 lá số × năm xem, phái `vn`):**
+  - Tự hóa hướng tâm (can cung `A` phi Lộc hoặc Kỵ sang đúng cung đối `m12(A+6)`): mỗi cung ~8,31% (Lộc) / ~8,23% (Kỵ); tại cung Mệnh 16,28%; ít nhất 1 cung trong lá số 94,57%.
+  - Chồng 3 tầng cùng cung (Bản mệnh × Đại hạn × Lưu niên): **Tam Lộc 2,13%/năm**, **Tam Kỵ 2,81%/năm**, hợp **Tam Lộc hoặc Tam Kỵ = 4,06%/năm** (≤ 5%/năm). Nhánh Lộc–Kỵ pha trộn 3 tầng lên tới 11,71%/năm (tổng 15,20% > 5%).
 - **Bỏ tự hóa ly tâm** (tại bản cung) vì `readPalace` (`src/luan/tuvi.js:55`) đã nói sẵn.
-- **Tự hóa hướng tâm:** can cung `A` phi Hóa Lộc hoặc Hóa Kỵ rơi đúng vào cung đối diện `m12(A + 6)` — chỉ nêu nếu đo tần suất thấy chọn lọc, ngắn gọn 1 câu.
-- **Chồng 3 tầng cùng cung (năm xem):** Lưu niên trùng can năm sinh xảy ra đúng 10% số năm nên chồng 2 tầng sẽ quá phổ biến (> 8%). Chỉ bật khi **cả 3 tầng Bản mệnh + Đại hạn + Lưu niên** cùng đưa Hóa Lộc (Tam Lộc) hoặc cùng đưa Hóa Kỵ (Tam Kỵ) hoặc Lộc–Kỵ cùng tụ 3 tầng vào cùng 1 cung — **bắt buộc đo tần suất trên 20.000 lá số × năm xem để xác nhận ≤ 5%/năm**.
+- **Tự hóa hướng tâm:** can cung `A` phi Hóa Lộc hoặc Hóa Kỵ rơi đúng vào cung đối diện `m12(A + 6)`. Diễn đạt gọn ngay trong câu phi hóa sẵn có của `readPalace` (không thêm đoạn riêng để tránh làm phình bài vì 94,6% lá số có ít nhất 1 cung).
+- **Chồng 3 tầng cùng cung (năm xem):** Lưu niên trùng can năm sinh xảy ra đúng 10% số năm nên chồng 2 tầng sẽ quá phổ biến (> 8%). Chỉ bật khi **cả 3 tầng Bản mệnh + Đại hạn + Lưu niên** cùng đưa **Hóa Lộc (Tam Lộc, 2,13%/năm)** hoặc cùng đưa **Hóa Kỵ (Tam Kỵ, 2,81%/năm)** vào cùng 1 cung (tổng **4,06%/năm ≤ 5%/năm**; **bỏ nhánh Lộc–Kỵ pha trộn** vì 11,71%/năm vượt trần 5%). Đại hạn của năm `y` là cung có `p.daiHan && age >= p.daiHan[0] && age <= p.daiHan[1]` (với `age = o.age`, giống `yearOverlay`).
 
 #### 4. Hợp đồng dữ liệu
 Trả thêm field cấu trúc `tripleHoa` từ `yearTuVi(a, y)` (không đổi `v`).
@@ -913,7 +916,7 @@ Khi `tripleHoa` kích hoạt, **thay thế** câu `twin/face/ll` cũ ở `src/lu
 ---
 
 ### T3-3 `feat/bazi-60-nhat-tru`
-- **Trạng thái:** `draft` *(có cổng kích hoạt — gate)*
+- **Trạng thái:** `deferred`
 - **recalibrate:** `false` | **Phụ thuộc:** `T2-1` | **Commit gốc:** *(cuối GĐ 2)*
 
 #### 1. Mục tiêu
@@ -941,7 +944,7 @@ Thay thế câu cũ ở trụ ngày (`bt_tru`), không nối thêm cạnh câu c
 Kiểm tra độ trùng lặp trên 250 lá số trước và sau (nếu qua gate).
 
 #### 8. Nghiệm thu
-- [ ] Có báo cáo đo độ trùng lặp `L.bazi` cuối GĐ 2.
+- [x] Có báo cáo đo độ trùng lặp `L.bazi` cuối GĐ 2 (250 lá số ngẫu nhiên theo phép đo `tests/luan.test.js:79`, `NOW = 2026-12-27`): toàn bộ `L.bazi` = **30,28%** (bỏ `bt_daivan` = **25,10%**), thấp hơn xa ngưỡng 50% → đóng cổng, chuyển `deferred`.
 - [ ] Nếu triển khai: `npm test` pass, `INV-7` khớp 100%, giảm tỷ lệ trùng câu thực tế.
 
 #### 9. Sonnet báo lại
