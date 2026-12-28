@@ -73,6 +73,26 @@ export function cachPara(a, x, end = true) {
   const [name, life, mind] = CACH[x.id], bad = isHeavy(x), f = x.focus, home = f.id === 'menh', seen = home ? 'Mệnh' : `cung ${f.name}`;
   return { title: name, ...say(`${life}. ${mind}. ${!end ? '' : bad ? 'Sách xưa nói cách này bằng lời khá nặng. Tôi chỉ giữ phần giúp bạn hiểu mình.' : f.sat.length ? `Trong lá số của bạn, ${join(f.sat)} cũng nhìn vào ${seen}, nên nét này cần thời gian và va chạm mới rõ.` : `Không có sát tinh nào nhìn vào ${seen}, nên nét này khá thuần.`}${end && !bad && f.voided ? ` ${home ? 'Mệnh' : `Cung ${f.name}`} có Tuần hoặc Triệt, nên thường thấy rõ hơn ở nửa sau của đời.` : ''}`, [`Điều kiện: ${x.why}`, ...x.notes, x.rate != null && `Khoảng ${String(x.rate).replace('.', ',')} trong 100 lá số có cách này`], ['tvcach.' + x.id]) };
 }
+// ---------- Vòng Thái Tuế và bộ trung tinh quanh Mệnh (chỉ phái Việt) ----------
+const VONG_TT = [['thai_tue', ['Thái Tuế', 'Quan Phù', 'Bạch Hổ']], ['thieu_duong', ['Thiếu Dương', 'Tử Phù', 'Phúc Đức']], ['tang_mon', ['Tang Môn', 'Tuế Phá', 'Điếu Khách']], ['thieu_am', ['Thiếu Âm', 'Long Đức', 'Trực Phù']]];
+/** Theo thứ tự ưu tiên, bộ hiếm đứng trước. */
+const CAP_PHU = [['quan_phuc', 'Thiên Quan', 'Thiên Phúc'], ['thai_toa', 'Tam Thai', 'Bát Tọa'], ['quang_quy', 'Ân Quang', 'Thiên Quý'], ['long_phuong', 'Long Trì', 'Phượng Các'], ['khoc_hu', 'Thiên Khốc', 'Thiên Hư']];
+/** Nhóm vòng Thái Tuế của cung Mệnh, kèm Tứ Linh trong tam hợp Mệnh. */
+export function thaiTueGroupOf(c) {
+  if (c?.school !== 'vn') return null;
+  const starAtMenh = c.byB[c.menh].thaiTue, [id, stars] = VONG_TT.find(([, s]) => s.includes(starAtMenh)), tri = [0, 4, 8].map((d) => m12(c.menh + d));
+  const tuLinh = [c.pos['Long Trì'], c.pos['Phượng Các'], c.palaces.find((p) => p.thaiTue === 'Bạch Hổ').b, c.pos['Hoa Cái']].every((b) => tri.includes(b));
+  return { id, label: stars.join(' – '), starAtMenh, tuLinh };
+}
+/** Tối đa hai bộ trung tinh đồng cung Mệnh hoặc giáp Mệnh. */
+export function auxPairsOf(c) {
+  if (c?.school !== 'vn') return [];
+  const p = c.pos, me = c.menh, l = m12(me - 1), r = m12(me + 1), { tuLinh } = thaiTueGroupOf(c);
+  return CAP_PHU.flatMap(([id, a, b]) => {
+    const mode = p[a] === me && p[b] === me ? 'dong_cung' : (p[a] === l && p[b] === r) || (p[a] === r && p[b] === l) ? 'giap' : null;
+    return mode && !(tuLinh && id === 'long_phuong') ? [{ id, label: `${a} – ${b}`, stars: [a, b], mode }] : [];
+  }).slice(0, 2);
+}
 /** Những mạch nối đáng nói trong cả lá số. */
 export function tuviLinks(a, kid = false) {
   const { c, P } = a, out = [], than = c.byB[c.than], menh = P.menh, link = (title, text, why, refs) => out.push({ title, ...say(text, why, refs) }), mm = mainsOf(a, menh.b).list;

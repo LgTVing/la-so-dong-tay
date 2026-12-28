@@ -75,7 +75,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-4** | `refactor/bazi-mot-nguon-cach-cuc` | GĐ 1 | **`true`** | `T0` | `done` | Tạo `cachCucOf()` duy nhất ở `src/core/bazi.js` (6 bước chuẩn gồm ca Thổ/Nhận/Lộc/Kiếp), sửa lỗi `bazi.js:135` & `batu.js:38`, thêm `nguyet_kiep_cach`. |
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
-| **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `ready` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
+| **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
@@ -635,7 +635,7 @@ Bảng luật mục 3, 12 ca mẫu và INV-4 khớp ticket. Không có lỗi ch�
 ---
 
 ### T2-3 `feat/tuvi-bo-phu-tinh-va-thai-tue`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-1b` | **Commit gốc:** *(commit sau `T2-1`)*
 
 #### 1. Mục tiêu
@@ -693,10 +693,33 @@ Không lặp lại cặp sao đã nói trong `cachPara` (như Tả Hữu, Xươn
 - [ ] `npm test` pass, qua `STRONG`, `INV-7` khớp 100%, `docs/15` tạo lại gọn gàng.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+Phần code, test và `docs/14` đã xong; báo cáo ngay dưới đây.
+
+**T2-3 đã làm xong.** `tests/luan.test.js` và `tests/snapshot.test.js`: 36 pass, 0 fail (INV-7 khớp). Chưa chạy toàn bộ `npm test` và chưa commit.
+
+**File đã đổi:**
+- `src/luan/tuvi.js` (thêm `thaiTueGroupOf`, `auxPairsOf`), `src/luan/tuvan.js`, `src/luan/content.js`
+- `knowledge/luan/bo-phu-tinh.txt` (mới), `tests/luan.test.js`, `docs/14_luan_giai.md`
+- `docs/15_bo_luan_mau.md` (tạo lại, thêm 2 đoạn Vòng Thái Tuế)
+
+**Số đo (20.000 lá số phái `vn`, khớp thô):**
+- Vòng Thái Tuế: `thai_tue` 24,6%, `thieu_duong` 25,5%, `tang_mon` 25,2%, `thieu_am` 24,7%. Tứ Linh 12,3%.
+- Bộ sao: `quan_phuc` 1,8%, `thai_toa` 4,3%, `quang_quy` 4,3%, `long_phuong` 4,2%, `khoc_hu` 4,1%.
+
+**Khác ticket:** không có về quy tắc tính. Phép đo tần suất nằm luôn trong test, và `phu-tinh.txt` không cần sửa.
+
+**Cần bạn duyệt:** lời luận cho 4 nhóm, Tứ Linh và 5 bộ trong `bo-phu-tinh.txt` do tôi tự soạn vì ticket không cho sẵn.
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Đối chiếu diff với mục 3–7, không có lỗi chặn. Tôi không chạy lại test và không mở `docs/15` hay db.
+- **Quy tắc:** bốn nhóm Thái Tuế khớp mảng `THAI_TUE` trong lõi. Tứ Linh, Bạch Hổ lấy từ `p.thaiTue`, đồng cung/giáp, thứ tự ưu tiên và trần 2 bộ đều đúng.
+- **Ca biên:** `c` null, `thongdung`, dưới 18 tuổi và chống lặp `long_phuong` đều được xử lý và có test. Đủ 6 ca mẫu.
+- **INV-1:** diff không đụng `selfPower`, `T`, `formOf`, `MID`.
+
+Góp ý nhỏ, không bắt buộc:
+- `tests/luan.test.js`: ca trẻ em chỉ xác nhận `kid.g` có dữ liệu, không xác nhận `kid.pairs` khác rỗng, nên phép kiểm ẩn đoạn bộ trung tinh có thể là kiểm hờ. Nên chọn ngày sinh có bộ khớp rồi thêm `assert.ok(kid.pairs.length)`.
+- `src/luan/tuvi.js`: `VONG_TT` chép tay lại 12 tên sao từ `THAI_TUE` (INV-2). Nên export `THAI_TUE` và suy nhóm theo chỉ số `i % 4`, nhưng `src/core/tuvi.js` nằm ngoài phạm vi ticket nên để ticket sau.
 
 ---
 

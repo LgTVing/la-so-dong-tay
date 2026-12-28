@@ -252,6 +252,8 @@ Mệnh đang thiếu chỗ bám ở cả trong và ngoài. Điều hợp lý là
 
 Lúc thuận, bạn đổi mới, dám bỏ cái cũ, truyền cho người khác sự can đảm. Lúc áp lực, bạn phá trước khi kịp nghĩ, kể cả thứ đang tốt. Khi gần gũi, bạn yêu mạnh và đổi nhịp nhanh. Cần người chịu được mùa giông của bạn. Khi làm việc, bạn hợp khai phá, sửa cái hỏng, dựng cái mới, rồi giao lại cho người giữ.
 
+Theo cách đọc của phái Việt, Mệnh của bạn thuộc nhóm Tang Môn – Tuế Phá – Điếu Khách trên vòng Thái Tuế. Đây là nền khí chất chung, cứ bốn lá số thì chừng một lá cùng nhóm, nên không phải nét hiếm. Nhóm này thường được tả là người hay trăn trở, không dễ chịu để yên mọi thứ, có sức xoay chuyển khi gặp nghịch ý.
+
 Đừng lấy tốc độ của người khác làm thước. Dạng này thường vững dần sau mỗi lần tự gỡ, nên giữ một hai người thật tin để đỡ phải gồng một mình. Chỗ đỡ được cho phần này là cung Thiên Di, vì nó cho bạn cơ hội và cái nhìn mới.
 
 *Nếu không cần làm vừa lòng ai trong một năm, bạn sẽ thay đổi điều gì trước?*
@@ -317,6 +319,8 @@ Gốc hơi mỏng mà gió lại thuận. Ở thế này, biết nhờ đúng l�
 Đi cùng có Kình Dương (thêm sự sắc bén, dám đương đầu). Bên cạnh đó có Địa Kiếp (dễ hao, được rồi mất) và Hỏa Tinh (dễ bộc phát, vội), nên cần để ý mặt này.
 
 Lúc thuận, bạn công bằng, chỉn chu, đứng giữa mà không ai mất lòng. Lúc áp lực, bạn chiều theo người mạnh hơn rồi tự trách mình. Khi gần gũi, bạn chu toàn và hay nhường. Nhường tới lần thứ ba thì nên nói ra. Khi làm việc, bạn hợp vai phó tốt, điều phối, thương hiệu, hành chính cấp cao.
+
+Theo cách đọc của phái Việt, Mệnh của bạn thuộc nhóm Tang Môn – Tuế Phá – Điếu Khách trên vòng Thái Tuế. Đây là nền khí chất chung, cứ bốn lá số thì chừng một lá cùng nhóm, nên không phải nét hiếm. Nhóm này thường được tả là người hay trăn trở, không dễ chịu để yên mọi thứ, có sức xoay chuyển khi gặp nghịch ý.
 
 Đừng lấy tốc độ của người khác làm thước. Dạng này thường vững dần sau mỗi lần tự gỡ, nên giữ một hai người thật tin để đỡ phải gồng một mình. Chỗ đỡ được cho phần này là cung Thiên Di, vì nó cho bạn cơ hội và cái nhìn mới.
 

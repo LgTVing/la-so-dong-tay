@@ -9,6 +9,7 @@ export const SAO = (() => { const out = {}; let cur; for (const l of read('sao-c
 export const BO = Object.fromEntries(read('bo-sao.txt').map((l) => { const [k, v] = l.split('|'); return [k.split('+').sort().join('+'), v]; }));
 export const HOA_CUNG = Object.fromEntries(read('hoa-cung.txt').map((l) => { const [h, c, v] = l.split('|'); return [h + '.' + c, v]; }));
 export const PHU = table('phu-tinh.txt');
+export const BO_PHU = table('bo-phu-tinh.txt');
 export const CUNG_VAN = table('cung-van.txt');
 export const BT = sections('bat-tu.txt'), NOI = sections('cau-noi.txt'), NGAY = sections('ngay.txt');
 /** Lời tư vấn: từng cung, câu suy luận chung, từng lĩnh vực, Bát Tự. */
