@@ -9,8 +9,8 @@ import { matchPair, pairEast, pairWest } from '../src/luan/duyen.js';
 import { westEssay } from '../src/luan/tay.js';
 import { D07, D16, D17 } from '../src/core/util.js';
 import { calcTuVi, matchRawPatterns } from '../src/core/tuvi.js';
-import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU } from '../src/luan/content.js';
-import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy } from '../src/luan/tuvi.js';
+import { STRONG, LIEN_CUNG, CACH, MUA, SAO_MENH, VAN_CUNG, TV, TAY, DUYEN, SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU, BO_PHU } from '../src/luan/content.js';
+import { analyzeTuVi, rankPalaces, starNote, cachPara, mainsOf, isHeavy, thaiTueGroupOf, auxPairsOf } from '../src/luan/tuvi.js';
 import { commander, analyzeBazi, evaluateStructure, baziLinks } from '../src/luan/batu.js';
 import { buildGraph } from '../src/rag/graph.js';
 import { calcBazi } from '../src/core/bazi.js';
@@ -24,7 +24,7 @@ const refsOf = (o, out = new Set()) => { if (o && typeof o === 'object') { if (A
 test('kho lời luận đủ ô', () => {
   assert.equal(Object.keys(SAO).length, 14); for (const [n, x] of Object.entries(SAO)) for (const k of ['loi', 'sang', 'mo', 'van_thuan', 'van_kho', 'nen', 'giu', ...Object.keys(CUNG_VAN)]) assert.ok(x[k]?.length > 5, `${n}.${k}`);
   assert.equal(Object.keys(BO).length, 24); assert.equal(Object.keys(HOA_CUNG).length, 48); assert.equal(Object.keys(NOI.menh_than).length, 15); assert.equal(Object.keys(BT.than_van).length, 10);
-  for (const s of strings([SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU])) assert.doesNotMatch(s, STRONG);
+  for (const s of strings([SAO, BO, HOA_CUNG, CUNG_VAN, NOI, BT, PHU, BO_PHU])) assert.doesNotMatch(s, STRONG);
 });
 test('600 người: không từ mạnh, không chỗ trống, mã chú giải có thật', () => {
   const { nodes, problems } = buildGraph(), ids = new Set(nodes.map((n) => n.id)); assert.deepEqual(problems, { dup: [], missing: [] });
@@ -323,4 +323,58 @@ test('tổ hợp trùng ý với kết luận cách cục bị ẩn ngay trong b
     hidden += all.length - shown.length;
   }
   assert.ok(hidden > 0);
+});
+
+test('vòng Thái Tuế và bộ trung tinh phái Việt: sáu ca tính tay và ca biên', () => {
+  const ids = new Set(buildGraph().nodes.map((n) => n.id)), run = (date, time, tuviSchool = 'vn') => { const r = buildReport({ date, time, gender: 'male', tz: 'Asia/Ho_Chi_Minh' }, { tuviSchool }), c = r.east.systems[1].data; return { c, g: thaiTueGroupOf(c), pairs: auxPairsOf(c), menh: interpret(r).tuvi.palaces.find((p) => p.id === 'menh').paras }; };
+  const vong = (x) => x.menh.filter((q) => q.refs.includes('tv.vong_thai_tue')), bo = (x) => x.menh.filter((q) => q.refs.includes('tv.phai') && !q.refs.includes('tv.vong_thai_tue'));
+  const at = (c, ...n) => n.map((s) => c.pos[s]), ho = (c) => c.palaces.find((p) => p.thaiTue === 'Bạch Hổ').b;
+  const check = (x, id, tuLinh, pairs) => {
+    assert.equal(x.g.id, id); assert.equal(x.g.tuLinh, tuLinh); assert.deepEqual(x.pairs.map((q) => [q.id, q.mode]), pairs);
+    assert.equal(vong(x).length, 1); assert.equal(vong(x)[0].text.split('Tứ Linh').length - 1, tuLinh ? 1 : 0); assert.equal(bo(x).length, pairs.length ? 1 : 0);
+    for (const q of [...vong(x), ...bo(x)]) { assert.doesNotMatch(q.text, STRONG); for (const ref of q.refs) assert.ok(ids.has(ref), ref); assert.ok(!q.refs.includes('sao.thai_tue') && !q.refs.includes('sao.bach_ho')); }
+  };
+  // Ca 1: đủ Tứ Linh, Long Phượng chỉ tam hợp
+  const a = run('1985-05-01', '06:30');
+  assert.equal(a.c.menh, 1); assert.equal(a.g.starAtMenh, 'Thái Tuế'); assert.equal(a.g.label, 'Thái Tuế – Quan Phù – Bạch Hổ'); assert.deepEqual([...at(a.c, 'Long Trì', 'Phượng Các'), ho(a.c), ...at(a.c, 'Hoa Cái')], [5, 9, 9, 1]);
+  check(a, 'thai_tue', true, []);
+  // Ca 2: phái thông dụng
+  const b = run('1985-05-01', '06:30', 'thongdung');
+  assert.equal(b.c.menh, a.c.menh); assert.equal(b.g, null); assert.deepEqual(b.pairs, []); assert.equal(vong(b).length + bo(b).length, 0); assert.ok(b.menh.every((q) => !q.text.includes('Tứ Linh')));
+  assert.ok(b.c.palaces.some((p) => p.stars.some((s) => s.name === 'Long Trì')));
+  // Ca 3: Quang Quý đồng cung
+  const d = run('1985-05-28', '08:30');
+  assert.equal(d.c.menh, 1); assert.deepEqual(at(d.c, 'Ân Quang', 'Thiên Quý'), [1, 1]); check(d, 'thai_tue', true, [['quang_quy', 'dong_cung']]);
+  assert.deepEqual([d.pairs[0].label, d.pairs[0].stars], ['Ân Quang – Thiên Quý', ['Ân Quang', 'Thiên Quý']]);
+  // Ca 4: Quang Quý giáp Mệnh, Tả Hữu đã nói ở cách cục
+  const e = run('1985-05-10', '18:30');
+  assert.equal(e.c.menh, 7); assert.equal(e.g.starAtMenh, 'Tuế Phá'); assert.equal(e.g.label, 'Tang Môn – Tuế Phá – Điếu Khách'); assert.deepEqual(at(e.c, 'Thiên Quý', 'Ân Quang'), [6, 8]); check(e, 'tang_mon', false, [['quang_quy', 'giap']]);
+  assert.deepEqual(at(e.c, 'Tả Phụ', 'Hữu Bật').sort((x, y) => x - y), [6, 8]); assert.ok(bo(e).every((q) => !/Tả Phụ|Hữu Bật/.test(q.text) && !q.refs.includes('sao.ta_phu')));
+  // Ca 5: hụt Tứ Linh, Phượng Các ngoài tam hợp
+  const f = run('1986-02-10', '08:30');
+  assert.equal(f.c.menh, 10); assert.equal(f.g.starAtMenh, 'Bạch Hổ'); assert.deepEqual(at(f.c, 'Long Trì', 'Hoa Cái', 'Phượng Các'), [6, 10, 8]); check(f, 'thai_tue', false, []);
+  // Ca 6: khớp thô ba bộ giáp, chỉ hiện hai
+  const h = run('1986-02-13', '14:30');
+  assert.equal(h.c.menh, 7); assert.equal(h.g.starAtMenh, 'Tử Phù'); assert.equal(h.g.label, 'Thiếu Dương – Tử Phù – Phúc Đức'); assert.deepEqual(at(h.c, 'Ân Quang', 'Bát Tọa', 'Long Trì', 'Thiên Quý', 'Tam Thai', 'Phượng Các'), [6, 6, 6, 8, 8, 8]);
+  check(h, 'thieu_duong', false, [['thai_toa', 'giap'], ['quang_quy', 'giap']]);
+  // Thiếu giờ sinh, trẻ em
+  for (const c of [null, undefined]) { assert.equal(thaiTueGroupOf(c), null); assert.deepEqual(auxPairsOf(c), []); }
+  const kid = run('2015-05-28', '08:30'); assert.ok(kid.g); assert.equal(vong(kid).length + bo(kid).length, 0);
+});
+
+test('vòng Thái Tuế, Tứ Linh, bộ trung tinh: tần suất trên 20.000 lá số phái Việt', (t) => {
+  const CAP = [['quan_phuc', 'Thiên Quan', 'Thiên Phúc'], ['thai_toa', 'Tam Thai', 'Bát Tọa'], ['quang_quy', 'Ân Quang', 'Thiên Quý'], ['long_phuong', 'Long Trì', 'Phượng Các'], ['khoc_hu', 'Thiên Khốc', 'Thiên Hư']];
+  const N = 20000, n = {}, inc = (k) => (n[k] = (n[k] || 0) + 1); let trung = 0;
+  for (let i = 0; i < N; i++) {
+    const c = calcTuVi({ lunar: { year: int(1940, 2024), month: int(1, 12), day: int(1, 30), leap: false }, h: int(0, 11), gender: rnd() < 0.5 ? 'male' : 'female' }), g = thaiTueGroupOf(c), p = c.pos, me = c.menh, l = (me + 11) % 12, r = (me + 1) % 12;
+    inc(g.id); if (g.tuLinh) inc('tu_linh');
+    for (const [id, x, y] of CAP) if ((p[x] === me && p[y] === me) || (p[x] === l && p[y] === r) || (p[x] === r && p[y] === l)) inc(id);
+    // Đủ Tứ Linh mà Long Phượng cùng ở Mệnh thì không nhắc Long Phượng nữa
+    if (g.tuLinh && p['Long Trì'] === me && p['Phượng Các'] === me) { trung++; assert.ok(!auxPairsOf(c).some((q) => q.id === 'long_phuong')); }
+  }
+  assert.ok(trung > 0);
+  const pct = (k) => (100 * n[k]) / N, gan = (k, v, d) => assert.ok(Math.abs(pct(k) - v) <= d, `${k} ${pct(k)}`);
+  for (const k of ['thai_tue', 'thieu_duong', 'tang_mon', 'thieu_am']) gan(k, 25, 2);
+  gan('tu_linh', 12.5, 1.5); gan('quan_phuc', 1.7, 0.7); gan('thai_toa', 4, 1); gan('quang_quy', 4.1, 1); gan('long_phuong', 4.2, 1); gan('khoc_hu', 4.4, 1);
+  t.diagnostic(Object.keys(n).sort().map((k) => `${k}=${pct(k).toFixed(1)}`).join(' '));
 });

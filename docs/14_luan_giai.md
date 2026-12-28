@@ -39,6 +39,7 @@ flowchart TD
 3. **Mười hai cung:** sao ở cung đó, độ sáng, bộ sao, Tứ Hóa, sao đi cùng, cung đối, can cung hóa sang đâu.
 4. **Mạch nối:** Mệnh và Thân, thế Mệnh Tài Quan, dòng từ Lộc tới Kỵ, điều hay để tâm, nơi sát tinh tụ.
 5. **Năm:** lưu niên đại hạn, tiểu hạn, cung có chi của năm, Tứ Hóa của năm, Lộc hoặc Kỵ trùng với lúc sinh.
+6. **Riêng phái Việt, chỉ ở cung Mệnh:** một đoạn về nhóm vòng Thái Tuế (bốn nhóm, mỗi nhóm khoảng 25%), thêm một câu khi tam hợp Mệnh đủ Tứ Linh (khoảng 12,5%), và tối đa hai bộ trung tinh đồng cung hoặc giáp Mệnh, theo thứ tự: Quan Phúc, Thai Tọa, Quang Quý, Long Phượng, Khốc Hư. Đã có Tứ Linh thì không nhắc lại Long Phượng. Phái thông dụng và người dưới 18 tuổi không hiện phần này; không cộng điểm cho cung.
 
 ## 4. Mức nghiêng
 
@@ -114,6 +115,7 @@ Phần này do app tự suy luận từ các phép tính ở trên, không tríc
 | `cung-van.txt` | Ý nghĩa khi vận đi vào từng cung, có lời cho trẻ em |
 | `bat-tu.txt` | Nhật Chủ, mùa sinh, năm hành, Thập Thần, tổ hợp, quan hệ can chi |
 | `cau-noi.txt` | Câu nối Bát Tự với Tử Vi, gợi ý theo lĩnh vực |
+| `bo-phu-tinh.txt` | Bốn nhóm vòng Thái Tuế, câu Tứ Linh, năm bộ trung tinh (phái Việt) |
 | `ngay.txt` | Lời cho từng ngày, cả Đông và Tây |
 | `tu-van-cung.txt`, `tu-van-chung.txt` | Lời tư vấn cho 12 cung, câu suy luận chung, sáu cặp cung đối |
 | `tu-van-linh-vuc.txt`, `tu-van-bat-tu.txt` | Kịch bản theo lĩnh vực, từng trụ, dòng chảy năm nhóm, vận theo tuổi |

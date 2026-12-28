@@ -2,9 +2,10 @@
 import { CAN, CHI, HANH, canHanh, chiHanh, mod, pillarName, canRef, chiRef, D01 } from '../core/util.js';
 import { tenGod, yearMonthPillars } from '../core/bazi.js';
 import { pillarEffect, godLine, goodWord, baziLinks, baziPortrait, GROUP, GREF, hr } from './batu.js';
-import { rankPalaces, starNote, readPalace, whyPalace, mainsOf, nameOf, cungRef } from './tuvi.js';
+import { rankPalaces, starNote, readPalace, whyPalace, mainsOf, nameOf, cungRef, thaiTueGroupOf, auxPairsOf } from './tuvi.js';
 import { slug } from '../core/util.js';
-import { TV, LIEN_CUNG, MUA, muaOf, SAO_MENH, VAN_CUNG, SAO, CUNG_NGAN, CUNG_VAN, NOI, BT, vary, once, say, join, low, cap } from './content.js';
+import { starRef } from '../core/tuvi.js';
+import { TV, LIEN_CUNG, MUA, muaOf, SAO_MENH, VAN_CUNG, SAO, CUNG_NGAN, CUNG_VAN, NOI, BT, BO_PHU, vary, once, say, join, low, cap } from './content.js';
 
 export const STAR_KIND = { 'Thất Sát': 'hanh', 'Phá Quân': 'hanh', 'Tham Lang': 'hanh', 'Vũ Khúc': 'hanh', 'Liêm Trinh': 'hanh', 'Tử Vi': 'vung', 'Thiên Phủ': 'vung', 'Thiên Tướng': 'vung', 'Thiên Lương': 'vung', 'Thái Dương': 'vung', 'Thiên Cơ': 'nghi', 'Thái Âm': 'nghi', 'Cự Môn': 'nghi', 'Thiên Đồng': 'nghi' };
 const KIND_VI = { hanh: 'thích hành động', vung: 'cần sự vững vàng', nghi: 'thiên về suy nghĩ' }, FORM_VI = { thuan: 'thuận', song: 'vừa được vừa hao', lang: 'lặng', nang: 'cần tự gỡ' };
@@ -22,6 +23,14 @@ export function formOf(t, b, level) {
 }
 const sentence = (t) => (!t || /[.?!]$/.test(t) ? t : t + '.');
 
+/** Đoạn riêng của phái Việt ở cung Mệnh: nhóm vòng Thái Tuế (kèm Tứ Linh) và các bộ trung tinh. */
+function phaiVietParas(c) {
+  const g = thaiTueGroupOf(c), pairs = auxPairsOf(c), out = [], refs = ['tv.phai', 'cung.menh'], giap = (x) => x.mode === 'giap';
+  if (g) out.push(say(`Theo cách đọc của phái Việt, Mệnh của bạn thuộc nhóm ${g.label} trên vòng Thái Tuế. Đây là nền khí chất chung, cứ bốn lá số thì chừng một lá cùng nhóm, nên không phải nét hiếm. ${BO_PHU[g.id][0]}.${g.tuLinh ? ` ${BO_PHU.tu_linh[0]}.` : ''}`, [`${g.starAtMenh} đóng ở cung Mệnh`], ['tv.vong_thai_tue', ...refs, ...(g.tuLinh ? ['Long Trì', 'Phượng Các', 'Hoa Cái'].map(starRef) : [])]));
+  if (pairs.length) out.push(say(pairs.map((x) => `Bộ ${x.label} ${giap(x) ? 'đứng hai bên, giáp cung Mệnh' : 'cùng đóng ở cung Mệnh'}: ${BO_PHU[x.id][0]}.`).join(' '), pairs.map((x) => `${join(x.stars)} ${giap(x) ? 'giáp Mệnh' : 'đồng cung Mệnh'}`), [...refs, ...pairs.flatMap((x) => x.stars.map(starRef))]));
+  return out;
+}
+
 /** Bài tư vấn cho một cung: nhận định, sao nói gì, suy ra từ đâu, nên dùng ra sao, câu hỏi tự soi. */
 function palaceEssay(t, id, forms, V, kid) {
   const p = t.P[id], b = p.b, F = forms[id], C = TV.cung[id], G = TV.chung, { list, from } = mainsOf(t, b), old = readPalace(t, id).paras, kinds = [...new Set(list.map((s) => STAR_KIND[s.name]))], lead = list[0], n = nameOf(p), sat = p.stars.filter((s) => SAT.includes(s.name)), cat = p.stars.filter((s) => CAT.includes(s.name) && !dark(s)), pick = (k, sub, o = {}) => { const x = V(G[k][sub], id + k); return x && fill(x, { cung: n, ...o }); }, refs = [cungRef(p), ...list.map((s) => s.ref)], why = whyPalace(t, b);
@@ -36,6 +45,7 @@ function palaceEssay(t, id, forms, V, kid) {
   out.push(say(r.filter(Boolean).map(sentence).join(' '), [...why, ...sat.map((s) => `${s.name} đóng ở đây`), ...cat.map((s) => `${s.name} đi cùng`)], [...refs, 'tv.tam_phuong', ...sat.map((s) => s.ref), ...cat.map((s) => s.ref), from && 'tv.vo_chinh_dieu', p.tuan && 'sao.tuan', p.triet && 'sao.triet']));
   out.push(...merge(old.slice(2).filter((x) => /^(hoa|sao)\./.test(x.refs[0] || '') && !/^sao\.(tuan|triet)/.test(x.refs[0])))); // Tứ Hóa và sao đi cùng
   if (id === 'menh') for (const [i, s] of list.entries()) { const m = SAO_MENH[s.name], two = list.length > 1, muon = !from || i ? '' : `Mệnh mượn ${join(list.map((x) => x.name))} từ cung đối diện, nên ${two ? 'những ' : ''}nét này thường hiện rõ khi bạn ra ngoài. `; out.push(say(`${muon}${two ? `Phần ${s.name} trong bạn: ` : ''}${sentence(two ? low(m[0]) : m[0])} ${kid ? '' : m.slice(1).map(sentence).join(' ')}`, [`${s.name} ${from ? 'ở cung đối diện' : 'thủ Mệnh'}${s.bright ? `, độ sáng ${s.bright}` : ''}`], [s.ref, cungRef(p)])); }
+  if (id === 'menh' && !kid) out.push(...phaiVietParas(t.c));
   if (kid) { out.push(say(`${CUNG_VAN[id][3]}.`, [], [cungRef(p)])); return { id, name: n, form: null, paras: out, hoi: null }; }
   // Nối với cung trong tam phương tứ chính: chỗ khỏe đỡ chỗ yếu
   const near = [4, 8, 6].map((d) => t.c.byB[(b + d) % 12]), best = [...near].sort((x, y) => t.S[y.b].v - t.S[x.b].v)[0], worst = [...near].sort((x, y) => t.S[x.b].v - t.S[y.b].v)[0], L = (q) => forms[q.id].level;
