@@ -76,7 +76,7 @@ Thứ tự thực hiện chuẩn:
 | **T1-3** | `feat/bazi-kiem-can-dieu-hau` | GĐ 1 | `false` | `T1-4` | `done` | Kiểm can Điều Hầu (lộ sạch / lộ hợp-khắc / tàng bản khí / tàng trung-dư / vắng), trả `binds` thô. |
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
-| **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `draft` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
+| **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `ready` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
 | **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `draft` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `draft` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `draft` *(có gate)* | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
@@ -724,27 +724,33 @@ Góp ý nhỏ, không bắt buộc:
 ---
 
 ### T2-2 `feat/so-sanh-gio-sinh`
-- **Trạng thái:** `draft`
+- **Trạng thái:** `ready`
 - **recalibrate:** `false` | **Phụ thuộc:** `T1-3` | **Commit gốc:** *(commit sau `T2-3`)*
 
 #### 1. Mục tiêu
 Giúp người không nhớ chính xác giờ sinh (nhưng nhớ khoảng giờ) so sánh tối đa 4 khung giờ để thấy rõ **phần nào bất biến** và **phần nào thay đổi** theo giờ, mà không đoán hay chọn giờ thay người dùng.
 
 #### 2. Phạm vi
-- **Được sửa:** `src/luan/so-sanh-gio.js` *(mới)*, `src/server.js` *(thêm `POST /api/compare-hours`)*, `web/app.js` / `web/so-sanh-gio.js` *(mới)*, `web/style.css`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
+- **Được sửa:** `src/luan/so-sanh-gio.js`, `src/server.js`, `web/app.js`, `web/so-sanh-gio.js`, `web/style.css`, `tests/luan.test.js`, `docs/14_luan_giai.md`.
 - **Cấm sửa:** `buildReport`, `calcBazi`, `calcTuVi`, `interpret`.
 
 #### 3. Quy tắc tính
-- **13 khung giờ lựa chọn (không phải 12):** tách riêng **Tý sớm (`00:00–00:59`)** và **Tý muộn (`23:00–23:59`)** vì `ziAt23` tạo ra 2 lá số khác trụ ngày. Cho chọn tối đa **4 khung giờ**.
-- **Quét từng phút để không bỏ sót ranh giới:** với mỗi khung giờ được chọn, quét theo từng phút (60 phút cho Tý sớm/muộn, 120 phút cho các canh khác) bằng khóa nhẹ `{ pillars4, commanderCan, lunarDate, tuviHourBranch }`. Gom các đoạn phút có cùng khóa → chạy `buildReport` + `interpret` **1 lần cho mỗi đoạn riêng biệt**.
+- **13 khung giờ lựa chọn (`HOUR_SLOTS`, không phải 12):** tách riêng **Tý sớm (`00:00–00:59`)** và **Tý muộn (`23:00–23:59`)** vì `ziAt23` tạo ra 2 lá số khác trụ ngày. 13 mã cố định:
+  - `ty_som` (`00:00–00:59`), `suu` (`01:00–02:59`), `dan` (`03:00–04:59`), `mao` (`05:00–06:59`), `thin` (`07:00–08:59`), `ty` (`09:00–10:59`), `ngo` (`11:00–12:59`), `mui` (`13:00–14:59`), `than` (`15:00–16:59`), `dau` (`17:00–18:59`), `tuat` (`19:00–20:59`), `hoi` (`21:00–22:59`), `ty_muon` (`23:00–23:59`).
+  - Cho chọn **1..4 khung giờ** (bỏ trùng giữ nguyên thứ tự; nếu 0 khung, > 4 khung, hoặc mã không hợp lệ → ném `InputError`).
+- **Quét từng phút để không bỏ sót ranh giới:** với mỗi khung giờ được chọn, quét từng phút (60 phút cho `ty_som`/`ty_muon`, 120 phút cho các canh khác) bằng khóa nhẹ `{ pillars4, commanderCan, lunarDate, tuviHourBranch }`. Gom các đoạn phút liên tiếp cùng khóa → chạy `buildReport` + `interpret` **1 lần cho mỗi đoạn riêng biệt**. Sau khi lấy xong các field hiển thị, nếu hai đoạn liên tiếp trong cùng một khung giờ có toàn bộ field hiển thị giống hệt nhau (chỉ khác `commanderCan` nội bộ), gộp lại thành một đoạn (nối `minuteRange` và `luckStartRange`).
 - **So diff trên field có cấu trúc (`INV-5`):**
-  - **Phần bất biến:** những field giống nhau ở mọi đoạn (vd. trụ năm/tháng/ngày nếu không qua tiết khí/23h, Nhật Chủ, `use.top` nếu giữ nguyên).
-  - **Phần thay đổi:** trụ giờ, trụ ngày/tháng nếu bị ranh giới làm đổi, hướng Dụng Thần nếu đổi, cung Mệnh + chính tinh + cách cục chính của Tử Vi.
-  - **Ngày khởi đại vận:** hiển thị dạng **khoảng** (từ phút đầu đến phút cuối) vì khởi vận trôi liên tục theo phút sinh.
+  - **Các field hiển thị của mỗi biến thể (`variants`):** `slot`, `label`, `minuteRange` (`{ from, to }`, dạng `'HH:MM'`), `solarRange` (`{ from, to } | null` khi có tọa độ), `pillars` (`{ year, month, day, hour }`), `dayMaster`, `useTop`, `lunar`, `menh`, `menhMains` (`string[]`, tên chính tinh thủ Mệnh; nếu Vô chính diệu ghi chính tinh mượn kèm cờ `menhEmpty: true`), `cach` (`{ id, name } | null`), `luckDir` (`'thuận' | 'nghịch' | null`), `firstLuck` (`string | null`), `luckStartRange` (`{ from, to } | null`, ngày ISO `YYYY-MM-DD`).
+  - **Cách cục chính Tử Vi (`cach`):** chọn giống `src/luan/index.js` (`t.c.patterns.find(x => !isHeavy(x)) || t.c.patterns[0]`), trả `{ id, name }` hoặc `null`.
+  - **Dưới 18 tuổi (`kid`, `INV-6`):** xác định theo `today` (mặc định ngày VN hiện tại, cho phép truyền `opt.today` để test cố định). Khi `kid === true`: đặt `cach: null` ở mọi biến thể và không đưa `cach` vào `same`, kèm ghi chú trong `notes`.
+  - **Thiếu giới tính:** `luckDir`, `firstLuck`, `luckStartRange` đều `null` và không đưa vào `same`.
+  - **Phần bất biến (`same`):** object chỉ giữ các khóa có giá trị giống hệt nhau ở mọi biến thể trong tập `{ year, month, day, hour, dayMaster, useTop, lunar, menh, menhMains, cach, luckDir, firstLuck }` (chỉ đưa vào khi giá trị khác `null`).
+  - **Phần thay đổi:** những khóa không nằm trong `same` (mỗi biến thể giữ đủ giá trị của mình để UI tô nổi chỗ khác).
+  - **Ngày khởi đại vận (`luckStartRange`):** hiển thị dạng khoảng `{ from, to }` từ phút đầu đến phút cuối đoạn (tính theo thứ tự thời gian sớm → muộn hoặc đầu → cuối đoạn, giữ rõ cả hai đầu), vì khởi vận trôi liên tục theo phút sinh.
 - Không hỏi mốc sự kiện đời thực để chấm điểm chọn giờ.
 
 #### 4. Hợp đồng dữ liệu
-`POST /api/compare-hours`: đầu vào `{ input: { date, gender, lat?, lng?, timezone? }, hours: string[] (1..4 mã trong 13 khung), tuviSchool }`. Đầu ra `{ same, variants: [{ label, minuteRange, pillars, useTop, menh, cach, luckStartRange, ... }], notes }`.
+`compareHours(input, hours, opt = {})` trong `src/luan/so-sanh-gio.js` (xuất thêm `HOUR_SLOTS`) và route `POST /api/compare-hours`: đầu vào `{ input: { date, gender?, lat?, lng?, timezone? }, hours: string[] (1..4 mã trong 13 khung), tuviSchool }`. Đầu ra `{ same, diffKeys, variants, notes }`.
 
 #### 5. Chống chồng chéo
 Hoàn toàn độc lập ở API/UI riêng, không làm dài bài luận chính.
@@ -753,7 +759,42 @@ Hoàn toàn độc lập ở API/UI riêng, không làm dài bài luận chính.
 Chọn cả Tý sớm và Tý muộn | Ngày có giờ giao tiết khí (Lập Xuân hoặc giao tháng nằm giữa khung giờ) | Có tọa độ làm giờ mặt trời thật lệch khỏi canh đồng hồ | Thiếu giới tính | `<18 tuổi` | Chọn > 4 khung giờ (từ chối bằng `InputError`).
 
 #### 7. Ca mẫu tính tay
-*(Opus 5.6 med điền ≥ 3 ca: ngày thường chọn 3 canh sáng; ngày sát Lập Xuân; ngày chọn Tý sớm + Tý muộn.)*
+Mọi ca dùng `gender: 'male'`, `tuviSchool: 'vn'`, không nhập `timezone`; ca 1–3 không tọa độ (tính tay & kiểm chứng qua Opus 5.6 med trên lõi hiện có). Trụ viết theo thứ tự năm / tháng / ngày / giờ. Khởi vận trôi khoảng 2,03 giờ cho mỗi phút sinh, nên một canh 120 phút trải khoảng 10 ngày.
+
+**Ca 1. Ngày thường, 3 canh sáng.** `1990-05-15`, chọn Mão, Thìn, Tỵ → **3 biến thể**, mỗi canh 1 đoạn.
+- `same`: trụ năm Canh Ngọ, tháng Tân Tỵ, ngày Canh Thìn; Nhật Chủ Canh; `use.top` = Thủy; ngày âm 21/4/1990.
+
+| Đoạn phút | Trụ giờ | Mệnh | Chính tinh ở Mệnh | Khoảng khởi vận (thuận) |
+|---|---|---|---|---|
+| 05:00–06:59 | Kỷ Mão | Dần | Liêm Trinh | 1997-09-07 → 1997-09-17 |
+| 07:00–08:59 | Canh Thìn | Sửu | Thiên Cơ | 1997-08-28 → 1997-09-07 |
+| 09:00–10:59 | Tân Tỵ | Tý | Phá Quân | 1997-08-18 → 1997-08-28 |
+
+**Ca 2. Sát Lập Xuân.** `1987-02-04`, chọn Thân (15:00–16:59). Lập Xuân lúc 15:51:41 giờ Việt Nam → **2 biến thể trong cùng 1 canh**; phút 15:51 còn thuộc đoạn trước.
+- `same`: trụ ngày Giáp Thân, trụ giờ Nhâm Thân, Nhật Chủ Giáp; toàn bộ Tử Vi (ngày âm 7/1/1987, Mệnh ở Ngọ, Thất Sát), vì Tử Vi theo năm âm lịch chứ không theo Lập Xuân.
+
+| Đoạn phút | Trụ năm / tháng | `use.top` | Chiều và vận đầu | Khoảng khởi vận |
+|---|---|---|---|---|
+| 15:00–15:51 | Bính Dần / Tân Sửu | Thủy | thuận, Nhâm Dần | 1987-02-04 → 1987-02-08 |
+| 15:52–16:59 | Đinh Mão / Nhâm Dần | Hỏa | nghịch, Tân Sửu | 1987-02-04 → 1987-02-10 |
+
+**Ca 3. Tý sớm + Tý muộn.** `1990-05-15`, chọn cả hai → **2 biến thể**, không được gộp dù cùng chi giờ Tý.
+- `same`: trụ năm Canh Ngọ, tháng Tân Tỵ; chi giờ Tý; Mệnh ở Tỵ; `use.top` = Thủy. Trụ ngày, Nhật Chủ, can giờ và chính tinh ở Mệnh **không** nằm trong `same`.
+
+| Đoạn phút | Trụ ngày / giờ | Ngày âm | Chính tinh ở Mệnh | Khoảng khởi vận (thuận) |
+|---|---|---|---|---|
+| 00:00–00:59 | Canh Thìn / Bính Tý | 21/4/1990 | Thiên Lương | 1997-10-07 → 1997-10-12 |
+| 23:00–23:59 | Tân Tỵ / Mậu Tý | 22/4/1990 | Vũ Khúc, Phá Quân | 1997-06-14 → 1997-06-19 |
+
+**Ca 4. Có tọa độ, giờ mặt trời lệch canh đồng hồ.** `1990-11-03`, `lat: 21.03, lng: 105.85`, chọn Thìn (07:00–08:59). Giờ mặt trời nhanh hơn đồng hồ khoảng 19 phút → **2 biến thể trong cùng 1 canh**.
+- `same`: Canh Ngọ / Bính Tuất / Nhâm Thân; `use.top` = Kim; Mệnh ở Ngọ, Tử Vi (Tử Vi an theo giờ đồng hồ nên không đổi).
+
+| Đoạn phút (đồng hồ) | Giờ mặt trời | Trụ giờ | Khoảng khởi vận (thuận) |
+|---|---|---|---|
+| 07:00–08:40 | 07:19–08:59 | Giáp Thìn | 1992-05-18 → 1992-05-26 |
+| 08:41–08:59 | 09:00–09:18 | Ất Tỵ | 1992-05-16 → 1992-05-17 |
+
+**Ca 5. Đầu vào biên.** Ca 1 nhưng chọn 5 khung → `InputError`; chọn 0 khung → `InputError` (hợp đồng 1..4). Ca 1 bỏ `gender` → vẫn 3 biến thể, trụ, Mệnh và chính tinh ở Mệnh như bảng, không có khoảng khởi vận vì không xác định được chiều vận.
 
 #### 8. Nghiệm thu
 - [ ] `npm test` pass (có test cho 13 khung, test ngày sát tiết khí tách thành 2 biến thể trong cùng 1 canh, test không so diff văn bản).
