@@ -16,6 +16,21 @@ export class KnowledgeBase {
     for (const e of this.db.prepare('SELECT * FROM edges').all()) { const w = REL[e.rel][1]; this.adj.get(e.src).push({ id: e.dst, w, rel: e.rel, out: true }); this.adj.get(e.dst).push({ id: e.src, w, rel: e.rel, out: false }); }
     const put = (m, k, id) => { if (k.length > 1) { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(id); } };
     for (const n of this.nodes.values()) for (const t of [n.title, n.title.replace(/\s*\(.*?\)/g, ''), n.title.replace(/^(Quẻ|Trực|Tiết|Sách|Cung|Số|Góc nhìn|Ca đặc biệt:|Khác phái:|Dễ nhầm:)\s+/, ''), ...n.aliases]) { const c = canon(t); if (c) { put(this.terms, c, n.id); put(this.folded, fold(c), n.id); } }
+    // Chủ đề của từng đoạn cổ thư theo cuốn sách chứa nó, để câu có tên sách + chủ đề không liền nhau vẫn khớp đúng sách.
+    this.bookTopics = new Map();
+    const BOOK_HEAD = /^(trích thiên tủy|uyên hải tử bình|tam mệnh thông hội|tử vi (?:đẩu số )?toàn thư|(?:đẩu số |số )?toàn thư|mai hoa dịch số)(?: bàn)?(?: về)?\s+/;
+    for (const n of this.nodes.values()) {
+      if (!n.id.startsWith('cothu.')) continue;
+      const book = this.adj.get(n.id).find((e) => e.out && e.rel === 'ghi_trong' && e.id.startsWith('book.'))?.id;
+      if (!book) continue;
+      const list = this.bookTopics.get(book) || [], seen = new Set();
+      for (const a of n.aliases) {
+        const ac = canon(a), m = BOOK_HEAD.exec(ac); if (!m) continue;
+        const topic = ac.slice(m[0].length).trim(); if (topic.split(' ').length < 2 || seen.has(topic)) continue;
+        seen.add(topic); list.push({ id: n.id, topic, fTopic: fold(topic) });
+      }
+      this.bookTopics.set(book, list);
+    }
     this.qVec = this.db.prepare('SELECT rid, distance FROM node_vec WHERE embedding MATCH ? AND k = ? AND school = ?');
     this.qFts = this.db.prepare('SELECT rowid AS rid FROM node_fts WHERE node_fts MATCH ? ORDER BY bm25(node_fts, 6, 4, 1) LIMIT ?');
   }
@@ -26,6 +41,11 @@ export class KnowledgeBase {
       if (used.slice(i, i + n).some(Boolean)) continue;
       const t = words.slice(i, i + n).join(' '), ids = this.terms.get(t) || ((noAccent && n > 1) ? this.folded.get(t) : null); if (!ids || ids.size > 12) continue;
       const w = n > 1 ? 1 : WEAK.has(t) || t.length < 3 && !/^\d+$/.test(t) ? 0.35 : 0.8; for (const id of ids) out.set(id, Math.max(out.get(id) || 0, w)); if (n > 1 || w > 0.5) for (let k = i; k < i + n; k++) used[k] = true;
+    }
+    const padC = ' ' + c + ' ', books = new Set([...out.keys()].filter((id) => this.bookTopics.has(id)));
+    if (padC.includes(' tử vi toàn thư ') || (noAccent && padC.includes(' tu vi toan thu '))) books.add('book.tu_vi_dau_so_toan_thu');
+    for (const b of books) for (const x of this.bookTopics.get(b)) {
+      if (padC.includes(' ' + x.topic + ' ') || (noAccent && padC.includes(' ' + x.fTopic + ' '))) out.set(x.id, Math.max(out.get(x.id) || 0, 1));
     }
     return out;
   }
@@ -58,8 +78,8 @@ export class KnowledgeBase {
     if (use.vector) { const [v] = await embed([q]); [...schools, 'both'].flatMap((s) => this.vector(v, s, 14)).sort((a, b) => a.distance - b.distance).slice(0, 24).forEach((r, i) => bump(r.id, i, 1)); }
     if (use.keyword) this.keyword(q, 24).forEach((id, i) => bump(id, i, 1));
     const top = Math.max(...rrf.values(), 1e-9), score = new Map([...rrf].map(([id, v]) => [id, 0.5 * (v / top)]));
-    // Ô luận chi tiết (sao ở từng cung) rất nhiều, chỉ nổi lên khi được gọi đúng tên.
-    for (const [id, v] of score) if (id.startsWith('luan.') && !linked.has(id)) score.set(id, 0.5 * v);
+    // Ô luận chi tiết và đoạn cổ thư chỉ nổi lên khi được gọi đúng tên.
+    for (const [id, v] of score) if ((id.startsWith('luan.') || id.startsWith('cothu.')) && !linked.has(id)) score.set(id, 0.5 * v);
     for (const [id, w] of linked) if (inScope(id)) score.set(id, (score.get(id) || 0) + w);
     if (use.graph) {
       const seeds = new Map([...score].sort((a, b) => b[1] - a[1]).slice(0, 6)), pr = this.spread(seeds, inScope), mx = Math.max(...[...pr].filter(([id]) => !seeds.has(id)).map(([, v]) => v), 1e-9);

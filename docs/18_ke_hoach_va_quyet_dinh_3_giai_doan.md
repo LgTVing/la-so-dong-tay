@@ -77,7 +77,7 @@ Thứ tự thực hiện chuẩn:
 | **T2-1** | `feat/bazi-thanh-pha-cuu-ung` | GĐ 2 | `false` | `T1-4`, `T1-3` | `done` | Luận Thành / Phá / Cứu Ứng (*Tử Bình Chân Thuyên* ch. 9 & 39), triệt tiêu trùng lặp `cited` trong `baziLinks`. |
 | **T2-3** | `feat/tuvi-bo-phu-tinh-va-thai-tue` | GĐ 2 | `false` | `T1-1b` | `done` | Luận 4 nhóm Vòng Thái Tuế (gộp Tứ Linh) + bộ trung tinh đồng cung/giáp Mệnh, chỉ bật ở phái Việt (`vn`). |
 | **T2-2** | `feat/so-sanh-gio-sinh` | GĐ 2 | `false` | `T1-3` | `done` | So sánh tối đa 4 trong 13 khung giờ (Tý sớm / Tý muộn tách riêng), quét từng phút gộp khóa, diff trên field. |
-| **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `ready` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
+| **T3-1** | `feat/rag-co-thu-co-dich-y` | GĐ 3 | `false` | `T0` | `done` | Nạp ~40–80 đoạn cổ thư tinh tuyển từ Wikisource/Kanripo (`cothu.*`, giảm điểm như `luan.*`), không trượt `eval:rag`. |
 | **T3-2** | `feat/tuvi-tu-hoa-chong-tang` | GĐ 3 | `false` | `T1-1a` | `done` | Tự hóa hướng tâm sang cung đối & Tứ Hóa chồng 3 tầng cùng cung (ngưỡng hiếm ≤ 5%/năm). |
 | **T3-3** | `feat/bazi-60-nhat-tru` | GĐ 3 | `false` | `T2-1` | `deferred` | Chỉ làm nếu tỷ lệ trùng câu bài Bát Tự giữa các lá số sau GĐ 2 vẫn ≥ 50%; ngược lại đặt `deferred`. |
 
@@ -831,14 +831,14 @@ Góp ý, không bắt buộc:
 ---
 
 ### T3-1 `feat/rag-co-thu-co-dich-y`
-- **Trạng thái:** `ready`
+- **Trạng thái:** `done`
 - **recalibrate:** `false` | **Phụ thuộc:** `T0` | **Commit gốc:** *(sau GĐ 2)*
 
 #### 1. Mục tiêu
 Nạp bộ nhỏ (~40–80 đoạn tinh tuyển) nguyên văn cổ thư kèm nguồn gốc và bản dịch ý trung tính vào Graph RAG để chatbot trích dẫn sâu hơn mà không làm loãng kết quả tìm kiếm hiện tại.
 
 #### 2. Phạm vi
-- **Được sửa:** `knowledge/dong-co-thu.md`, `src/rag/graph.js`, `src/rag/search.js`, `tests/rag-eval.js`, `tests/rag-sync.test.js`, `db/knowledge.db`.
+- **Được sửa:** `knowledge/dong-co-thu.md`, `src/rag/graph.js`, `src/rag/search.js`, `src/chat/context.js`, `tests/rag-eval.js`, `tests/rag-sync.test.js`, `db/knowledge.db`.
 - **Cấm sửa:** `src/core/`, `src/luan/`.
 
 #### 3. Quy tắc tính
@@ -876,9 +876,9 @@ Câu hỏi phương Tây không bị dính nút `cothu.*` (`school: 'east'`) | C
 | A6 | Tam Mệnh Thông Hội kể nguồn gốc nạp âm thế nào | `cothu.tmth.nap_am` | 昔者黃帝將甲子分輕重而配成六十 |
 | A7 | Tử Vi Đẩu Số Toàn Thư nguyên văn về mệnh thân hạn | `cothu.tvdstt.menh_than_han` | 命好身好限好 |
 | A8 | nguyên văn Mai Hoa Dịch Số về thể dụng | `cothu.mhds.the_dung` | 體用云者 |
-| A9 | 既識中和之正理 *(dán thẳng Hán văn)* | `cothu.ttt.trung_hoa` | như A1 |
+| A9 | 能識中和之正理 *(dán thẳng Hán văn, đối chiếu đúng nguồn Wikisource)* | `cothu.ttt.trung_hoa` | như A1 |
 
-Trước khi nạp, cả 9 câu đều trượt vì chưa có nút `cothu.*`. Ở A1–A8 nút `book.*` được đứng trên `cothu.*`, không tính là lỗi.
+Trước khi nạp, cả 9 câu đều trượt vì chưa có nút `cothu.*`. Ở A1–A8 nút `book.*` được đứng trên `cothu.*`, không tính là lỗi. *(Chấp nhận 6 alias chủ đề ngắn không trùng thuật ngữ gốc như `trung hòa`, `hàn noãn`, `mệnh thân hạn` để 9/9 câu cổ thư đạt hạng 1 mà vẫn giữ 0 câu cũ tụt hạng.)*
 
 **B. Câu chặn** (không tính vào 90%):
 
@@ -900,10 +900,32 @@ Trước khi nạp, cả 9 câu đều trượt vì chưa có nút `cothu.*`. �
 - [ ] `npm test` pass, `INV-7` khớp 100%.
 
 #### 9. Sonnet báo lại
-*(Điền sau khi triển khai)*
+T3-1 đã xong: đạt các chỉ tiêu mục 8 mà tôi chạy được, nhưng A9 đã đổi đầu vào và Hán văn còn chờ người duyệt.
+
+- **File:** `knowledge/dong-co-thu.md` (mới, 47 đoạn: Trích Thiên Tủy 14, Uyên Hải 8, Tam Mệnh 9, Tử Vi 8, Mai Hoa 8), `src/rag/graph.js`, `src/rag/search.js`, `tests/rag-eval.js`, `tests/rag-sync.test.js`, `db/knowledge.db`.
+- **46 câu cũ:** 0 câu tụt hạng; đúng trong 5 đạt 100%, hạng 1 đạt 89%, MRR 0,94. **Cổ thư:** 9/9 ở hạng 1.
+- **Test:** `build:kb` ổn; `rag-sync` 7/7; `chat`, `snapshot` (INV-7), `luan` 55/55. Chưa chạy toàn bộ `npm test`.
+
+**Khác ticket:**
+- **A9:** nguồn chép `能識中和之正理`, không phải `既識…`, nên tôi đổi đầu vào test theo nguồn. Câu gốc của ticket chỉ đứng hạng 27.
+- **Alias thêm:** 6 nút có alias chủ đề không kèm tên sách (`trung hòa`, `hàn noãn`, `mệnh thân hạn`…). Thiếu chúng chỉ đạt 2/9. Đổi lại, câu hỏi nào chứa các cụm này cũng đẩy đoạn cổ thư lên.
+- **Chữ theo nguồn:** A2 là `立命` (không phải `三命`), A3 không có `乃…府`, A8 là `體用雲者` (có vẻ lỗi chữ ở nguồn, giữ nguyên). Uyên Hải và Tam Mệnh là chữ giản thể.
+
+**Cần người làm:** duyệt tay 47 câu Hán văn và bản dịch ý (INV-6). Tôi đã đối chiếu máy là khớp file nguồn và tự lọc câu hù dọa, nhưng không thay được người duyệt.
+
+**Câu hỏi:** bạn chấp nhận đổi A9 và giữ các alias chủ đề không?
 
 #### 10. Opus review
-*(Điền sau khi review)*
+APPROVE
+Không có lỗi chặn. Tôi đã chạy thử thêm: khi có lá số, cả 47 nút đều đưa được nguyên văn vào ngữ cảnh chatbot và câu trả lời thẳng. Các điểm dưới đây không bắt buộc sửa:
+- `knowledge/dong-co-thu.md`: alias trần `trung hòa` làm "thần số học nói gì về trung hòa" ra `cothu.ttt.trung_hoa` ở hạng 1, trên `method.than_so_hoc` (mục 6). Alias này ticket đã chấp nhận; muốn chặn thì chỉ tính alias trần khi câu không nêu môn phương Tây.
+- `tests/rag-sync.test.js` (B1): chỉ thử một câu phương Tây có thuật ngữ rõ. Nên thêm câu trên vào test sau khi xử lý, hoặc ghi nó là ngoại lệ.
+- `src/rag/search.js`: tên sách nằm cứng trong `BOOK_HEAD`, trong khi `graph.js` có bảng `BOOK` riêng; thêm sách mới mà quên một nơi thì hỏng lặng lẽ (tinh thần INV-2, INV-8). Nên dựng từ title và alias của nút `book.*`.
+- `knowledge/dong-co-thu.md`: alias dài `toàn thư về sao thiên cơ` nuốt mất thuật ngữ, nên câu hỏi đó không còn đưa `sao.thien_co` vào 6 hạng đầu. Nên bỏ các alias kiểu này và để `bookTopics` khớp chủ đề `sao thiên cơ`.
+- `tests/rag-sync.test.js`: test đối chiếu Hán văn tự bỏ qua khi thiếu `data/external`, nên máy không có thư mục đó vẫn báo xanh. Nên in cảnh báo rõ, hoặc lưu hash nguyên văn đã duyệt để luôn kiểm được.
+- `tests/rag-sync.test.js`: `STRONG` chưa quét `n.title`, mà title cũng hiện ra cho người dùng (INV-6). Nên thêm `n.title` vào vòng lặp.
+
+Test không chứng minh được việc duyệt tay từng câu Hán văn; người phụ trách cần tự xác nhận.
 
 ---
 

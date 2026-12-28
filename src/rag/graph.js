@@ -24,7 +24,7 @@ export function parseKnowledge(text, file) {
     if (d) { if (justHeading) cur[d[1]] = d[2]; else def = { ...def, [d[1]]: d[2] }; continue; }
     if (line.startsWith('## ')) throw new Error(`${file}: tiêu đề sai định dạng: ${line}`);
     if (!line) continue; justHeading = false; if (!cur) throw new Error(`${file}: nội dung nằm ngoài mục: ${line}`);
-    if (line.startsWith('Đọc:')) cur.read.push(line.slice(4).trim()); else if (line.startsWith('Lưu ý:')) cur.note.push(line.slice(6).trim()); else cur.what.push(line);
+    if (line.startsWith('Nguyên văn:')) cur.quote = line.slice(11).trim(); else if (line.startsWith('Nguồn:')) cur.source = line.slice(6).trim(); else if (line.startsWith('Đọc:')) cur.read.push(line.slice(4).trim()); else if (line.startsWith('Lưu ý:')) cur.note.push(line.slice(6).trim()); else cur.what.push(line);
   }
   return out;
 }
@@ -93,6 +93,9 @@ export function buildGraph() {
   for (let c = 0; c < 10; c++) for (let b = 0; b < 12; b++) { const id = `dieuhau.${slug(CAN[c])}.${chiKey(b)}`; link(id, 'tra_theo', canRef(c)); link(id, 'theo_goc_nhin', 'goc.dieu_hau'); }
   link('goc.dieu_hau', 'ghi_trong', 'book.cung_thong_bao_giam'); link('goc.phu_uc', 'ghi_trong', 'book.trich_thien_tuy'); link('goc.cach_cuc', 'ghi_trong', 'book.tu_binh_chan_thuyen'); link('bt.thap_than', 'ghi_trong', 'book.uyen_hai_tu_binh'); for (const x of Object.keys(D07.tam_menh_thong_hoi_core_8_shen_sha)) void x; for (const id of nodes.keys()) if (id.startsWith('thansat.')) link(id, 'ghi_trong', 'book.tam_menh_thong_hoi');
   link('tv.la_so', 'ghi_trong', 'book.tu_vi_dau_so_toan_thu'); link('method.trach_nhat', 'ghi_trong', 'book.hiep_ky_bien_phuong_thu'); link('method.mai_hoa', 'ghi_trong', 'book.mai_hoa_dich_so'); link('method.luc_hao', 'ghi_trong', 'book.tang_san_boc_dich');
+  // Cổ thư: đoạn trích nối về nút sách
+  const BOOK = { ttt: 'trich_thien_tuy', uhtb: 'uyen_hai_tu_binh', tmth: 'tam_menh_thong_hoi', tvdstt: 'tu_vi_dau_so_toan_thu', mhds: 'mai_hoa_dich_so' };
+  for (const id of nodes.keys()) { const [k, b] = id.split('.'); if (k === 'cothu' && nodes.has('book.' + BOOK[b])) link(id, 'ghi_trong', 'book.' + BOOK[b]); }
   // Tử Vi
   for (const s of [...D03.major_stars_14.tu_vi_group_counterclockwise, ...D03.major_stars_14.thien_phu_group_clockwise]) for (const h of s.element.split('/')) link(starRef(s.name_vi), 'thuoc_hanh', 'hanh.' + slug(h));
   for (const [a, b] of [['Tả Phụ', 'Hữu Bật'], ['Văn Xương', 'Văn Khúc'], ['Thiên Khôi', 'Thiên Việt'], ['Kình Dương', 'Đà La'], ['Hỏa Tinh', 'Linh Tinh'], ['Địa Kiếp', 'Địa Không'], ['Lộc Tồn', 'Kình Dương'], ['Lộc Tồn', 'Thiên Mã'], ['Hồng Loan', 'Thiên Hỷ'], ['Hồng Loan', 'Đào Hoa'], ['Cô Thần', 'Quả Tú'], ['Long Trì', 'Phượng Các'], ['Tam Thai', 'Bát Tọa'], ['Ân Quang', 'Thiên Quý'], ['Thai Phụ', 'Phong Cáo'], ['Thiên Khốc', 'Thiên Hư'], ['Thiên Đức', 'Nguyệt Đức'], ['Thiên La', 'Địa Võng'], ['Tuần', 'Triệt'], ['Thái Dương', 'Thái Âm'], ['Tử Vi', 'Thiên Phủ'], ['Thiên Hình', 'Thiên Riêu'], ['Thiên Tài', 'Thiên Thọ'], ['Thiên Thương', 'Thiên Sứ'], ['Quốc Ấn', 'Đường Phù'], ['Thiên Quan', 'Thiên Phúc']]) link(starRef(a), 'cap_doi', starRef(b));
